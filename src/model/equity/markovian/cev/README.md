@@ -1,6 +1,6 @@
 # CEV
 
-[Dynamics](#dynamics) · [Related contracts](#related-contracts)
+Volatility depends on spot through an elasticity exponent. The Milstein step retains the local-volatility correction and absorbs the spot at zero.
 
 ## Dynamics
 
@@ -38,6 +38,15 @@ S_{n+1}=\max(\widetilde S_{n+1},0).
 
 The model follows [Cox and Ross (1976)](https://doi.org/10.1016/0304-405X(76)90023-4).
 
-## Related contracts
+## Simulation reference
 
-Shared product and engine contracts: [Markovian equity entry point](../README.md).
+- [Higham, Euler–Maruyama and Milstein discretizations](https://doi.org/10.1137/S0036144500378302)
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

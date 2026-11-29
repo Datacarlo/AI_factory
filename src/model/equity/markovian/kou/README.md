@@ -1,6 +1,6 @@
-# Kou jump diffusion
+# Kou
 
-[Dynamics](#dynamics) · [Related contracts](#related-contracts)
+Positive and negative log jumps have exponential tails. Conditional jump counts and sums give the interval increment, including its risk-neutral drift correction.
 
 ## Dynamics
 
@@ -61,6 +61,13 @@ $`\log S_t`$.
 
 The model follows [Kou (2002)](https://doi.org/10.1287/mnsc.48.8.1086.166).
 
-## Related contracts
+The simulator draws one Poisson count per interval. For each jump it samples a direction and an exponential magnitude, then adds the signed mark to log spot. [CUDA transition](dynamics_impl.cuh) · [Glasserman, *Monte Carlo Methods in Financial Engineering*, generating sample paths](https://doi.org/10.1007/978-0-387-21617-1).
 
-Shared product and engine contracts: [Markovian equity entry point](../README.md).
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

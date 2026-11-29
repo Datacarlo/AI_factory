@@ -1,121 +1,61 @@
-# Fast pricing
+# Training a fast pricer
 
-A single training engine handles price supervision and Sobolev supervision. Each
-network has a short `training.py` and an explicit `recipe.yaml` in [`catalog/fast_pricers/`](../../catalog/fast_pricers/README.md).
-Successful training adds `generation.yaml`, with input/output checksums and the
-software and hardware used. Weights and metrics are written under
-`fast_pricers/unpublished/` by default. Caches and resumable runs remain under
-`work/learning/fast_pricing/`.
+A fast pricer takes model and contract parameters and predicts a price. The same PyTorch routine trains networks on prices alone or on prices and their sensitivities.
 
-## Train one network
+## Inputs and split
 
-Run a catalogue leaf from the repository containing its datasets:
+A run uses up to 100,000 rows. Larger datasets are sampled without replacement. Model groups are kept together when splitting into training, validation and test sets. Paired runs share their split and initialization. Fit all normalizations and noise filters on training rows.
 
-```sh
-python catalog/fast_pricers/<dataset>/<architecture>/<objective>/training.py
-```
+Each recipe lists its input order. Times are in years. Contractual observation intervals stay in the inputs even when they have no derivative. An American exercise grid is a numerical setting. Fixed coordinates can be dropped. CEV, SABR and rough SABR retain their varying spot.
 
-Alternatively:
+When spot varies, the equity pipeline resolves quoted contract levels to absolute levels where required. Fixed-income networks retain the quoted spread or ratio. For their gradients the chain rule accounts for the quote adjustment needed to hold the absolute contract fixed. For K = qF this gives dq = −q dF/F. For K = q + F it gives dq = −dF.
 
-```sh
-python -m learning.fast_pricing.train --recipe path/to/recipe.yaml
-```
+## Objective
 
-`--output-root /path/to/campaign` retains the isolated campaign layout: exports
-under `/path/to/campaign/fast_pricers/` and runs under `/path/to/campaign/runs/`.
-Recipe output paths remain logical `fast_pricers/...` paths, independent of publication status.
+Price-only training minimizes mean squared error on standardized prices. Sobolev training adds λ times the gradient loss. Autodifferentiation gives the network sensitivities. Each target is converted to standardized input and price units.
 
-`--resume` restores weights, optimizer, scheduler, best validation checkpoint and
-batch shuffle state. It requires the same configuration and prepared data.
-Checkpoints are saved every ten epochs; an interruption may replay the unsaved
-epochs. Numerical reproducibility requires the same software and hardware.
+For coordinate j, Rj = Σ SE² / Σ g² on training rows. Keep coordinates with Rj ≤ 0.04. Analytical gradients without sampling error remain eligible. A zero target with positive error is excluded. For each retained coordinate, divide the gradient error by the training RMS of its standardized targets. The denominator has a floor of 10% of the median positive RMS and an absolute minimum of 0.000001. Sum the mean squared errors and divide by the number of eligible coordinates before filtering.
 
-The generic configuration interface is retained for experiments. Catalogue
-recipes select the equity production protocol described below.
+See the [supervision implementation](supervision.py) and [Huge and Savine](https://arxiv.org/abs/2005.02347).
 
-## Shared components
+## Networks and selection
 
-- `data.py`: read JSON once, verify inline parameters against parent datasets,
-  encode contractual inputs and create a checksummed numerical cache.
-- `supervision.py`: select gradient coordinates using train-only Rj and compute
-  their RMS normalization.
-- `engine.py`: the common training loop, learning-rate schedule and checkpointing.
-- `batches.py`: keep one dataset in GPU memory across its training variants.
-- `recipes.py`: translate a recipe into the common engine configuration and write
-  the completed model, metrics and generation receipt.
-- `run_catalog.py`: run datasets sequentially, one worker per dataset; release GPU
-  allocations between datasets. A worker shares tensors across its 3 or 12 runs.
-- `catalogue.py`: generate leaves for additional equity datasets.
-- `predict.py`: load the best checkpoint with its normalization and feature order.
+Small uses 3 × 64 hidden units, medium 4 × 128 and large 4 × 512, all with SiLU activations. Each size has a price-only run. Gradient datasets also have three Sobolev runs per size.
 
-Networks, losses, calendar handling and numerical transforms reuse `learning/common`.
-Pricing kernels and source datasets are never modified by this pipeline.
+Adam starts at 0.001 with batches of 1,024. Validation price RMSE selects the checkpoint. The learning rate halves on a plateau of ten epochs, down to 0.000001. Early stopping uses patience 40 after at least 50 epochs, with a limit of 500. Evaluate the selected checkpoint on test and report price and gradient errors separately.
 
-## Equity protocol
+## Sobolev weights by product
 
-| Size | Hidden layers | Activation |
+The table gives the target grids for training campaigns. To reproduce an existing network, use the λ in its own recipe. For example, the earlier Heston American put recipes use 0.1, 1 and 10.
+
+| Asset class | Product | Target λ |
 | --- | --- | --- |
-| Small | 3 × 64 | SiLU |
-| Medium | 4 × 128 | SiLU |
-| Large | 4 × 512 | SiLU |
+| Equity | European options and all other equity products by default | 0.1, 1, 10 |
+| Equity | American calls and puts | 0.01, 0.1, 1 |
+| Fixed income | Caplets and floorlets | 0.1, 1, 10 |
+| Fixed income | European payer and receiver swaptions | 0.01, 0.1, 1 |
+| Fixed income | Bermudan payer and receiver swaptions | 0.001, 0.01, 1 |
+| Fixed income | Calls and puts on zero-coupon bonds | 0.01, 0.1, 1 |
+| Fixed income | Up-and-out calls on zero-coupon bonds | 0.0001, 0.001, 0.01 |
 
-Each price dataset has three price-only runs. Each price-gradient dataset has
-those three runs and nine Sobolev runs: three sizes × lambda in {0.1, 1, 10}.
-The only gradient filter is **Rj ≤ 0.04**, including Variance Gamma. There is no
-cell mask, sign mask or concentration weighting.
+Both Bermudan replays use the same weight grid. Compare their price RMSE on common held-out contracts. Identify the replay whenever reporting a gradient error.
 
-The training budget is at most 100,000 rows. Larger datasets use a reproducible
-sample stratified by model ID and product core/stress, without replacement.
-Model groups are separated into train/validation/test; the same partition,
-normalizations, seed and initialization are used for each paired price/Sobolev
-comparison. Feature and price standardizations, Rj and gradient RMS values are
-fitted on training rows only. Calendar intervals without gradients remain inputs.
+## Train a network
 
-For each retained coordinate j:
+This example trains a medium Heston call pricer on prices and gradients with λ = 1. Download the pricing JSON and its model and product JSONs. Place them under the paths listed in the [pricing recipe](../../catalog/single_asset/equity/markovian/heston/price_gradients/european_calls/heston_01__european_calls_01__01_cartesian_shard00_price_gradient/recipe.yaml) (`output.path` and `inputs`).
 
-```
-Rj = sum_train(standard_error_ij²) / sum_train(gradient_ij²)
-g_norm_ij = gradient_ij * std_train(input_j) / std_train(price)
-a_j = max(RMS_train(g_norm_j), 0.1 * median_positive_RMS, 1e-6)
-loss = MSE(price_normalized) + lambda/J * sum_j kept_j * MSE(g_norm_j)/a_j²
+From the repository root, with PyTorch and CUDA available, run the [training recipe](../../catalog/fast_pricers/single_asset/equity/markovian/heston/price_gradients/european_calls/heston_01__european_calls_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_1/recipe.yaml):
+
+```sh
+dataset=heston_01__european_calls_01__01_cartesian_shard00_price_gradient
+python "catalog/fast_pricers/single_asset/equity/markovian/heston/price_gradients/european_calls/$dataset/medium/sobolev_lambda_1/training.py"
 ```
 
-J is the eligible coordinate count before Rj filtering. Closed-form derivatives
-without Monte Carlo standard errors are retained. A zero target with zero error
-is retained; a zero target with positive error is excluded.
+Use `--resume` with the same data and configuration to restore the optimizer, scheduler and shuffle state.
 
-Adam starts at 0.001, batch size 1024, maximum 500 epochs. Validation price RMSE
-controls ReduceLROnPlateau (factor 0.5, patience 10, minimum 1e-6) and early stopping
-(patience 40 after at least 50 epochs). The best validation checkpoint is exported.
-Test metrics are computed only after training, with additional core/stress price
-metrics. Test results never control training or checkpoint selection.
+## In this folder
 
-## Input conventions
-
-Each recipe lists its ordered inputs and fixed parameters. Times are in years
-(days/252). Constant model inputs are removed; varying SABR, rough SABR and CEV
-spots are retained. Numerical American exercise intervals are not network inputs.
-Contractual calendar variables are retained.
-
-When spot is an input, quoted contract levels are converted to absolute levels
-and their gradient labels are divided by the reference spot. Autocalls additionally
-retain the contract reference spot separately from the variable model spot. No
-output homogeneity transform is applied: the model predicts the dataset price.
-The network is learned on the dataset domain; no claim of extrapolation outside
-that domain is made.
-
-`FastPricer` accepts tensors in its `feature_names` order and in these financial
-coordinates. It applies statistical normalization internally. Checkpoints also
-contain the fixed input values and the Rj supervision decisions.
-
-## Campaigns
-
-`run_catalog` consumes a manifest and validated cache delivery markers. Each
-cache records the source dataset and parent SHA256, its coordinate policy, row
-selection and array SHA256. Workers verify these before training. These caches
-allow remote training without another copy of all source JSON files; an ordinary
-catalogue leaf can rebuild the same cache from those JSON files.
-
-Training progress, elapsed times and resumable state live under `work/learning/`.
-Public `generation.yaml` files contain input/output paths and SHA256, hardware
-and software; they contain no hostnames, GPU indices or timers.
+- [train.py](train.py) · [run_catalog.py](run_catalog.py) — Train one pricer or run a collection of recipes.
+- [data.py](data.py) · [supervision.py](supervision.py) — Prepare inputs and select gradient targets from the training split.
+- [engine.py](engine.py) — Fit the network and select its checkpoint on validation data.
+- [metrics.py](metrics.py) · [predict.py](predict.py) — Evaluate predictions or load a trained pricer for inference.

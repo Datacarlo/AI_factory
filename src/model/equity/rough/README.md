@@ -1,24 +1,17 @@
 # Rough equity models
 
-This directory owns equity models defined by rough or Volterra dynamics. A
-model remains here when it uses a finite-factor Markovian approximation: the
-mathematical family, not the current simulator, determines placement.
+These models retain volatility history. The Hurst exponent controls the short-time behaviour of the memory kernel. The pricing recipe identifies the approximation used.
 
-The `rough` component is part of the canonical source, catalogue, and dataset
-paths. Public C++ namespaces do not repeat it.
+## In this folder
 
-## Find an implementation
+**[Rough Bergomi](rough_bergomi/README.md)** — Exponentiate a Gaussian Volterra factor to obtain variance. A hybrid scheme integrates the singular current cell and convolves older shocks by FFT. Log spot uses the previous variance.
 
-Within `src/model/equity/rough/<model>/`:
+**[Log-modulated rough Bergomi](log_modulated_rough_bergomi/README.md)** — Logarithmic modulation changes the Volterra kernel near zero. The hybrid FFT uses that kernel and its variance correction in the exponential volatility map.
 
-- `parameters.hpp` defines the compact model row;
-- `dataset.hpp/.cpp` load model rows on the host;
-- `dynamics.cuh` and `dynamics_impl.cuh` own model path transformations;
-- a strategy-qualified preparation or pricing file owns Volterra FFT or
-  N-factor details;
-- `sample.cuh/.cu` compose model-only sampling when available;
-- `product/` contains generated model-product launch units.
+**[Rough SABR](rough_sabr/README.md)** — A hybrid FFT constructs lognormal rough volatility. The spot has CEV elasticity and an absorbing Lamperti update below unit elasticity. At unit elasticity the dynamics recover rough Bergomi under the matching parameters.
 
-Shared Volterra kernels and engines live under `src/volterra`; product
-parameters, schedules, and payoffs live under `src/product`. Model READMEs
-document only equations and model-specific numerical choices.
+**[Rough Stein–Stein](rough_stein_stein/README.md)** — A fractional resolvent gives signed Gaussian volatility. Its initial value and long-run level are independent inputs. A hybrid FFT computes the stochastic convolution. The spot uses the previous volatility and a correlated Brownian increment.
+
+**[Rough Heston](rough_heston/README.md)** — Single-asset pricing approximates the fractional kernel by a positive sum of exponentials. The resulting variance factors carry the memory forward. The experimental causal FFT scheme truncates negative raw variance in its coefficients and can have material grid bias.
+
+**[Quadratic rough Heston](quadratic_rough_heston/README.md)** — Variance is a floor plus a positive multiple of the squared distance of a feedback factor from its shift. The same Brownian shock drives spot and feedback. Single-asset pricing uses a finite-factor lift. Correlated multi-asset pricing uses causal convolution.

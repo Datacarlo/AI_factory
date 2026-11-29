@@ -1,20 +1,20 @@
-# CMake target ownership
+# Build the pricing library
 
-The root [`CMakeLists.txt`](../CMakeLists.txt) owns project-wide configuration and includes the domain modules below. Product target registration and source inventories belong to the narrowest applicable module.
+Use CMake 3.20 or later, a C++20 compiler and CUDA Toolkit 12.9.x or 13.2.x. The build also uses nlohmann-json, Python, PyYAML and jsonschema. The Volterra FFT targets require MathDx with cuFFTDx.
 
-| Module | Responsibility |
-| --- | --- |
-| `AIFactoryRuntime.cmake` | CUDA tuning, dataset validation and offline libraries |
-| `AIFactoryTargets.cmake` | Runtime, launchers and construction helpers |
-| `AIFactoryCatalog.cmake` | Catalogue generators and aggregate targets |
-| `AIFactoryTests.cmake` | Host and CUDA tests |
-| `generated/` | Code-generated bindings and capability metadata |
-
-The configured build graph is authoritative. Inspect it after configuring a machine-specific build directory:
+From the repository root, set the GPU architecture and MathDx installation for your machine. This example targets SM 89.
 
 ```sh
-cmake --build build --target help
-ctest --test-dir build -N
+cmake -S . -B build -G Ninja -DCUDA_WORKBENCH_ARCHITECTURES=89 -DAI_FACTORY_MATHDX_ROOT=/path/to/mathdx
+cmake --build build --target ai_factory_host_tests
+ctest --test-dir build -R '^dataset_catalog$' --output-on-failure
 ```
 
-Generated CMake files are updated through the [pricing and sampling code generator](../tools/codegen/pricing_bindings/README.md). Sources used to infer link dependencies or test labels must be registered in `CMAKE_CONFIGURE_DEPENDS` so edits update the graph on the next build.
+Run `cmake --build build --target help` to list available targets. This directory registers the [library](../src/README.md), [catalogue generators](../catalog/README.md) and [tests](../tests/README.md). The [presets](../CMakePresets.json) give examples of compiler and dependency paths.
+
+## In this folder
+
+- [AIFactoryRuntime.cmake](AIFactoryRuntime.cmake) · [AIFactoryTargets.cmake](AIFactoryTargets.cmake) — Define shared libraries and build targets.
+- [AIFactoryCatalog.cmake](AIFactoryCatalog.cmake) — Register generators from the catalogue.
+- [AIFactoryTests.cmake](AIFactoryTests.cmake) — Register the checks available through CTest.
+- [generated/](generated/) — Generated build inventories for the pricing and simulation bindings.

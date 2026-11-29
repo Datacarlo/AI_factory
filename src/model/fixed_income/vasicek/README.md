@@ -1,6 +1,6 @@
 # Vasicek
 
-[Dynamics](#dynamics) · [Core formulas](#core-formulas) · [Related contracts](#related-contracts)
+The Gaussian short rate reverts to a free long-run level. Joint simulation of the endpoint and integral gives the discount over an interval.
 
 ## Dynamics
 
@@ -72,6 +72,17 @@ D(0,t)=e^{-I_t}.
 
 Shared rate and swap identities: [fixed-income rate reference](../../../fixed_income/fixed-income-rate-identities-reference.md).
 
-## Related contracts
+## Simulation reference
 
-Shared product and engine contracts: [fixed-income entry point](../README.md).
+- [Gillespie, exact simulation of an Ornstein–Uhlenbeck process and its integral](https://doi.org/10.1103/PhysRevE.54.2084)
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [analytics.cuh](analytics.cuh) — Evaluate conditional bond prices and rate-model quantities.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [correlated_dynamics.cuh](correlated_dynamics.cuh) — Use the model within a correlated multi-asset simulation.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

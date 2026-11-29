@@ -1,6 +1,6 @@
 # G2++
 
-[Dynamics](#dynamics) · [Core formulas](#core-formulas) · [Related contracts](#related-contracts)
+A curve shift extends the two-factor Gaussian model. Simulate both factors and the short-rate integral jointly. The European swaption engine uses terminal Monte Carlo.
 
 ## Dynamics
 
@@ -114,3 +114,19 @@ and the deterministic shift supply the payoff and discounting. No quadrature
 or fine simulation grid is used. Bermudans retain exact-transition LSM.
 
 Shared product and engine contracts: [fixed-income entry point](../README.md).
+
+## References
+
+- [Brigo and Mercurio, *Interest Rate Models*, chapter 4](https://doi.org/10.1007/978-3-540-34604-3)
+- The fitted shift uses the [joint Gaussian transition of G2](../g2/README.md).
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) — Connect the model to its simulation policy.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [fitted_analytics.cuh](fitted_analytics.cuh) — Evaluate conditional bond prices and rate-model quantities.
+- [flat/](flat/) · [nelson_siegel/](nelson_siegel/) · [svensson/](svensson/) — Pricing and analytics for each supported initial curve.
+- [correlated_dynamics.cuh](correlated_dynamics.cuh) — Use the model within a correlated multi-asset simulation.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

@@ -1,6 +1,6 @@
 # Bates
 
-[Dynamics](#dynamics) · [Related contracts](#related-contracts)
+Heston QE-M supplies the diffusion. A Poisson count determines the number of lognormal jumps. Conditional on that count, their total log size is Gaussian. The drift compensates the jumps.
 
 ## Dynamics
 
@@ -53,9 +53,6 @@ observation boundaries.
 
 The model follows [Bates (1996)](https://doi.org/10.1093/rfs/9.1.69).
 
-## Related contracts
-
-Shared product and engine contracts: [Markovian equity entry point](../README.md).
 
 ## Correlated multi-asset innovations
 
@@ -64,3 +61,16 @@ Brownian normals belong to the common correlated factor stream. Jump counts
 and Gaussian marks use separate Philox substreams within each asset/step:
 Poisson rejection never advances the mark sequence or another asset's driver.
 Single-asset simulation and its source addresses are unchanged.
+
+## Simulation reference
+
+- [Andersen, quadratic-exponential simulation](https://doi.org/10.21314/JCF.2008.189)
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

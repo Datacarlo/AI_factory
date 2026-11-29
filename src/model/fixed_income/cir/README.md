@@ -1,6 +1,6 @@
-# CIR
+# Cox–Ingersoll–Ross (CIR)
 
-[Dynamics](#dynamics) · [Core formulas](#core-formulas) · [Related contracts](#related-contracts)
+The nonnegative square-root factor has an exact scaled noncentral chi-square transition. On risk-neutral fixed grids the rate integral uses trapezoids. The correlated multi-asset rate instead uses full-truncation Euler with the shared Brownian shock.
 
 ## Dynamics
 
@@ -107,12 +107,6 @@ D(0,t)=e^{-I_t}.
 
 Shared rate and swap identities: [fixed-income rate reference](../../../fixed_income/fixed-income-rate-identities-reference.md).
 
-## Jamshidian sensitivities
-
-## Related contracts
-
-Shared product and engine contracts: [fixed-income entry point](../README.md).
-
 ### Correlated multi-asset rate
 
 `CorrelatedRatePolicy` uses full-truncation Euler driven by the shared CIR
@@ -122,3 +116,18 @@ integral uses the trapezoidal rule on the observed rate. This is a time-discrete
 approximation, distinct from the exact transitions used by standalone CIR
 pricing. The earlier projected-Euler multi-asset outputs were withdrawn;
 new generations use this scheme.
+
+## Simulation reference
+
+- [Lord, Koekkoek and van Dijk, full truncation for square-root diffusions](https://papers.tinbergen.nl/06046.pdf) (correlated multi-asset path).
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [analytics.cuh](analytics.cuh) — Evaluate conditional bond prices and rate-model quantities.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [correlated_dynamics.cuh](correlated_dynamics.cuh) — Use the model within a correlated multi-asset simulation.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

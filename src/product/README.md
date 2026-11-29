@@ -1,79 +1,47 @@
-# Financial product contracts
+# Contracts and payoffs
 
-This directory owns model-independent product parameters, schedules, path
-state, and payoff policies. It never owns model dynamics or a concrete
-model-product launcher.
+A product specifies what to observe, when to observe it and what to pay. Amounts below are undiscounted. The pricing engine discounts each payment at its payment date. Each contract page gives its payoff and the fields used in the product dataset. Dates use 252 business days per year.
 
-## File roles
+A quote of 0.95 has different meanings across contracts. An equity vanilla fixes its strike at 95% of the issue spot. A forward start fixes it at 95% of the reset spot. A bond option uses 95% of the initial forward bond price. Caplets and swaptions quote a spread in annual rate units instead.
 
-Each `src/product/<product>/` uses the smallest applicable subset of this
-layout:
+## In this folder
 
-- `parameters.hpp` — compact product row transferred to CUDA;
-- `dataset.hpp/.cpp` — host loader and row validation;
-- `pricing_policy.cuh` — product preparation, path observation, and payoff;
-- `schedule.cuh` — contractual dates when a generic schedule is insufficient;
-- `continuation_state.cuh` — regression state for early exercise when needed.
+Each subfolder defines one contract or a family of contracts. Two files here share payoff logic across families.
 
-The product path and file names identify the financial contract. Details that
-depend on a model or curve belong under
-`src/model/<asset-class>/<family>/<model>/product/[<curve>/]`.
+- [phoenix_coupon_memory_path_policy.cuh](phoenix_coupon_memory_path_policy.cuh) — Shared coupon and redemption rules for the two single-asset Phoenix variants.
+- [terminal_basket_option_path_policy.cuh](terminal_basket_option_path_policy.cuh) — Shared terminal payoff for basket, best-of and worst-of options.
 
-## Multi-asset product contract
+## Terminal equity options
 
-The multi-asset pricing kernels use one product policy for Markovian equities,
-rough equities, and a stochastic discount rate. A new product supplies:
+- [European call or put](european_option/). A call pays max(S − K, 0) at maturity. A put pays max(K − S, 0).
+- [Straddle](straddle/). A call and put with the same strike pay |S − K|.
+- [Digital](digital_option/) and [asset or nothing](asset_or_nothing_option/). Crossing the terminal strike pays a fixed cash amount or one unit of the asset, respectively.
+- [Gap option](gap_option/). One strike determines whether the option pays. A separate strike determines the amount. A triggered call pays S minus the payoff strike, which can be negative.
+- [Forward start](forward_start_option/). The absolute strike is a multiplier times the spot observed at the reset date. The call or put settles at maturity.
 
-- `kTerminalCashflow = true` for the current cross-asset engine;
-- `ProductParameters` with `maturity_days`, plus a host validator when it has
-  extra calendar or domain constraints;
-- `prepare(parameters, discount_factor)` and `make_handler(prepared)`;
-- `is_observation_step(step, total_steps, steps_per_day, parameters)`;
-- `observe<Pack, TeamSize>(states, prepared, lane)` for a Markovian basket;
-- `observe_joint_group<MarkovPack, RoughPack, RoughCount, TeamSize>(...)`
-  for a basket containing rough assets;
-- a handler whose `on_observation(step, observation)` updates path state and
-  returns whether simulation should continue, then `finalize(prepared, handler)`.
+## Path-dependent equity options
 
-The observation type is chosen by the product policy: a scalar for these
-contracts, or a compact struct when a payoff needs several basket statistics.
-A terminal product observes only at maturity. A barrier product observes on its
-monitoring calendar and can stop a path early. The pricing kernels do not need
-a product-specific specialization. The worst-of, best-of, and basket terminal options share
-[`terminal_basket_option_path_policy.cuh`](terminal_basket_option_path_policy.cuh).
-`OptionSide` selects the call or put payoff at compile time; the simulation
-and basket observation are shared. The basket barrier uses the same
-arithmetic-mean observable.
+- [Arithmetic Asian](asian_option/) and [geometric Asian](geometric_asian_option/). Apply a call or put payoff to the arithmetic or geometric average of the observed spots.
+- [Fixed-strike lookback call](lookback_option/). Pay the positive part of the observed maximum spot minus the strike.
+- [Up and in](up_and_in_option/), [up and out](up_and_out_option/), [down and in](down_and_in_option/) and [down and out](down_and_out_option/). A monitored crossing activates or extinguishes the vanilla payoff. A [double knock-out](double_knock_out_option/) expires worthless if either barrier is breached.
+- [Up one-touch](up_one_touch/) and [up no-touch](up_no_touch/). Pay cash at maturity if the upper level was reached, or if it was never reached, respectively. The recipe gives the monitoring grid.
+- [Range accrual](range_accrual/). At each fixing, compare spot divided by initial spot with the two inclusive bounds. At maturity pay principal plus the coupons accrued on qualifying fixings.
+- [Cliquet](cliquet/). Multiply each period’s return by its participation rate and clip it to the local bounds. Sum the clipped returns and apply the global bounds. Pay one plus this return at maturity.
+- [American call or put](american_option/). The holder can exercise before or at maturity. The numerical price compares immediate exercise with estimated continuation on an exercise grid.
 
-Basket observations use `S_i(t) / S_i(0)`. Worst-of takes their minimum,
-best-of their maximum, and the basket option their equally weighted
-arithmetic mean. All three start at one, so their `strike` is dimensionless. The mean
-is over normalized assets, not over raw spots with different initial prices.
-Price barriers use the same normalized basket units.
+## Autocalls
 
-## Equity quote units at pricing boundaries
+[Athena](athena_autocall/) accumulates gain until a qualifying redemption. [Phoenix](phoenix_autocall/) tests a coupon at each fixing. [Phoenix with memory](phoenix_memory_autocall/) also pays missed coupons when the coupon condition next holds. A surviving note tests capital protection at maturity.
 
-Equity product datasets quote strikes and price barriers as ratios of the
-central model spot. The dataset pricing helpers resolve each quote once to an
-absolute level before calling a model-product price kernel. Public gradient
-preparation does the same before forming bumps: a spot bump keeps the original
-absolute contract level fixed, while a product-quote derivative is reported per
-unit of ratio. The common resolver is
-[`src/equity/spot_relative_product.hpp`](../equity/spot_relative_product.hpp).
+## Multi-asset products
 
-The low-level `launch_*_cuda` price and historical price-delta functions take
-product levels that are **already absolute**. A direct caller comparing those
-functions with gradient plans must resolve the same central contract first.
-This distinction applies to terminal and path-dependent payoffs; fields that
-are intrinsically ratios, such as forward-start moneyness and cliquet returns,
-keep their native units.
+[Basket](basket_call/), [best-of](best_of_call/) and [worst-of](worst_of_call/) options use the average, highest or lowest terminal performance. Each asset is divided by its own initial spot. The [basket down-and-out call](basket_down_and_out_call/) monitors the average performance. [Multi-asset autocalls](multi_asset_autocall/README.md) specify which performance drives each condition.
 
-## Find a supported composition
+## Interest rate products
 
-The authoritative model-product matrix is
-[`tools/codegen/pricing_bindings/capability_manifest.py`](../../tools/codegen/pricing_bindings/capability_manifest.py).
-Generated composition units use the templates documented in the
-[code-generation entry point](../../tools/codegen/pricing_bindings/README.md).
+- [Caplet or floorlet](rate_option/). On the payment date, pay notional times the accrual fraction times the positive difference between the reset rate and strike (reversed for a floorlet).
+- [Bond call or put](zero_coupon_bond_option/). At option expiry T, compare the price of a bond maturing at U > T with the strike. The [up-and-out bond call](zero_coupon_bond_up_and_out/README.md) also monitors an upper bond-price barrier.
+- [European swaption](european_swaption/). At exercise the holder may enter a fixed-for-floating swap. A payer pays the fixed rate. A receiver receives it.
+- [Bermudan swaption](bermudan_swaption/). At each allowed exercise date, value the remaining payments of a swap with a common final maturity. Exercise ends the option.
 
-Product availability, model support, and generated target names are not copied
-into this README because they are derived from the capability manifest.
+See [quote resolution](../fixed_income/README.md) and [observation dates](../schedule/README.md) for the units and reference levels.

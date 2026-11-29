@@ -1,6 +1,6 @@
-# Merton jump diffusion
+# Merton
 
-[Dynamics](#dynamics) · [Related contracts](#related-contracts)
+Log spot combines an exact Gaussian diffusion and a Poisson number of normal log jumps. Subtract the expected relative jump per unit time from the drift.
 
 ## Dynamics
 
@@ -49,6 +49,13 @@ exact and the state is $`\log S_t`$.
 
 The model follows [Merton (1976)](https://doi.org/10.1016/0304-405X(76)90022-2).
 
-## Related contracts
+The single-asset simulator draws a Poisson count per interval and sums that many Gaussian marks. [CUDA transition](dynamics_impl.cuh) · [Glasserman, *Monte Carlo Methods in Financial Engineering*, generating sample paths](https://doi.org/10.1007/978-0-387-21617-1).
 
-Shared product and engine contracts: [Markovian equity entry point](../README.md).
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

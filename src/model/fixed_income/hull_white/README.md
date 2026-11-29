@@ -1,6 +1,6 @@
-# Hull–White one-factor
+# Hull–White
 
-[Dynamics](#dynamics) · [Core formulas](#core-formulas) · [Related contracts](#related-contracts)
+A deterministic shift fits one Gaussian factor to the initial yield curve. Conditional bond prices are exponential-affine. Factor and integral transitions are jointly Gaussian.
 
 ## Dynamics
 
@@ -98,3 +98,18 @@ product engines. The capability manifest is the authority for the supported
 curve/product matrix.
 
 Shared product and engine contracts: [fixed-income entry point](../README.md).
+
+## Simulation reference
+
+- [Gillespie, exact simulation of an Ornstein–Uhlenbeck process and its integral](https://doi.org/10.1103/PhysRevE.54.2084)
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) — Connect the model to its simulation policy.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [fitted_analytics.cuh](fitted_analytics.cuh) — Evaluate conditional bond prices and rate-model quantities.
+- [flat/](flat/) · [nelson_siegel/](nelson_siegel/) · [svensson/](svensson/) — Pricing and analytics for each supported initial curve.
+- [correlated_dynamics.cuh](correlated_dynamics.cuh) — Use the model within a correlated multi-asset simulation.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.
