@@ -1,6 +1,6 @@
 # Black–Scholes
 
-[Dynamics](#dynamics) · [Related contracts](#related-contracts)
+Constant volatility gives an exact lognormal spot transition. A European vanilla option also has an analytical price.
 
 ## Dynamics
 
@@ -34,6 +34,14 @@ state is $`\log S_t`$.
 
 The model follows [Black and Scholes (1973)](https://doi.org/10.1086/260062).
 
-## Related contracts
+Use the Gaussian log-return increment directly between observation dates. [CUDA transition](dynamics_impl.cuh) · [Glasserman, *Monte Carlo Methods in Financial Engineering*, generating sample paths](https://doi.org/10.1007/978-0-387-21617-1).
 
-Shared product and engine contracts: [Markovian equity entry point](../README.md).
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [analytics.cuh](analytics.cuh) — Evaluate conditional bond prices and rate-model quantities.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

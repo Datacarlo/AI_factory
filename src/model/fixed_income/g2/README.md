@@ -1,6 +1,6 @@
 # G2
 
-[Dynamics](#dynamics) · [Core formulas](#core-formulas) · [Related contracts](#related-contracts)
+Two correlated Gaussian factors sum to the short rate. The factors and the accumulated rate have a joint Gaussian transition. European swaptions use terminal Monte Carlo.
 
 ## Dynamics
 
@@ -100,3 +100,19 @@ at exercise; future cash-flow dates do not add simulated steps. Bermudans
 retain the common LSM engine and exact joint transitions between exercises.
 
 Shared product and engine contracts: [fixed-income entry point](../README.md).
+
+## References
+
+- [Brigo and Mercurio, *Interest Rate Models*, chapter 4](https://doi.org/10.1007/978-3-540-34604-3)
+- Each factor endpoint and its integral are jointly Gaussian. The two-factor transition also includes cross-covariances from ρ. [Gillespie, exact simulation of an Ornstein–Uhlenbeck process and its integral](https://doi.org/10.1103/PhysRevE.54.2084).
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [analytics.cuh](analytics.cuh) — Evaluate conditional bond prices and rate-model quantities.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [correlated_dynamics.cuh](correlated_dynamics.cuh) — Use the model within a correlated multi-asset simulation.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

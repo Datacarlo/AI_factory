@@ -1,5 +1,7 @@
 # Rough Bergomi
 
+Exponentiate a Gaussian Volterra factor to obtain variance. A hybrid scheme integrates the singular current cell and convolves older shocks by FFT. Log spot uses the previous variance.
+
 ## Model
 
 For correlated Brownian motions `W` and `Z`, the implementation uses
@@ -18,10 +20,17 @@ v_t=\xi_0\exp\!\left(\eta Y_t-\frac{\eta^2}{2}t^{2H}\right),
 \qquad \mathrm d\langle Z,W\rangle_t=\rho\,\mathrm dt.
 ```
 
-`dynamics.cuh` and `dynamics_impl.cuh` contain only the model-specific path
-mapping: prepare invariant coefficients, create `(log_spot, variance)`,
-transform `Y_i` into `v_i`, and advance `S_i`. It deliberately does not pretend
-to be a Markovian `t -> t + dt` dynamics policy.
+## Parameters
+
+| Symbol | Field | Meaning |
+|---|---|---|
+| S₀ | `spot` | Initial spot |
+| r | `risk_free_rate` | Continuously compounded risk-free rate |
+| q | `dividend_yield` | Continuous dividend yield |
+| ξ₀ | `xi_0` | Flat initial forward variance |
+| η | `eta` | Log-variance scale |
+| H | `hurst_exponent` | Hurst exponent |
+| ρ | `rho` | Spot and volatility Brownian correlation |
 
 ## Numerical scheme
 
@@ -31,8 +40,7 @@ stationary contribution of earlier cells is a linear convolution evaluated by
 FFT. The inverse convolution is consumed in bounded path chunks, so workspace
 size is independent of the total Monte Carlo path count.
 
-The model follows Bayer, Friz and Gatheral (2016). The simulation follows the
-hybrid scheme of Bennedsen, Lunde and Pakkanen (2017).
+The model and hybrid discretization are described by [Bayer, Friz and Gatheral](https://doi.org/10.1080/14697688.2015.1099717) and [Bennedsen, Lunde and Pakkanen, hybrid simulation](https://arxiv.org/abs/1507.03004).
 
 ## Several correlated rough assets
 
@@ -50,3 +58,12 @@ Bergomi and rough SABR). Combining several Gaussian rough factors that include
 a resolvent or log-modulated kernel is rejected until their cross-kernel
 singular-cell integrals are implemented. Causal feedback factors do not need
 these Gaussian bridge residuals.
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) — Define the model inputs.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

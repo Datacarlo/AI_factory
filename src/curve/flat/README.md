@@ -1,13 +1,16 @@
 # Flat curve
 
-`FlatCurveParameters` represents a continuously compounded zero curve with
-one finite coordinate, `rate`:
+`FlatCurveParameters` stores one continuously compounded rate. It determines both the forward rate and the discount factor.
 
 ```math
 z(0,T)=f(0,T)=r,\qquad P(0,T)=\exp(-rT).
 ```
 
-The implementation exposes the same analytical and dataset contracts as the
-Nelson--Siegel and Svensson curve families. Negative rates are valid. The
-`curve.rate` sensitivity is a parallel initial-curve shift; it is not an
-independent bump of a fitted short-rate model's initial stochastic factor.
+A change in the flat rate moves the whole initial yield curve in parallel. A fitted short-rate model has a separate stochastic factor. Negative flat rates are valid.
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [term_structure.cuh](term_structure.cuh) · [term_structure_impl.cuh](term_structure_impl.cuh) — Evaluate the curve at a requested maturity.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.

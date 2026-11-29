@@ -1,0 +1,38 @@
+# European swaptions
+
+At the single exercise date, value the right to enter a fixed-for-floating swap.
+
+```math
+A(t)=\sum_{T_i>t}\delta_iP(t,T_i),\quad F(t)=\frac{1-P(t,T_n)}{A(t)},\quad E(t)=N\max\{e\,A(t)(F(t)-K),0\}.
+```
+
+At an exercise date t, A(t) is the annuity of the remaining payments. A payer has e = +1 and a receiver e = −1. Resolve the fixed rate once at issue for the swap starting at the first exercise date S.
+
+```math
+K=\frac{P(0,S)-P(0,T_n)}{\sum_i\delta_iP(0,T_i)}+s_K.
+```
+
+The option has a single exercise at S. The catalogue uses regular payments with one accrual fraction per coupon. [Swaption pricing methods](../../fixed_income/README.md).
+
+With an initial par rate of 3% and a quoted `strike` of 0.005, the payer has the right to pay a fixed rate of 3.5% on the underlying swap.
+
+## Dataset parameters
+
+| Field | Meaning |
+|---|---|
+| `notional` | Contract notional N. |
+| `strike` | Annualized decimal spread from the initial par swap rate. A spread of 0.005 means +50 bp. |
+| `exercise_time` | Exercise date and underlying swap start T_e in business days. |
+| `payment_interval` | Constant number of business days between fixed-leg payments. |
+| `payment_count` | Number of fixed-leg payments. |
+| `accrual_fraction` | Constant contractual year fraction delta for each coupon. |
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Contract inputs and their admissible values.
+- [pricing_policy.cuh](pricing_policy.cuh) — Observe the contract and compute its payoff.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [dataset.cpp](dataset.cpp) · [dataset.hpp](dataset.hpp) — Read and validate parameter rows.
+- [monte_carlo_pricing_policy.cuh](monte_carlo_pricing_policy.cuh) — Terminal European-swaption payoff over exact joint factor/integral simulation.
+- [pricing_row.cuh](pricing_row.cuh) — Model/product/calendar preparation shared by analytic and Monte Carlo swaptions.
+- [schedule.cuh](schedule.cuh) — Device-side schedule views shared by every European-swaption model.

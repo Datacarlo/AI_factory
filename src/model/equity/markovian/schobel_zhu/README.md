@@ -1,6 +1,6 @@
 # Schöbel–Zhu
 
-[Dynamics](#dynamics) · [Related contracts](#related-contracts)
+Signed volatility reverts to a long-run level. Simulate its Gaussian endpoint and update log spot with the starting volatility and a correlated shock.
 
 ## Dynamics
 
@@ -42,8 +42,17 @@ and advances $`\log S_t`$ by an Euler step using the left-end volatility.
 | $`\gamma`$ | `volatility_of_volatility` | Volatility diffusion scale |
 | $`\rho`$ | `correlation` | Brownian correlation |
 
-The model follows [Schöbel and Zhu (1999)](https://www.econstor.eu/handle/10419/104833).
+The model follows [Schöbel and Zhu (1999)](https://doi.org/10.1023/A:1009803506170).
 
-## Related contracts
+## Simulation reference
 
-Shared product and engine contracts: [Markovian equity entry point](../README.md).
+- [Gillespie, exact simulation of an Ornstein–Uhlenbeck process and its integral](https://doi.org/10.1103/PhysRevE.54.2084)
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

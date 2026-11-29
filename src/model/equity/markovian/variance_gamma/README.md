@@ -1,6 +1,6 @@
 # Variance Gamma
 
-[Dynamics](#dynamics) · [Related contracts](#related-contracts)
+Draw a gamma business-time increment, then a normal return conditional on that clock. The exponential moment of the increment supplies the martingale correction.
 
 ## Dynamics
 
@@ -48,6 +48,15 @@ between requested dates.
 
 The model follows [Madan, Carr, and Chang (1998)](https://doi.org/10.1023/A:1009703431535).
 
-## Related contracts
+## Simulation reference
 
-Shared product and engine contracts: [Markovian equity entry point](../README.md).
+- [Marsaglia and Tsang, gamma sampling](https://doi.org/10.1145/358407.358414)
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

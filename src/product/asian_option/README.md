@@ -1,0 +1,25 @@
+# Arithmetic Asian options
+
+Apply the call or put payoff to the arithmetic mean of the observed spots.
+
+```math
+A=\frac{1}{n+1}\sum_{j=0}^n S_{t_j},\qquad \max\{s(A-K),0\}.
+```
+
+Here s = +1 for a call and −1 for a put. Each of the n + 1 observed spots has equal weight. The observation grid includes inception and maturity.
+
+Multiply each quoted spot ratio by the central S₀ to obtain its absolute contract level. Hold that level fixed for model sensitivities.
+
+## Dataset parameters
+
+| Field | Meaning |
+|---|---|
+| `strike` | Ratio to the issue spot S₀. |
+| `maturity` | Time from issue to maturity, in business days (252 per year). |
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) — Contract inputs passed to the pricing engine.
+- [pricing_policy.cuh](pricing_policy.cuh) — Observe the contract and compute its payoff.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [dataset.cpp](dataset.cpp) · [dataset.hpp](dataset.hpp) — Read and validate parameter rows.

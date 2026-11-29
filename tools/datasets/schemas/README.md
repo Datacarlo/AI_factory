@@ -1,77 +1,23 @@
-# Dataset metadata
+# Reading a dataset
 
-`recipe.yaml` exists before a run. It names the generator, the output JSON and,
-for pricing, the exact input dataset paths and numerical plan. Parameter
-recipes keep their sampling bounds; product recipes keep the parameter units,
-calendar and payoff. The generation receipt is the sibling `generation.yaml`,
-so the recipe does not name it.
+**Samples** pair model parameters and maturity with simulated values. **Single-asset pricing rows** give the model parameters, product parameters, optional curve, price and available sensitivities. **Multi-asset rows** refer to supporting datasets by ID.
 
-The JSON holds data and stable identifiers: dataset ID, families, optional
-option side, row count, input dataset IDs, and rows. It contains no URL or
-catalogue path. The recipe resolves input IDs to paths. Moving the catalogue
-therefore does not change the JSON checksum.
+## Units and uncertainty
 
-Published `generation.yaml` version 4 records input and output paths with
-SHA-256, plus known CPU, GPU and software versions. No generation receipt
-publishes execution durations: shared hardware and implementation changes make
-them unsuitable as dataset performance promises. Operational durations remain
-in campaign logs; native generators emit a `generation_timing` JSON log event.
-The receipt does not fingerprint the recipe, generator, executable or build. If a published JSON is edited coherently, update its output SHA-256;
-if a published input JSON is normalized or replaced, update the dependent
-input SHA-256 only after checking that the intended numerical input rows are
-unchanged. See `tools/datasets/refresh_generation.py`.
+The JSON header gives the time and quote conventions. A strike of 1.05 quoted relative to the initial spot means 105% of that spot. A rate spread uses the unit named in the contract. Preserve these units when interpreting the gradient.
 
-The top-level presentation order is `schema_version`, `status`, `inputs`,
-`output`, `hardware`, then `software`. Omit a field when its evidence
-is unavailable or inapplicable; keep the relative order of fields that are
-present. In particular, do not invent software versions for historical
-receipts. Legacy receipts with timing remain readable for collection; refreshing
-or publishing them drops that field.
+For Monte Carlo results, the standard error measures sampling uncertainty in the estimated mean. A gradient standard error refers to its sensitivity estimate. Neither measures time-grid bias or model error.
 
-Version 1–3 receipts remain readable. `campaign.schema.yaml` governs
-separately staged campaign checkpoints.
+European equity call and put datasets outside Black–Scholes also report annualized Black–Scholes implied volatility as a decimal. The solver uses the reported central price. It returns zero at expiry or at or below discounted intrinsic value. At the upper price bound it inverts just below the bound.
 
-The publication checks require coherent IDs, row counts, finite prices and
-standard errors, and the sensitivity columns named by the recipe. They do not
-require an exact set or order of presentation fields in the JSON. The tests
-exercise these data checks without depending on hard-coded catalogue counts
-or on datasets from a separate generation campaign.
+## Recipe and generation record
 
-## Pricing recipe presentation
+The recipe specifies the method, inputs and selection. With rejection, the candidate count can exceed the published row count. The [row mapping](../../../src/pricing_rows/README.md) explains how to reconstruct the selection.
 
-Single-asset prices, price gradients and multi-asset prices share the formatter
-in `tools/datasets/metadata_format.py`. Their fields appear in this order:
+A generation record lists status, inputs, output, hardware and software where applicable. It records SHA-256 checksums for the data files. Use the [compatibility checker](../check_dataset_compatibility.py) to verify a downloaded dataset.
 
-1. Identity: version, kind, dataset ID, optional option side, generator.
-2. Data: inputs, output, row layout and output channels when specified.
-3. Construction: row count (or candidate row count), mapping, shard, curve
-   assignment and rejection rules.
-4. Conventions and calculation: quote convention, numerical method, central
-   evaluation details when applicable, time grid or exact time representation.
-5. Sampling: paths per price, random number generator and seeds.
-6. Sensitivities: bump rules and coordinates, reconstruction formulas,
-   sensitivity strategy, exercise replay and error scope.
-7. Execution settings when specified: team size, rows per launch, streams,
-   threads per block, paths per team, path chunk size and checkpoint rows.
+## In this folder
 
-A fixed simulation grid uses the same `time_grid` fields in every engine:
-
-```yaml
-time_grid:
-  steps_per_year: 504
-  simulation_steps_per_day: 2
-  delta_t: 1 / 504
-```
-
-The historical seven heterogeneous multi-asset datasets instead use `252`,
-`1`, and `1 / 252`. Their barrier monitoring frequency is recorded separately
-inside `time_grid.monitoring`; monitoring and simulation need not have the same
-frequency. Exact transitions and closed-form methods must not acquire a
-fictitious fixed simulation grid for presentation consistency. Keep their
-`time_representation` where applicable. Omit inapplicable fields, preserve
-unknown extension fields, and never reorder sensitivity coordinates or rows.
-
-Generation receipts use the common top-level order above. Within hardware,
-use device, CPU model, GPU name, UUID, compute capability and driver version;
-within software, use CMake, C++ compiler, CUDA compiler, CUDA target
-architectures, nlohmann-json and MathDx. Only known values are recorded.
+- [recipe.schema.yaml](recipe.schema.yaml) — Fields describing the requested dataset and its generation settings.
+- [generation.schema.yaml](generation.schema.yaml) — Fields recording the completed run and its outputs.
+- [campaign.schema.yaml](campaign.schema.yaml) — Fields used to describe a group of generation jobs.

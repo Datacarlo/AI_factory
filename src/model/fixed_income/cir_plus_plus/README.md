@@ -1,6 +1,16 @@
 # CIR++
 
-[Dynamics](#dynamics) · [Core formulas](#core-formulas) · [Integration](#integration)
+A deterministic shift fits the CIR factor to the market curve. It rescales conditional bonds and bond options. The total short rate can be negative even though the stochastic factor stays nonnegative.
+
+## Parameters
+
+| Symbol | Field | Meaning |
+|---|---|---|
+| κ | `mean_reversion` | Mean-reversion coefficient |
+| θ | `long_term_mean` | Long-run level of the CIR factor |
+| σ | `volatility` | Square-root diffusion scale |
+| y₀ | `initial_state` | Initial unshifted CIR factor |
+| Pᴹ(0,T) | Separate curve | Initial market discount curve |
 
 ## Dynamics
 
@@ -15,8 +25,7 @@ $$
 
 Here `initial_state` is the factor `y0`, not the initial short rate.
 The process parameters and domain checks are shared with CIR. The exact
-noncentral-chi-square transition supports both Feller regimes. Samples contain
-the nonnegative factor `y`; the total rate may be negative after shifting.
+noncentral-chi-square transition supports both Feller regimes. The factor stays nonnegative. The shifted rate may be negative.
 
 Flat, Nelson–Siegel and Svensson supply the initial market curve. Neither the
 parameter dataset nor the factor sampler owns a curve.
@@ -60,15 +69,17 @@ bonds, exercise values and numeraire values differ. Exercise coefficients use
 absolute dates: a fitted bond cannot be replaced by a time-zero bond with the
 same tenor. No fine grid or simulated rate integral is introduced.
 
-The capability manifest owns the supported curves, their product bindings,
-recipes and CMake registration. Each Bermudan recipe uses `2^20`
-trajectories per price. Parameters follow the ordered 900 core / 100 stress
-policy. Launch profiles remain defaults to measure on the user's GPU.
+## Simulation reference
 
-These checks are not catalogue certification. Price recipes retain
-`verified: false` until all core and stress rows have persistent independent
-references. Premia exposes `CirPP1D/STDi`: bond and swaption closed forms,
-`FD_GaussZBO`, `TR_CAPFLOOR` and `TR_SwaptionCIRpp1D`. Their operational
-qualification must precede publication. `CirPP2D`, a credit model, is not CIR++.
+- [CIR factor transitions and simulation conventions](../cir/README.md)
 
-Shared contracts: [fixed-income entry point](../README.md).
+## In this folder
+
+- [parameters.hpp](parameters.hpp) — Define the model inputs.
+- [dynamics.cuh](dynamics.cuh) — Connect the model to its simulation policy.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [fitted_analytics.cuh](fitted_analytics.cuh) — Evaluate conditional bond prices and rate-model quantities.
+- [flat/](flat/) · [nelson_siegel/](nelson_siegel/) · [svensson/](svensson/) — Pricing and analytics for each supported initial curve.
+- [correlated_dynamics.cuh](correlated_dynamics.cuh) — Use the model within a correlated multi-asset simulation.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

@@ -1,41 +1,12 @@
-# Source modules
+# Pricing library
 
-`src` contains concrete models, products and curves alongside reusable
-simulation and pricing modules. Code is placed with the component that owns
-its contract; sharing alone does not create a separate directory level.
+A price combines a model, a contract and a numerical method. For example, a Heston call uses the [Heston dynamics](model/equity/markovian/heston/README.md) and a [European payoff](product/european_option/). Its dataset recipe selects the pricing engine.
 
-| Directory | Responsibility |
-|---|---|
-| `model/` | Concrete equity and fixed-income model policies and bindings |
-| `product/` | Product parameters, observations and payoff policies |
-| `curve/` | Curve parameterizations and datasets |
-| `closed_form/` | Generic analytic pricing, including lognormal option identities |
-| `correlation/` | Host correlation datasets, packed Cholesky, correlated Brownian steps |
-| `cuda/` | CUDA errors and kernel diagnostics |
-| `datasets/` | Structural validation of input datasets |
-| `dynamics/` | Model-state contracts and generic path advancement |
-| `equity/` | Shared equity observables and single-asset pricing adapters |
-| `fixed_income/` | Shared rate analytics and numerical identities |
-| `longstaff_schwartz/` | Early-exercise execution and regression |
-| `monte_carlo/` | Generic pricing kernels and moment reduction |
-| `multi_asset/` | Correlated model packs, basket observation and joint pricing kernels |
-| `payoff/` | Product-independent payoff primitives |
-| `philox/` | Counter-based RNG, independent domains and random laws |
-| `price_gradients/` | Sensitivity plans and reconstruction shared by engines |
-| `pricing_rows/` | Compact dataset joins and device-row reconstruction |
-| `probability/` | Deterministic probability functions and CDFs |
-| `sample/` | Generic model-sample execution |
-| `schedule/` | Time grids and contractual observation calendars |
-| `volterra/` | Gaussian-Volterra kernels and FFT execution |
+## In this folder
 
-`multi_asset/` uses the shared dynamics contracts and Monte Carlo moment
-reduction. Volterra FFT code depends on `correlation/` for Brownian cells,
-without depending on the joint pricing engine. Files defining `__global__`
-functions have `kernel` in their filename.
+- **Models** — [Markovian equity](model/equity/markovian/README.md), [rough equity](model/equity/rough/README.md) and [short rates](model/fixed_income/README.md).
+- **Contracts** — [payoffs and exercise](product/README.md), [dates](schedule/README.md) and [yield curves](curve/README.md).
+- **Pricing** — [closed forms](fixed_income/README.md), [Monte Carlo](monte_carlo/README.md), [early exercise](longstaff_schwartz/README.md) and [several correlated assets](multi_asset/README.md).
+- **Sensitivities** — [finite differences and analytical derivatives](price_gradients/README.md), [common random numbers](monte_carlo/price_gradients/README.md) and [early-exercise replay](longstaff_schwartz/price_gradients/README.md).
 
-`sample.cuh` is the public sampling facade. The small cross-cutting primitives
-`compensated_sum.cuh` and `workspace_layout.hpp` remain at the root.
-
-Multi-asset Athena, Phoenix and Phoenix Memory contracts are documented in
-[`product/multi_asset_autocall`](product/multi_asset_autocall/README.md). They
-reuse the joint equity/rate engine and discount each payment at its observation.
+The [catalogue](../catalog/README.md) pairs these components to generate datasets.

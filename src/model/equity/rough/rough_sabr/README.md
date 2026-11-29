@@ -1,5 +1,7 @@
 # Rough SABR
 
+A hybrid FFT constructs lognormal rough volatility. The spot has CEV elasticity and an absorbing Lamperti update below unit elasticity. At unit elasticity the dynamics recover rough Bergomi under the matching parameters.
+
 ## Model
 
 The CUDA implementation uses the normalized Gaussian Volterra kernel
@@ -41,6 +43,19 @@ avoids the loss of float precision caused by reconstructing a large Lamperti
 coordinate when `beta` is close to one. Absorption is a convention of this
 time-stepping scheme; crossings within a step are not resolved.
 
+## Parameters
+
+| Symbol | Field | Meaning |
+|---|---|---|
+| S₀ | `spot` | Initial spot |
+| r | `risk_free_rate` | Continuously compounded risk-free rate |
+| q | `dividend_yield` | Continuous dividend yield |
+| ξ₀ | `xi_0` | Initial variance per unit of squared spot |
+| η | `eta` | Log-variance scale |
+| H | `hurst_exponent` | Hurst exponent |
+| ρ | `rho` | Spot and volatility Brownian correlation |
+| β | `beta` | Spot elasticity |
+
 ## Numerical scheme
 
 The implementation uses the shared kappa=1 hybrid discretization. The singular
@@ -53,3 +68,17 @@ The model convention follows the rough-SABR formulation of Fukasawa and
 Gatheral. There is no parameter conversion for `eta`: their log-variance
 coefficient becomes `eta/2` in `alpha=sqrt(xi)`, which also preserves the
 exact rough-Bergomi `beta=1` limit.
+
+## References
+
+- [Fukasawa and Gatheral, rough SABR dynamics](https://arxiv.org/abs/2105.05359)
+- [Bennedsen, Lunde and Pakkanen, hybrid simulation](https://arxiv.org/abs/1507.03004)
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) — Define the model inputs.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.

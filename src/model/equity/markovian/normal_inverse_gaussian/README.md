@@ -1,6 +1,6 @@
-# Normal Inverse Gaussian
+# Normal inverse Gaussian
 
-[Dynamics](#dynamics) · [Related contracts](#related-contracts)
+An inverse-Gaussian clock sets the mean and variance of a conditional normal return. The exponential moment fixes the drift of the stock.
 
 ## Dynamics
 
@@ -53,6 +53,15 @@ between requested dates.
 
 The model follows [Barndorff-Nielsen (1997)](https://doi.org/10.1111/1467-9469.00045).
 
-## Related contracts
+## Simulation reference
 
-Shared product and engine contracts: [Markovian equity entry point](../README.md).
+- [Michael, Schucany and Haas, inverse-Gaussian sampling](https://doi.org/10.1080/00031305.1976.10479147)
+
+## In this folder
+
+- [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
+- [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
+- [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
+- [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
+- [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [product/](product/) — Pricing entry points grouped by contract.
