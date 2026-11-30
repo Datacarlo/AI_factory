@@ -78,7 +78,7 @@ same tenor. No fine grid or simulated rate integral is introduced.
 - [parameters.hpp](parameters.hpp) — Define the model inputs.
 - [dynamics.cuh](dynamics.cuh) — Connect the model to its simulation policy.
 - [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
-- [fitted_analytics.cuh](fitted_analytics.cuh) — Evaluate conditional bond prices and rate-model quantities.
+- [fitted_analytics.cuh](fitted_analytics.cuh) · [fitted_analytics_impl.cuh](fitted_analytics_impl.cuh) — Evaluate conditional bond prices and rate-model quantities.
 - [flat/](flat/) · [nelson_siegel/](nelson_siegel/) · [svensson/](svensson/) — Pricing and analytics for each supported initial curve.
 - [correlated_dynamics.cuh](correlated_dynamics.cuh) — Use the model within a correlated multi-asset simulation.
 - [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.

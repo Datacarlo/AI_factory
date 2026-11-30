@@ -1,9 +1,18 @@
-"""Create compact training leaves for published equity pricing datasets."""
+"""Create compact training leaves for single-asset pricing datasets."""
 from pathlib import Path
 import argparse
 from .data import inspect_dataset, input_specification
 from .io import repository_root, write_json, write_yaml
 from .recipes import ARCHITECTURES, LAMBDAS, ENTRYPOINT, make_recipe
+
+
+RATE_LAMBDAS = {
+    'caplets': (0.1, 1., 10.), 'floorlets': (0.1, 1., 10.),
+    'european_payer_swaptions': (0.01, 0.1, 1.), 'european_receiver_swaptions': (0.01, 0.1, 1.),
+    'bermudan_payer_swaptions': (0.001, 0.01, 1.), 'bermudan_receiver_swaptions': (0.001, 0.01, 1.),
+    'zero_coupon_bond_calls': (0.01, 0.1, 1.), 'zero_coupon_bond_puts': (0.01, 0.1, 1.),
+    'zero_coupon_bond_up_and_out_calls': (0.0001, 0.001, 0.01),
+}
 
 
 def add_dataset(root: Path, logical_path: str):
@@ -14,7 +23,8 @@ def add_dataset(root: Path, logical_path: str):
     inputs = input_specification(context)
     variants = [('price', 0.)]
     if record['kind'] == 'price_gradients':
-        variants += [('sobolev', value) for value in LAMBDAS]
+        grid = RATE_LAMBDAS[record['product']] if Path(logical_path).parts[2] == 'fixed_income' else LAMBDAS
+        variants += [('sobolev', value) for value in grid]
     for size in ARCHITECTURES:
         for method, value in variants:
             recipe = make_recipe(record, inputs, size, method, value)

@@ -6,12 +6,32 @@ A quote of 0.95 has different meanings across contracts. An equity vanilla fixes
 
 ## In this folder
 
-Each subfolder defines one contract or a family of contracts. Two files here share payoff logic across families.
+- [european_option/](european_option/) — Terminal call and put.
+- [straddle/](straddle/) — Combined call and put at one strike.
+- [digital_option/](digital_option/) · [asset_or_nothing_option/](asset_or_nothing_option/) — Binary payoffs settled in cash or in the asset.
+- [gap_option/](gap_option/) — Separate trigger and payoff strikes.
+- [forward_start_option/](forward_start_option/) — Strike fixed at a future reset.
+- [american_option/](american_option/) — Early exercise of a call or put.
+- [asian_option/](asian_option/) · [geometric_asian_option/](geometric_asian_option/) — Arithmetic and geometric averages of observed spots.
+- [lookback_option/](lookback_option/) — Payoff on the running maximum.
+- [up_and_in_option/](up_and_in_option/) · [up_and_out_option/](up_and_out_option/) — Upper knock-in and knock-out barriers.
+- [down_and_in_option/](down_and_in_option/) · [down_and_out_option/](down_and_out_option/) — Lower knock-in and knock-out barriers.
+- [double_knock_out_option/](double_knock_out_option/) — Upper and lower knock-out barriers.
+- [up_one_touch/](up_one_touch/) · [up_no_touch/](up_no_touch/) — Cash payments conditional on hitting or avoiding an upper barrier.
+- [range_accrual/](range_accrual/) — Coupons accrued inside a performance range.
+- [cliquet/](cliquet/) — Locally capped and floored returns.
+- [athena_autocall/](athena_autocall/) — Autocall with accumulated redemption gains.
+- [phoenix_autocall/](phoenix_autocall/) · [phoenix_memory_autocall/](phoenix_memory_autocall/) — Coupon-bearing autocalls with and without coupon memory.
+- [phoenix_coupon_memory_path_policy.cuh](phoenix_coupon_memory_path_policy.cuh) — Shared Phoenix coupon and redemption logic.
+- [basket_call/](basket_call/) · [best_of_call/](best_of_call/) · [worst_of_call/](worst_of_call/) — Vanilla options on mean, best or worst performance.
+- [terminal_basket_option_path_policy.cuh](terminal_basket_option_path_policy.cuh) · [terminal_basket_call_path_policy.cuh](terminal_basket_call_path_policy.cuh) — Shared terminal basket payoff and its original call interface.
+- [basket_down_and_out_call/](basket_down_and_out_call/) — Call on the mean performance with a lower barrier.
+- [multi_asset_autocall/](multi_asset_autocall/) — Autocalls with separate performance indicators for each condition.
+- [rate_option/](rate_option/) — Caplets and floorlets.
+- [zero_coupon_bond_option/](zero_coupon_bond_option/) · [zero_coupon_bond_up_and_out/](zero_coupon_bond_up_and_out/) — Bond options and the monitored upper-barrier call.
+- [european_swaption/](european_swaption/) · [bermudan_swaption/](bermudan_swaption/) — Swap entry at one date or a choice of dates.
 
-- [phoenix_coupon_memory_path_policy.cuh](phoenix_coupon_memory_path_policy.cuh) — Shared coupon and redemption rules for the two single-asset Phoenix variants.
-- [terminal_basket_option_path_policy.cuh](terminal_basket_option_path_policy.cuh) — Shared terminal payoff for basket, best-of and worst-of options.
-
-## Terminal equity options
+### Terminal equity options
 
 - [European call or put](european_option/). A call pays max(S − K, 0) at maturity. A put pays max(K − S, 0).
 - [Straddle](straddle/). A call and put with the same strike pay |S − K|.
@@ -19,7 +39,7 @@ Each subfolder defines one contract or a family of contracts. Two files here sha
 - [Gap option](gap_option/). One strike determines whether the option pays. A separate strike determines the amount. A triggered call pays S minus the payoff strike, which can be negative.
 - [Forward start](forward_start_option/). The absolute strike is a multiplier times the spot observed at the reset date. The call or put settles at maturity.
 
-## Path-dependent equity options
+### Path-dependent equity options
 
 - [Arithmetic Asian](asian_option/) and [geometric Asian](geometric_asian_option/). Apply a call or put payoff to the arithmetic or geometric average of the observed spots.
 - [Fixed-strike lookback call](lookback_option/). Pay the positive part of the observed maximum spot minus the strike.
@@ -29,15 +49,15 @@ Each subfolder defines one contract or a family of contracts. Two files here sha
 - [Cliquet](cliquet/). Multiply each period’s return by its participation rate and clip it to the local bounds. Sum the clipped returns and apply the global bounds. Pay one plus this return at maturity.
 - [American call or put](american_option/). The holder can exercise before or at maturity. The numerical price compares immediate exercise with estimated continuation on an exercise grid.
 
-## Autocalls
+### Autocalls
 
 [Athena](athena_autocall/) accumulates gain until a qualifying redemption. [Phoenix](phoenix_autocall/) tests a coupon at each fixing. [Phoenix with memory](phoenix_memory_autocall/) also pays missed coupons when the coupon condition next holds. A surviving note tests capital protection at maturity.
 
-## Multi-asset products
+### Multi-asset products
 
 [Basket](basket_call/), [best-of](best_of_call/) and [worst-of](worst_of_call/) options use the average, highest or lowest terminal performance. Each asset is divided by its own initial spot. The [basket down-and-out call](basket_down_and_out_call/) monitors the average performance. [Multi-asset autocalls](multi_asset_autocall/README.md) specify which performance drives each condition.
 
-## Interest rate products
+### Interest rate products
 
 - [Caplet or floorlet](rate_option/). On the payment date, pay notional times the accrual fraction times the positive difference between the reset rate and strike (reversed for a floorlet).
 - [Bond call or put](zero_coupon_bond_option/). At option expiry T, compare the price of a bond maturing at U > T with the strike. The [up-and-out bond call](zero_coupon_bond_up_and_out/README.md) also monitors an upper bond-price barrier.

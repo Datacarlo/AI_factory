@@ -27,3 +27,13 @@ The two-factor G2 and G2++ implementations price European swaptions by terminal 
 - [jamshidian.cuh](jamshidian.cuh) · [jamshidian_cooperative.cuh](jamshidian_cooperative.cuh) — Decompose one-factor European swaptions into bond options.
 - [correlated_gaussian_rate.cuh](correlated_gaussian_rate.cuh) · [correlated_two_factor_gaussian_rate.cuh](correlated_two_factor_gaussian_rate.cuh) — Advance Gaussian rates alongside other assets.
 - [price_gradients/](price_gradients/) — Prepare and evaluate rate and contract sensitivities.
+- [analytics_concepts.cuh](analytics_concepts.cuh) — Interfaces for shared bond, rate and swaption analytics.
+- [bermudan_swaption_continuation_state.cuh](bermudan_swaption_continuation_state.cuh) — Generic structure-of-arrays projections of joint short-rate states for early exercise.
+- [fitted_correlated_rate.cuh](fitted_correlated_rate.cuh) — Curve fitting shared by correlated short-rate factors.
+- [fixed-income-rate-identities-reference.md](fixed-income-rate-identities-reference.md) — Bond and rate identities used by the pricing routines.
+- [mean-reverting-gaussian-transition-reference.md](mean-reverting-gaussian-transition-reference.md) — Derive the joint Gaussian transition for factors and their integrals.
+- [mean_reverting_gaussian.cuh](mean_reverting_gaussian.cuh) — Stable reusable moments for one Gaussian mean-reverting factor.
+- [no_curve.hpp](no_curve.hpp) — Placeholder for short-rate models without a fitted initial curve.
+- [resolved_strike_filter.hpp](resolved_strike_filter.hpp) — Stable selection of fixed-income contracts with positive resolved rate strikes.
+- [scalar_rate_continuation_state.cuh](scalar_rate_continuation_state.cuh) — Minimal structure-of-arrays scalar-rate projection for pricing without a pathwise integral.
+- [swaption_side.cuh](swaption_side.cuh) — Compile-time orientation of an option on a payer or receiver swap.

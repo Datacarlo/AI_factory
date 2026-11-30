@@ -9,3 +9,4 @@ The manifest declares sensitivity coordinates. The strategy map and bump overrid
 - [coverage.py](coverage.py) — Inventory Markovian pricing bindings and their published derivative orders.
 - [render.py](render.py) — Render gradient wrappers from complete engine-owned C++ templates.
 - [strategy_map.py](strategy_map.py) — Equity strategy decisions for diagonal Hessians and first-order gradients.
+- [`__init__.py`](__init__.py) — Python package for sensitivity binding generation.

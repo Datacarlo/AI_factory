@@ -11,3 +11,5 @@ Multi-asset tests check correlated innovations, rough drivers and the short rate
 - [mixed_heterogeneous_rough_cuda_test.cu](mixed_heterogeneous_rough_cuda_test.cu) — Check mixed-model baskets containing rough and Markovian assets.
 - [mixed_rough_path_parity_kernel_cuda_test.cu](mixed_rough_path_parity_kernel_cuda_test.cu) — Joint rough/Markov payoff versus the same correlated marginal paths.
 - [multi_asset_autocall_kernel_cuda_test.cu](multi_asset_autocall_kernel_cuda_test.cu) — Check coupon and redemption amounts on known paths, then exercise the simulation with stochastic rates.
+- [multi_asset_cuda_test.cu](multi_asset_cuda_test.cu) — Check joint simulation, pricing and the handling of cross-asset correlations.
+- [multi_asset_levy_kernel_cuda_test.cu](multi_asset_levy_kernel_cuda_test.cu) — Gaussian factor coupling for exact NIG and VG one-step transitions.

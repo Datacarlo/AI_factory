@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 import torch
+from .fixed_income import normalized_derivatives
 from collections.abc import Iterable
 
 from learning.common.data.contracts import PricingTensorSchema
@@ -146,10 +147,8 @@ def evaluate(
             )[0]
         if schema.gradients:
             assert full_normalized_derivatives is not None
-            normalized_derivatives = full_normalized_derivatives.index_select(
-                1, gradient_indices
-            )
-            raw_derivatives = normalized_derivatives / gradient_scale
+            target_derivatives = normalized_derivatives(full_normalized_derivatives, gradient_indices, feature_scale, batch)
+            raw_derivatives = target_derivatives / gradient_scale
             gradient.add(
                 raw_derivatives.detach(),
                 batch["gradients"].to(device),
