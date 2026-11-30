@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/markovian/variance_gamma/price_gradients/geometric_asian_calls/variance_gamma_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient.json
+    sha256: 93d7c5399f46d51448f4051f0660b625d43dbf9c437e4b2572742c7c85d65254
+  model:
+    path: datasets/parameters/model/equity/markovian/variance_gamma/parameters/variance_gamma_01.json
+    sha256: ac15d0efe70e1d173a0ec7dcbc2d7390a4dd419715a675804e76ed5de4a5a92f
+  product:
+    path: datasets/parameters/product/geometric_asian_option/geometric_asian_options_01_shard00.json
+    sha256: fc3625a9c446eebf0e74954cfcc48adf2e70ac52d79435ebbc137736aa797ff8
+output:
+  model:
+    path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/geometric_asian_calls/variance_gamma_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_1/model.pt
+    sha256: 36f137975651353c21b4193e6c5cad60b10a2ccaaf4a8748df4ebb210d03c120
+  metrics:
+    path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/geometric_asian_calls/variance_gamma_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_1/metrics.json
+    sha256: 0a5e96ecfa35eeb4e62255ec56bee66c13d6fa1f486c90095fab54c418f4a8b9
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

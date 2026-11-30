@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/rough_bergomi/price_gradients/up_no_touches/rough_bergomi_01__up_no_touches_01__01_cartesian_shard00_price_gradient.json
+    sha256: 4b80199a11e979188dc3b2a972062460a5bc041c14c09a4a4830b972d1669bf8
+  model:
+    path: datasets/parameters/model/equity/rough/rough_bergomi/parameters/rough_bergomi_01.json
+    sha256: dc8640a9dd704a06dfcc4c4c2cb134d423220f41744c363959daeeb840d48372
+  product:
+    path: datasets/parameters/product/up_no_touch/up_no_touches_01_shard00.json
+    sha256: d044ce73905cc06418e00c4b35b07bc82122ad4531f029aac8955254d80a61e6
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/rough_bergomi/price_gradients/up_no_touches/rough_bergomi_01__up_no_touches_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.1/model.pt
+    sha256: f2597ca37cfd064910d5903d2d31d74bb0c0bda9d1d2209a04a67646a1bf1cf7
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/rough_bergomi/price_gradients/up_no_touches/rough_bergomi_01__up_no_touches_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.1/metrics.json
+    sha256: 29dd6d3c5092038560d2f9e3b9a29dc6df023e1cd119e96a9b97b2b8c3880c92
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

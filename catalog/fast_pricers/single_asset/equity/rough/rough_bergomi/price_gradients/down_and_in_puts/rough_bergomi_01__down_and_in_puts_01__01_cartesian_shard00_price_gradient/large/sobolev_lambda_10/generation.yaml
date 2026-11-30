@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/rough_bergomi/price_gradients/down_and_in_puts/rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient.json
+    sha256: e0ec338d6ec6019b042e17e00a8e01d3c3a8135ce06a291259fc8edd5f7541d7
+  model:
+    path: datasets/parameters/model/equity/rough/rough_bergomi/parameters/rough_bergomi_01.json
+    sha256: dc8640a9dd704a06dfcc4c4c2cb134d423220f41744c363959daeeb840d48372
+  product:
+    path: datasets/parameters/product/down_and_in_option/down_and_in_options_01_shard00.json
+    sha256: fe751f1ba02e76f97c8ad20be1d62bddd5923fe0846fd5968e8310067c3ef036
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/rough_bergomi/price_gradients/down_and_in_puts/rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/large/sobolev_lambda_10/model.pt
+    sha256: 3127b28e743db1d9930bb92db4e5f0247b9ab411d98d7664e9fe018c73547350
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/rough_bergomi/price_gradients/down_and_in_puts/rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/large/sobolev_lambda_10/metrics.json
+    sha256: a7a53bcf1607154340feb4cdb277ed132a5e905a011ef52dfdcc4f7bc6c6318f
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

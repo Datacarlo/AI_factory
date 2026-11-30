@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "count": 2152,
+  "count": 2156,
   "datasets": [
     {
       "source": "multi_asset/basket_down_and_out_call/five_bates_vasicek_basket_down_and_out_calls_100k_01",
@@ -641,8 +641,8 @@
       "product": "best_of_option",
       "output": "datasets/multi_asset/best_of_option/five_quadratic_rough_heston_cir_best_of_calls_100k_02.json",
       "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
+      "ready": true,
+      "recipeMatchesReceipt": true,
       "catalogPath": "catalog/multi_asset/best_of_option/five_quadratic_rough_heston_cir_best_of_calls_100k_02",
       "originalOutput": "datasets/multi_asset/best_of_option/five_quadratic_rough_heston_cir_best_of_calls_100k_02.json"
     },
@@ -1369,8 +1369,8 @@
       "product": "worst_of_option",
       "output": "datasets/multi_asset/worst_of_option/five_quadratic_rough_heston_cir_worst_of_calls_100k_02.json",
       "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
+      "ready": true,
+      "recipeMatchesReceipt": true,
       "catalogPath": "catalog/multi_asset/worst_of_option/five_quadratic_rough_heston_cir_worst_of_calls_100k_02",
       "originalOutput": "datasets/multi_asset/worst_of_option/five_quadratic_rough_heston_cir_worst_of_calls_100k_02.json"
     },
@@ -1383,8 +1383,8 @@
       "product": "worst_of_option",
       "output": "datasets/multi_asset/worst_of_option/five_quadratic_rough_heston_cir_worst_of_puts_100k_02.json",
       "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
+      "ready": true,
+      "recipeMatchesReceipt": true,
       "catalogPath": "catalog/multi_asset/worst_of_option/five_quadratic_rough_heston_cir_worst_of_puts_100k_02",
       "originalOutput": "datasets/multi_asset/worst_of_option/five_quadratic_rough_heston_cir_worst_of_puts_100k_02.json"
     },
@@ -3279,32 +3279,32 @@
       "originalOutput": "datasets/parameters/product/zero_coupon_bond_option/zero_coupon_bond_options_01.json"
     },
     {
-      "source": "parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_02",
-      "id": "zero_coupon_bond_up_and_outs_02",
+      "source": "parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01",
+      "id": "zero_coupon_bond_up_and_outs_01",
       "kind": "product_parameters",
       "model": null,
       "collection": null,
       "product": null,
-      "output": "datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_02.json",
+      "output": "datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01.json",
       "rowCount": 1000,
       "ready": true,
       "recipeMatchesReceipt": true,
-      "catalogPath": "catalog/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_02",
-      "originalOutput": "datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_02.json"
+      "catalogPath": "catalog/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01",
+      "originalOutput": "datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01.json"
     },
     {
-      "source": "parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_02_shard00",
-      "id": "zero_coupon_bond_up_and_outs_02_shard00",
+      "source": "parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01_shard00",
+      "id": "zero_coupon_bond_up_and_outs_01_shard00",
       "kind": "product_parameters",
       "model": null,
       "collection": null,
       "product": null,
-      "output": "datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_02_shard00.json",
+      "output": "datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01_shard00.json",
       "rowCount": 100,
       "ready": true,
       "recipeMatchesReceipt": true,
-      "catalogPath": "catalog/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_02_shard00",
-      "originalOutput": "datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_02_shard00.json"
+      "catalogPath": "catalog/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01_shard00",
+      "originalOutput": "datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01_shard00.json"
     },
     {
       "source": "samples/equity/markovian/bates/samples_02",
@@ -4243,6 +4243,20 @@
       "recipeMatchesReceipt": false,
       "catalogPath": "catalog/single_asset/equity/markovian/bates/price_gradients/phoenix_autocalls/bates_01__phoenix_autocalls_01__01_price_gradient",
       "originalOutput": "datasets/single_asset/equity/markovian/bates/price_gradients/phoenix_autocalls/bates_01__phoenix_autocalls_01__01_price_gradient.json"
+    },
+    {
+      "source": "single_asset/equity/markovian/bates/price_gradients/phoenix_memory_autocalls/bates_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient",
+      "id": "bates_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient",
+      "kind": "price_gradients",
+      "model": "bates",
+      "collection": "price_gradients",
+      "product": "phoenix_memory_autocalls",
+      "output": "datasets/single_asset/equity/markovian/bates/price_gradients/phoenix_memory_autocalls/bates_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 100000,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/equity/markovian/bates/price_gradients/phoenix_memory_autocalls/bates_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/equity/markovian/bates/price_gradients/phoenix_memory_autocalls/bates_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
       "source": "single_asset/equity/markovian/bates/price_gradients/phoenix_memory_autocalls/bates_01__phoenix_memory_autocalls_01__01_price_gradient",
@@ -14402,6 +14416,20 @@
       "originalOutput": "datasets/single_asset/equity/markovian/schobel_zhu/price_gradients/gap_calls/schobel_zhu_01__gap_calls_01__01_price_gradient.json"
     },
     {
+      "source": "single_asset/equity/markovian/schobel_zhu/price_gradients/gap_puts/schobel_zhu_01__gap_puts_01__01_cartesian_shard00_price_gradient",
+      "id": "schobel_zhu_01__gap_puts_01__01_cartesian_shard00_price_gradient",
+      "kind": "price_gradients",
+      "model": "schobel_zhu",
+      "collection": "price_gradients",
+      "product": "gap_puts",
+      "output": "datasets/single_asset/equity/markovian/schobel_zhu/price_gradients/gap_puts/schobel_zhu_01__gap_puts_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 100000,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/gap_puts/schobel_zhu_01__gap_puts_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/equity/markovian/schobel_zhu/price_gradients/gap_puts/schobel_zhu_01__gap_puts_01__01_cartesian_shard00_price_gradient.json"
+    },
+    {
       "source": "single_asset/equity/markovian/schobel_zhu/price_gradients/gap_puts/schobel_zhu_01__gap_puts_01__01_price_gradient",
       "id": "schobel_zhu_01__gap_puts_01__01_price_gradient",
       "kind": "price_gradients",
@@ -21930,6 +21958,20 @@
       "originalOutput": "datasets/single_asset/equity/rough/rough_sabr/price_gradients/geometric_asian_calls/rough_sabr_01__geometric_asian_calls_01__01_price_gradient.json"
     },
     {
+      "source": "single_asset/equity/rough/rough_sabr/price_gradients/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient",
+      "id": "rough_sabr_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient",
+      "kind": "price_gradients",
+      "model": "rough_sabr",
+      "collection": "price_gradients",
+      "product": "geometric_asian_puts",
+      "output": "datasets/single_asset/equity/rough/rough_sabr/price_gradients/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 100000,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/equity/rough/rough_sabr/price_gradients/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/equity/rough/rough_sabr/price_gradients/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient.json"
+    },
+    {
       "source": "single_asset/equity/rough/rough_sabr/price_gradients/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_price_gradient",
       "id": "rough_sabr_01__geometric_asian_puts_01__01_price_gradient",
       "kind": "price_gradients",
@@ -21942,6 +21984,20 @@
       "recipeMatchesReceipt": false,
       "catalogPath": "catalog/single_asset/equity/rough/rough_sabr/price_gradients/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_price_gradient",
       "originalOutput": "datasets/single_asset/equity/rough/rough_sabr/price_gradients/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_price_gradient.json"
+    },
+    {
+      "source": "single_asset/equity/rough/rough_sabr/price_gradients/lookback_options/rough_sabr_01__lookback_options_01__01_cartesian_shard00_price_gradient",
+      "id": "rough_sabr_01__lookback_options_01__01_cartesian_shard00_price_gradient",
+      "kind": "price_gradients",
+      "model": "rough_sabr",
+      "collection": "price_gradients",
+      "product": "lookback_options",
+      "output": "datasets/single_asset/equity/rough/rough_sabr/price_gradients/lookback_options/rough_sabr_01__lookback_options_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 100000,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/equity/rough/rough_sabr/price_gradients/lookback_options/rough_sabr_01__lookback_options_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/equity/rough/rough_sabr/price_gradients/lookback_options/rough_sabr_01__lookback_options_01__01_cartesian_shard00_price_gradient.json"
     },
     {
       "source": "single_asset/equity/rough/rough_sabr/price_gradients/lookback_options/rough_sabr_01__lookback_options_01__01_price_gradient",
@@ -23976,32 +24032,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_puts/cir_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "cir_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
       "model": "cir",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
       "rowCount": 65734,
       "ready": true,
       "recipeMatchesReceipt": true,
-      "catalogPath": "catalog/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "cir_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "cir_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/cir",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/cir/price_gradients/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/cir/prices/bermudan_payer_swaptions/cir_01__bermudan_payer_swaptions_01__01",
@@ -24236,32 +24292,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/cir/prices/zero_coupon_bond_puts/cir_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "cir_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "cir_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/cir",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "cir_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/cir",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/flat/bermudan_payer_swaptions/cir_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -24516,32 +24572,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_puts/cir_plus_plus_01__flat_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
       "model": "cir_plus_plus",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
       "rowCount": 67503,
       "ready": true,
       "recipeMatchesReceipt": true,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/cir_plus_plus",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -24796,32 +24852,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_puts/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
       "model": "cir_plus_plus",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
       "rowCount": 68301,
       "ready": true,
       "recipeMatchesReceipt": true,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/cir_plus_plus",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/cir_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -25076,32 +25132,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_puts/cir_plus_plus_01__svensson_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
-      "model": "fixed_income/cir_plus_plus",
+      "model": "cir_plus_plus",
       "collection": "price_gradients",
-      "product": "svensson",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
-      "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "product": "zero_coupon_bond_up_and_out_calls",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 67629,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/cir_plus_plus",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/cir_plus_plus/prices/flat/bermudan_payer_swaptions/cir_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01",
@@ -25336,32 +25392,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_puts/cir_plus_plus_01__flat_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/cir_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/cir_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/bermudan_payer_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01",
@@ -25596,32 +25652,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_puts/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/cir_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/cir_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/cir_plus_plus/prices/svensson/bermudan_payer_swaptions/cir_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01",
@@ -25856,32 +25912,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_puts/cir_plus_plus_01__svensson_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/cir_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/cir_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/g2/price_gradients/bermudan_payer_swaptions/g2_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -26136,32 +26192,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_puts/g2_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "g2_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "g2_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
-      "model": "fixed_income/g2",
+      "model": "g2",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
-      "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "output": "datasets/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 74301,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "g2_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "g2_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/g2",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/g2/price_gradients/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/g2/prices/bermudan_payer_swaptions/g2_01__bermudan_payer_swaptions_01__01",
@@ -26396,32 +26452,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/g2/prices/zero_coupon_bond_puts/g2_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "g2_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "g2_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/g2",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "g2_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "g2_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/g2",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/flat/bermudan_payer_swaptions/g2_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -26676,32 +26732,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_puts/g2_plus_plus_01__flat_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
-      "model": "fixed_income/g2_plus_plus",
+      "model": "g2_plus_plus",
       "collection": "price_gradients",
-      "product": "flat",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
-      "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "product": "zero_coupon_bond_up_and_out_calls",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 67503,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/g2_plus_plus",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -26956,32 +27012,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_puts/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
-      "model": "fixed_income/g2_plus_plus",
+      "model": "g2_plus_plus",
       "collection": "price_gradients",
-      "product": "nelson_siegel",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
-      "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "product": "zero_coupon_bond_up_and_out_calls",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 68301,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/g2_plus_plus",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/g2_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -27236,32 +27292,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_puts/g2_plus_plus_01__svensson_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
-      "model": "fixed_income/g2_plus_plus",
+      "model": "g2_plus_plus",
       "collection": "price_gradients",
-      "product": "svensson",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
-      "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "product": "zero_coupon_bond_up_and_out_calls",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 67629,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/g2_plus_plus",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/g2_plus_plus/prices/flat/bermudan_payer_swaptions/g2_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01",
@@ -27496,32 +27552,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_puts/g2_plus_plus_01__flat_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/g2_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/g2_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/bermudan_payer_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01",
@@ -27756,32 +27812,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_puts/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/g2_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/g2_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/g2_plus_plus/prices/svensson/bermudan_payer_swaptions/g2_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01",
@@ -28016,32 +28072,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_puts/g2_plus_plus_01__svensson_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/g2_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/g2_plus_plus",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/hull_white/price_gradients/flat/bermudan_payer_swaptions/hull_white_01__flat_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -28296,32 +28352,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_puts/hull_white_01__flat_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
-      "model": "fixed_income/hull_white",
+      "model": "hull_white",
       "collection": "price_gradients",
-      "product": "flat",
-      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
-      "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "product": "zero_coupon_bond_up_and_out_calls",
+      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 67503,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/hull_white",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/bermudan_payer_swaptions/hull_white_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -28576,32 +28632,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_puts/hull_white_01__nelson_siegel_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
-      "model": "fixed_income/hull_white",
+      "model": "hull_white",
       "collection": "price_gradients",
-      "product": "nelson_siegel",
-      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
-      "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "product": "zero_coupon_bond_up_and_out_calls",
+      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 68301,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/hull_white",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/hull_white/price_gradients/svensson/bermudan_payer_swaptions/hull_white_01__svensson_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -28856,32 +28912,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_puts/hull_white_01__svensson_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
-      "model": "fixed_income/hull_white",
+      "model": "hull_white",
       "collection": "price_gradients",
-      "product": "svensson",
-      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
-      "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "product": "zero_coupon_bond_up_and_out_calls",
+      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 67629,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/hull_white",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/hull_white/prices/flat/bermudan_payer_swaptions/hull_white_01__flat_01__bermudan_payer_swaptions_01__01",
@@ -29116,32 +29172,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_puts/hull_white_01__flat_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/hull_white",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/hull_white",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/hull_white/prices/nelson_siegel/bermudan_payer_swaptions/hull_white_01__nelson_siegel_01__bermudan_payer_swaptions_01__01",
@@ -29376,32 +29432,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_puts/hull_white_01__nelson_siegel_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/hull_white",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/hull_white",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/hull_white/prices/svensson/bermudan_payer_swaptions/hull_white_01__svensson_01__bermudan_payer_swaptions_01__01",
@@ -29636,32 +29692,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_puts/hull_white_01__svensson_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/hull_white",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/hull_white",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/bermudan_payer_swaptions/ornstein_uhlenbeck_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -29916,32 +29972,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_puts/ornstein_uhlenbeck_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
-      "model": "fixed_income/ornstein_uhlenbeck",
+      "model": "ornstein_uhlenbeck",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
-      "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "output": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 73560,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/ornstein_uhlenbeck",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/ornstein_uhlenbeck/prices/bermudan_payer_swaptions/ornstein_uhlenbeck_01__bermudan_payer_swaptions_01__01",
@@ -30176,32 +30232,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_puts/ornstein_uhlenbeck_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/ornstein_uhlenbeck",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/ornstein_uhlenbeck",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     },
     {
       "source": "single_asset/fixed_income/vasicek/price_gradients/bermudan_payer_swaptions/vasicek_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise",
@@ -30456,32 +30512,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_puts/vasicek_01__zero_coupon_bond_puts_01__01_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "id": "vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
+      "source": "single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
       "kind": "price_gradients",
-      "model": "fixed_income/vasicek",
+      "model": "vasicek",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json",
-      "rowCount": 100000,
-      "ready": false,
-      "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00_price_gradient.json"
+      "output": "datasets/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 66678,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json"
     },
     {
-      "source": "single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "id": "vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
+      "source": "single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "id": "vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
       "kind": "price_gradients",
       "model": "fixed_income/vasicek",
       "collection": "price_gradients",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json",
+      "output": "datasets/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient",
-      "originalOutput": "datasets/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_price_gradient.json"
+      "catalogPath": "catalog/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient",
+      "originalOutput": "datasets/single_asset/fixed_income/vasicek/price_gradients/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient.json"
     },
     {
       "source": "single_asset/fixed_income/vasicek/prices/bermudan_payer_swaptions/vasicek_01__bermudan_payer_swaptions_01__01",
@@ -30716,32 +30772,32 @@
       "originalOutput": "datasets/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_puts/vasicek_01__zero_coupon_bond_puts_01__01_cartesian.json"
     },
     {
-      "source": "single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "id": "vasicek_01__zero_coupon_bond_up_and_out_calls_02__02",
+      "source": "single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "id": "vasicek_01__zero_coupon_bond_up_and_out_calls_01__01",
       "kind": "prices",
       "model": "fixed_income/vasicek",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02.json",
+      "output": "datasets/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01.json",
       "rowCount": 1000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02",
-      "originalOutput": "datasets/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02.json"
+      "catalogPath": "catalog/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01",
+      "originalOutput": "datasets/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01.json"
     },
     {
-      "source": "single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "id": "vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
+      "source": "single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "id": "vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
       "kind": "prices",
       "model": "fixed_income/vasicek",
       "collection": "prices",
       "product": "zero_coupon_bond_up_and_out_calls",
-      "output": "datasets/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json",
+      "output": "datasets/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json",
       "rowCount": 100000,
       "ready": false,
       "recipeMatchesReceipt": false,
-      "catalogPath": "catalog/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00",
-      "originalOutput": "datasets/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_02__02_cartesian_shard00.json"
+      "catalogPath": "catalog/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00",
+      "originalOutput": "datasets/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00.json"
     }
   ]
 }

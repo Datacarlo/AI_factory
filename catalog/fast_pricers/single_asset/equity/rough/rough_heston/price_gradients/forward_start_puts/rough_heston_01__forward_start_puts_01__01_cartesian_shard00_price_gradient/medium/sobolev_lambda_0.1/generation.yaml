@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/rough_heston/price_gradients/forward_start_puts/rough_heston_01__forward_start_puts_01__01_cartesian_shard00_price_gradient.json
+    sha256: 4db25cd77e6f21975e21d0f106f8990ce9941edf00713c040ab4c718a2e113b7
+  model:
+    path: datasets/parameters/model/equity/rough/rough_heston/parameters/rough_heston_01.json
+    sha256: afa7eeb075673353fe28b27aa447f917777f4c83bae12d51e59a2bef841d7631
+  product:
+    path: datasets/parameters/product/forward_start_option/forward_start_options_01_shard00.json
+    sha256: 9f270b7eee9773154f03af684fedec6654a6f603dbadea42378ae60885763220
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/rough_heston/price_gradients/forward_start_puts/rough_heston_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_0.1/model.pt
+    sha256: f6698b71ecefa1f4a55251d778c376d1acf191717baa1f6efbaa53819c9b7229
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/rough_heston/price_gradients/forward_start_puts/rough_heston_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_0.1/metrics.json
+    sha256: fadf178bbbbd4bb633834933eafd58fb1a8041397ebb4569f5f5e8f36c61a9bb
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3
