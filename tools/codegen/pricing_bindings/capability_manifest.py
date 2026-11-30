@@ -773,7 +773,7 @@ PRODUCT_SPECS = derive_equity_product_specs() + (
     ProductSpec(
         "zero_coupon_bond_up_and_out",
         "fixed_income",
-        ("zero_coupon_bond_up_and_outs_02",),
+        ("zero_coupon_bond_up_and_outs_01",),
         "ZeroCouponBondUpAndOutPricingPolicy",
         "every numerical grid point from 0 through option expiry",
         "zero-coupon bond P(t,U), exact Gaussian rate integral",

@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/log_modulated_rough_bergomi/prices/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01_cartesian_shard00.json
+    sha256: c80b8625dd610c2657f4711b001bf184ecb9e81ed604b66a8ef3d61ee18acddd
+  model:
+    path: datasets/parameters/model/equity/rough/log_modulated_rough_bergomi/parameters/log_modulated_rough_bergomi_01.json
+    sha256: 84d278aeca0ddfd3793725de0d906917a4dd7d67fc23650681b9ca25e2a03464
+  product:
+    path: datasets/parameters/product/phoenix_autocall/phoenix_autocalls_01_shard00.json
+    sha256: a8c37d370c1eef4cd4b931bee8eb0cac71479995b8e001eaf032b91193752297
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01_cartesian_shard00/large/price/model.pt
+    sha256: 4564c29c11b682a9a4505d88c7e54f6c594b173c6004d48aa99c37186d2c138d
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01_cartesian_shard00/large/price/metrics.json
+    sha256: 46bc627e2fdeeff65055ffb7f3324332310d5e0a99656b86e8474b977a3ba049
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

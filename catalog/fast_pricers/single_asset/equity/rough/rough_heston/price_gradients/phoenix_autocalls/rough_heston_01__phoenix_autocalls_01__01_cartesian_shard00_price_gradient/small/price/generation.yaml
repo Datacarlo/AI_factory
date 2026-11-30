@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/rough_heston/price_gradients/phoenix_autocalls/rough_heston_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient.json
+    sha256: 4ebfb9da08f7ed195667173bb7321ad7758ebb4cb12bdecc1a503d4b9d2c73d1
+  model:
+    path: datasets/parameters/model/equity/rough/rough_heston/parameters/rough_heston_01.json
+    sha256: afa7eeb075673353fe28b27aa447f917777f4c83bae12d51e59a2bef841d7631
+  product:
+    path: datasets/parameters/product/phoenix_autocall/phoenix_autocalls_01_shard00.json
+    sha256: a8c37d370c1eef4cd4b931bee8eb0cac71479995b8e001eaf032b91193752297
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/rough_heston/price_gradients/phoenix_autocalls/rough_heston_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/small/price/model.pt
+    sha256: b60d5cd83713bc978cf6b6a6ebf6f678da44f77cb85148b061e29dc3e23957d0
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/rough_heston/price_gradients/phoenix_autocalls/rough_heston_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/small/price/metrics.json
+    sha256: 6c04baa9bc7fec80f718911f225ee90af1a2873b758b93f4dc58af1196dcf2d4
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3
