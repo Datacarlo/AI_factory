@@ -41,3 +41,7 @@ The [parameter definition](parameters.hpp) gives the model inputs. The [transiti
 - [markovian_n_factor_preparation.hpp](markovian_n_factor_preparation.hpp) — Prepare the coefficients of the finite-factor lift.
 - [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
 - [product/](product/) — Pricing entry points grouped by contract.
+- [causal_fft_pricing.cuh](causal_fft_pricing.cuh) — Product-generic causal FFT binding for quadratic rough Heston.
+- [markovian_n_factor_pricing.cuh](markovian_n_factor_pricing.cuh) — Shared prepared N-factor Monte Carlo composition used by quadratic rough Heston products.
+- [sample_device_preparation.cuh](sample_device_preparation.cuh) — Device preparation of one sampled quadratic rough-Heston parameter row.
+- [sample_parameter_sampler.cuh](sample_parameter_sampler.cuh) — Draw model parameters on the GPU for sample generation.

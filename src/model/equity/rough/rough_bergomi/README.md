@@ -67,3 +67,6 @@ these Gaussian bridge residuals.
 - [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
 - [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
 - [product/](product/) — Pricing entry points grouped by contract.
+- [sample_parameter_sampler.cuh](sample_parameter_sampler.cuh) — Draw model parameters on the GPU for sample generation.
+- [volterra_fft_pricing.cuh](volterra_fft_pricing.cuh) — Generic rough-Bergomi binding for Gaussian-Volterra product policies.
+- [volterra_fft_workspace.cuh](volterra_fft_workspace.cuh) — Public workspace planning shared by all rough-Bergomi FFT products.

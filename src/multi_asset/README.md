@@ -13,3 +13,5 @@ For basket, best-of and worst-of products, each performance is the current spot 
 - [fractional_hybrid_bridge.cuh](fractional_hybrid_bridge.cuh) — Correlate the within-step innovations of rough Gaussian factors.
 - [rate_adjusted_model_group.cuh](rate_adjusted_model_group.cuh) · [equity_rate_price_kernel.cuh](equity_rate_price_kernel.cuh) — Include stochastic carry and discounting.
 - [equity_basket_observation.cuh](equity_basket_observation.cuh) — Compute normalized basket, best-of and worst-of performances.
+- [concepts.cuh](concepts.cuh) — Contracts for correlated multi-asset transitions.
+- [limits.cuh](limits.cuh) — Limit the Brownian dimension so the packed Cholesky factor fits in shared memory.

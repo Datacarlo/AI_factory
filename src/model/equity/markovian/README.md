@@ -26,4 +26,4 @@ The current state determines the next transition. Exact increments can span a wh
 
 **[Normal inverse Gaussian](normal_inverse_gaussian/README.md)** — An inverse-Gaussian clock sets the mean and variance of a conditional normal return. The exponential moment fixes the drift of the stock.
 
-The [historical Stein–Stein implementation](stein_stein/README.md) uses a zero long-run volatility level.
+**[Historical Stein–Stein](stein_stein/README.md)** — Uses a zero long-run volatility level.

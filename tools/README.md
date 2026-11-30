@@ -4,12 +4,11 @@ Use these tools to go from a catalogue recipe to a JSON dataset. Run the command
 
 ## In this folder
 
-| Task | Tool |
-| --- | --- |
-| Select, build and run a generator | [Catalogue controller](datasets/generate_catalog.py) |
-| Launch a single configured target | [Generator launcher](run_generator.py) |
-| Check a JSON and its generation record | [Compatibility checker](datasets/check_dataset_compatibility.py) |
-| Read the file conventions | [Dataset metadata](datasets/schemas/README.md) |
-| Update model and product bindings | [Code generation](codegen/pricing_bindings/README.md) |
+- [datasets/](datasets/) — Select a recipe, build its generator and check the resulting JSON.
+- [run_generator.py](run_generator.py) — Run a single generator target.
+- [codegen/](codegen/) — Generate the C++ bindings between models, products and pricing methods.
+- [pricing/](pricing/) — Assemble pricing inputs and run the chosen engine.
+- [sampling/](sampling/) — Generate parameter rows and model observations.
+- [cuda/](cuda/) — Shared CUDA utilities for generation tools.
 
-Run `python3 tools/datasets/generate_catalog.py --help` for selection and execution options. The [pricing](pricing/) and [sampling](sampling/) folders connect these tools to the [numerical library](../src/README.md).
+Use the [catalogue controller](datasets/generate_catalog.py) to select generators and the [compatibility checker](datasets/check_dataset_compatibility.py) to verify outputs. The [dataset file guide](datasets/schemas/README.md) explains the metadata.

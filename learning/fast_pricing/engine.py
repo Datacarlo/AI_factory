@@ -15,6 +15,7 @@ from typing import Any
 
 import numpy as np
 import torch
+from .fixed_income import normalized_derivatives
 
 from learning.common.data.cache import PreparedPricingDataset
 from learning.common.data.selection import DatasetSelection
@@ -199,7 +200,7 @@ def train_experiment(
     device = _device(str(training.get("device", "auto")))
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    if training.get('resident', False) and resident is None:
+    if (training.get('resident', False) or 'quote_corrections' in prepared.manifest.get('arrays', {})) and resident is None:
         resident = ResidentDataset(prepared, device)
     def loader(indices, **kwargs):
         if resident is not None:
@@ -394,9 +395,7 @@ def train_experiment(
                     )[0]
                 if loss_function.requires_input_gradients:
                     assert full_predicted_gradients is not None
-                    predicted_gradients = full_predicted_gradients.index_select(
-                        1, gradient_indices
-                    )
+                    predicted_gradients = normalized_derivatives(full_predicted_gradients, gradient_indices, feature_scale, batch)
                     raw_target_gradients = batch["gradients"].to(
                         device, non_blocking=pin_memory
                     )

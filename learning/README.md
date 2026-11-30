@@ -4,9 +4,9 @@ Choose the output you want. Both training routines use PyTorch and read the data
 
 ## In this folder
 
-| Goal | Training data | Start here |
-| --- | --- | --- |
-| Predict a price | Prices, optionally with sensitivities | [Fast pricing](fast_pricing/README.md) |
-| Draw a terminal outcome | Simulations with known parameters and maturity | [Conditional generative models](gan/README.md) |
+- [fast_pricing/](fast_pricing/) — Train a network to predict contract prices, optionally using sensitivities.
+- [gan/](gan/) — Train a conditional generator to sample terminal model outcomes.
+- [common/](common/) — Shared readers, data transforms, neural-network layers and training utilities.
+- [`__init__.py`](__init__.py) — Python package for the training routines.
 
-[Common utilities](common/) handle dataset reading and numerical transforms. Each trained network has its own [catalogue entry](../catalog/README.md).
+Each trained network has its own [catalogue entry](../catalog/README.md).

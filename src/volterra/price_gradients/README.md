@@ -11,3 +11,8 @@ These files couple rough paths across bumps. The Gaussian FFT and prepared-lift 
 - [legacy_spot_delta_graph.cuh](legacy_spot_delta_graph.cuh) — Compatibility launchers for the historical rough price/spot-delta API.
 - [path_node_evaluation.cuh](path_node_evaluation.cuh) — Shared path-product evaluation for rough sensitivity nodes.
 - [prepared_lift_node_cache.hpp](prepared_lift_node_cache.hpp) — Host cache for model-node dynamics of a fixed-factor Volterra lift.
+- [prepared_lift_node_graph_kernel.cuh](prepared_lift_node_graph_kernel.cuh) — Bounded CRN node graph for host-prepared fixed-factor Volterra lifts.
+- [prepared_lift_path_product_graph.cuh](prepared_lift_path_product_graph.cuh) — Path-product binding for the shared rough lift sensitivity graph.
+- [prepared_lift_row_graph.hpp](prepared_lift_row_graph.hpp) — Reuse common sensitivity stencils while mapping lift nodes to cached dynamics.
+- [terminal_node_policy.cuh](terminal_node_policy.cuh) — Product payoff policy shared by terminal rough lift and Gaussian FFT graphs.
+- [terminal_product_graph.cuh](terminal_product_graph.cuh) — Generic terminal-product binding for the host-prepared rough lift graph.

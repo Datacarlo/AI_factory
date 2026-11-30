@@ -126,8 +126,11 @@ new generations use this scheme.
 - [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.
 - [dynamics.cuh](dynamics.cuh) · [dynamics_impl.cuh](dynamics_impl.cuh) — Define the simulation state and its transition.
 - [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
-- [analytics.cuh](analytics.cuh) — Evaluate conditional bond prices and rate-model quantities.
+- [analytics.cuh](analytics.cuh) · [analytics_impl.cuh](analytics_impl.cuh) — Evaluate conditional bond prices and rate-model quantities.
 - [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
 - [correlated_dynamics.cuh](correlated_dynamics.cuh) — Use the model within a correlated multi-asset simulation.
 - [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
 - [product/](product/) — Pricing entry points grouped by contract.
+- [forward_measure.cuh](forward_measure.cuh) · [forward_measure_impl.cuh](forward_measure_impl.cuh) — Public CIR terminal-forward dynamics and bond-numeraire analytics policies.
+- [parameter_row.hpp](parameter_row.hpp) — Shared parameter-row parsing and domain checks for a CIR factor (standalone or shifted).
+- [sample_parameter_sampler.cuh](sample_parameter_sampler.cuh) — Draw model parameters on the GPU for sample generation.

@@ -12,3 +12,5 @@ GPU blocks accumulate partial payoff moments. A reduction combines them for each
 - [reductions.cuh](reductions.cuh) · [pricing_moments_kernel.cuh](pricing_moments_kernel.cuh) — Combine payoff moments and compute the price and its sampling error.
 - [monte_carlo_price_delta_kernel.cuh](monte_carlo_price_delta_kernel.cuh) — Estimate spot delta with paired paths.
 - [price_gradients/](price_gradients/) — Replay shared draws across sensitivity scenarios.
+- [block_preparation_workspace.cuh](block_preparation_workspace.cuh) — Optional per-block storage for deterministic path preparation.
+- [concepts.cuh](concepts.cuh) — Compile-time contract for scalar Monte Carlo pricing policies.

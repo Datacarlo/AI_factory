@@ -24,7 +24,20 @@ Use the source dataset and the reference archive named by the recipe to reproduc
 
 ## In this folder
 
-- [train.py](train.py) · [engine.py](engine.py) — Launch training and update the generator and discriminator.
-- [data.py](data.py) · [references.py](references.py) — Prepare observations and reference samples for evaluation.
-- [networks.py](networks.py) · [objectives.py](objectives.py) — Define the networks and their adversarial objectives.
-- [evaluate.py](evaluate.py) · [sample.py](sample.py) — Evaluate a checkpoint or draw new conditional samples.
+- [train.py](train.py) — Start training from a recipe or an experiment configuration.
+- [engine.py](engine.py) — Update the generator and discriminator, validate checkpoints and resume training.
+- [recipes.py](recipes.py) — Read a training recipe and export its trained model.
+- [catalogue.py](catalogue.py) — Create a training entry for a sample dataset.
+- [config.py](config.py) — Read and check training settings.
+- [data.py](data.py) — Prepare training observations and hold out evaluation conditions.
+- [models.py](models.py) — Choose the input and output coordinates for each financial model.
+- [networks.py](networks.py) — Build the conditional generator and discriminator.
+- [objectives.py](objectives.py) — Compute their adversarial losses.
+- [noise.py](noise.py) — Draw the generator’s latent inputs.
+- [references.py](references.py) — Prepare reference samples at fixed parameter values.
+- [reference_adapter.py](reference_adapter.py) · [reference_kernel.cu](reference_kernel.cu) — Run the native sampler at those conditions from Python.
+- [metrics.py](metrics.py) — Compare generated and reference distributions.
+- [evaluate.py](evaluate.py) — Evaluate a trained generator on a terminal sample dataset.
+- [sample.py](sample.py) — Draw terminal observations from a trained generator.
+- [watch.py](watch.py) — Display progress for a training run.
+- [`__init__.py`](__init__.py) — Expose the generator and discriminator classes and their constructors.

@@ -19,7 +19,16 @@ See the [build instructions](../cmake/README.md) and [test registrations](../cma
 
 ## In this folder
 
-- [model/](model/) · [product/](product/) — Check model transitions and contractual payoffs.
-- [simulation/](simulation/) · [sampling/](sampling/) · [volterra/](volterra/) — Exercise path generation, random draws and rough volatility algorithms.
-- [longstaff_schwartz/](longstaff_schwartz/) · [price_gradients/](price_gradients/) · [price_delta/](price_delta/) — Check early exercise, sensitivities and spot deltas.
-- [datasets/](datasets/) · [learning/](learning/) — Check dataset conventions and training code.
+- [common/](common/) — Shared checks for model dynamics and pricing-row indices.
+- [model/](model/) — Check model transitions and analytical prices.
+- [product/](product/) — Check payoff definitions and contract conventions.
+- [simulation/](simulation/) — Check joint path simulation and cross-asset dependence.
+- [sampling/](sampling/) — Check sample generation and the interpretation of model parameters.
+- [volterra/](volterra/) — Check FFT convolution and finite-factor approximations.
+- [longstaff_schwartz/](longstaff_schwartz/) — Check regression, exercise and replay.
+- [price_gradients/](price_gradients/) — Check selected derivatives and their finite-difference scenarios.
+- [price_delta/](price_delta/) — Check paired price and spot-delta calculations.
+- [datasets/](datasets/) — Check dataset construction, metadata and publication.
+- [learning/](learning/) — Check dataset preparation and neural-network training.
+- [cuda/](cuda/) — Check CUDA execution utilities.
+- [numerical/](numerical/) — Check numerical primitives against reference calculations.

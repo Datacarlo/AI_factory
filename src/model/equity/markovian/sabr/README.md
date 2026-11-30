@@ -35,3 +35,5 @@ The [parameter definition](parameters.hpp) gives the model inputs. The [transiti
 - [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
 - [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
 - [product/](product/) — Pricing entry points grouped by contract.
+- [price_delta_dynamics.cuh](price_delta_dynamics.cuh) · [price_delta_dynamics_impl.cuh](price_delta_dynamics_impl.cuh) — Public three-state SABR interface preserving normalized initial volatility under spot bumps.
+- [sample_parameter_sampler.cuh](sample_parameter_sampler.cuh) — Draw model parameters on the GPU for sample generation.

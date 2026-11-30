@@ -116,3 +116,8 @@ capability manifest rather than from a copied list in this page.
 - [markovian_n_factor_preparation.hpp](markovian_n_factor_preparation.hpp) — Prepare the coefficients of the finite-factor lift.
 - [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
 - [product/](product/) — Pricing entry points grouped by contract.
+- [causal_fft_pricing.cuh](causal_fft_pricing.cuh) — Product-generic causal FFT binding for rough Heston.
+- [markovian_n_factor_pricing.cuh](markovian_n_factor_pricing.cuh) — Generic product binding for the host-prepared rough-Heston Markovian lift.
+- [sample_device_preparation.cuh](sample_device_preparation.cuh) — Device preparation of one sampled rough-Heston parameter row.
+- [sample_parameter_sampler.cuh](sample_parameter_sampler.cuh) — Draw model parameters on the GPU for sample generation.
+- [small_matrix_exponential.cuh](small_matrix_exponential.cuh) — Small dense matrix exponential shared by host and device rough-Heston lift preparation.

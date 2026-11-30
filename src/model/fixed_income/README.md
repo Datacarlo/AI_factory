@@ -18,4 +18,4 @@ The short rate determines the path discount. A curve-fitted model adds a determi
 
 **[G2++](g2_plus_plus/README.md)** — A curve shift extends the two-factor Gaussian model. Simulate both factors and the short-rate integral jointly. The European swaption engine uses terminal Monte Carlo.
 
-[Constant rate](constant_rate/README.md) supplies deterministic discounting for multi-asset pricing.
+**[Constant rate](constant_rate/README.md)** — Supplies deterministic discounting for multi-asset pricing.

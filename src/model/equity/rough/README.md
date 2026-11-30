@@ -15,3 +15,5 @@ These models retain volatility history. The Hurst exponent controls the short-ti
 **[Rough Heston](rough_heston/README.md)** — Single-asset pricing approximates the fractional kernel by a positive sum of exponentials. The resulting variance factors carry the memory forward. The experimental causal FFT scheme truncates negative raw variance in its coefficients and can have material grid bias.
 
 **[Quadratic rough Heston](quadratic_rough_heston/README.md)** — Variance is a floor plus a positive multiple of the squared distance of a feedback factor from its shift. The same Brownian shock drives spot and feedback. Single-asset pricing uses a finite-factor lift. Correlated multi-asset pricing uses causal convolution.
+
+- [hybrid_multi_asset.cuh](hybrid_multi_asset.cuh) — The four Gaussian-Volterra equity models share the same correlated FFT scan.

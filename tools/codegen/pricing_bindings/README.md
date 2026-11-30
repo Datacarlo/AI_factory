@@ -14,14 +14,13 @@ The comparison checks generated files in the repository. Handwritten model, curv
 
 ## In this folder
 
-| Responsibility | File |
-| --- | --- |
-| Render artifacts and compare outputs | [`generate.py`](generate.py) |
-| Declare models and sample generators | [`sample_manifest.py`](sample_manifest.py) |
-| Declare equity products and bindings | [`manifest.py`](manifest.py) |
-| Resolve model, curve, product, engine and recipe capabilities | [`capability_manifest.py`](capability_manifest.py) |
-| Declare first-order sensitivities and selected strategies | [`price_gradients/manifest.py`](price_gradients/manifest.py) |
-| Supply C++ and recipe bodies | [`templates/`](templates/) |
-| Record generated-file hashes | [`cmake/generated/PricingCapabilityManifest.json`](../../../cmake/generated/PricingCapabilityManifest.json) |
+- [generate.py](generate.py) — Render generated bindings and compare them with the checked-in files.
+- [manifest.py](manifest.py) — Declare equity contracts and their pricing bindings.
+- [capability_manifest.py](capability_manifest.py) — Match a model, contract, curve and numerical method to a recipe.
+- [sample_manifest.py](sample_manifest.py) — Declare model sampling capabilities.
+- [price_gradients/](price_gradients/) — Declare and render sensitivity bindings and their replay strategies.
+- [product_payoff.py](product_payoff.py) — Describe payoff edge cases shared by price and sensitivity recipes.
+- [product_quote.py](product_quote.py) — Read the strike and barrier conventions from a product recipe.
+- [templates/](templates/) — C++ and recipe templates filled by the code generator.
 
-Edit the corresponding manifest or template, regenerate, then run the comparison above. Keep existing Philox reservations when retiring a catalogue entry so that other datasets retain their seeds.
+The [generated capability manifest](../../../cmake/generated/PricingCapabilityManifest.json) records file hashes. After an edit, regenerate and run the comparison above. Preserve existing Philox reservations when retiring a catalogue entry.

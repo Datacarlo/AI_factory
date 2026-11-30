@@ -15,3 +15,5 @@ The [sampling kernels](sample_kernels.cuh) also support several paths per parame
 - [observations.cuh](observations.cuh) — Reusable model-state projections and coalesced sample output writers.
 - [parameter_bounds.cuh](parameter_bounds.cuh) — Small host/device configuration for autonomous sample parameter laws.
 - [sources.cuh](sources.cuh) — Parameter and calendar sources independent from CUDA execution strategy.
+- [types.cuh](types.cuh) — Small value types shared by parameter and schedule sampling policies.
+- [validation.cuh](validation.cuh) — Host validation helpers shared by sampling sources and specialized engines.

@@ -38,3 +38,6 @@ The [parameter definition](parameters.hpp) gives the model inputs. The [transiti
 - [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
 - [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
 - [product/](product/) — Pricing entry points grouped by contract.
+- [sample_parameter_sampler.cuh](sample_parameter_sampler.cuh) — Draw model parameters on the GPU for sample generation.
+- [volterra_fft_pricing.cuh](volterra_fft_pricing.cuh) — Shared Volterra FFT pricing composition used by log-modulated rough Bergomi products.
+- [volterra_fft_workspace.cuh](volterra_fft_workspace.cuh) — Workspace sizing and ownership helpers for log-modulated rough Bergomi FFT pricing.

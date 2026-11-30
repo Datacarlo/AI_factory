@@ -1,4 +1,4 @@
-"""Equity contract coordinates, streamed once and shared by all training variants.
+"""Single-asset contract coordinates, streamed once and shared by all training variants.
 
 No pricing or mutation of published data occurs here. Labels are converted only
 when an input quote is converted to its absolute contract level.
@@ -20,12 +20,14 @@ from .io import dataset_path, fingerprint, sha256, write_json
 from .subsample import select_rows
 
 POLICY = 'equity_contract_coordinates_v1'
+RATES_POLICY = 'fixed_income_quoted_fixed_contract_v1'
 
 
 def inspect_dataset(root: Path, logical_path: str) -> dict:
     parts = Path(logical_path).parts
-    if parts[:3] != ('datasets', 'single_asset', 'equity'):
-        raise ValueError('This preparation policy covers single-asset equity only')
+    fixed_income = parts[2:3] == ('fixed_income',)
+    if parts[:2] != ('datasets', 'single_asset') or parts[2] not in ('equity', 'fixed_income'):
+        raise ValueError('This preparation policy requires a single-asset dataset')
     path = dataset_path(root, logical_path)
     recipe_path = root / 'catalog' / Path(*parts[1:]).with_suffix('') / 'recipe.yaml'
     recipe = yaml.safe_load(recipe_path.read_text())
@@ -35,8 +37,8 @@ def inspect_dataset(root: Path, logical_path: str) -> dict:
         raise ValueError('Dataset and recipe identities disagree')
     mothers, removed = {}, {}
     for role, relative in recipe['inputs'].items():
-        if role not in ('model', 'product'):
-            raise ValueError('Unsupported equity input role: ' + role)
+        if role not in (('model', 'product', 'curve') if fixed_income else ('model', 'product')):
+            raise ValueError('Unsupported input role: ' + role)
         parent = dataset_path(root, relative)
         document = json.loads(parent.read_text())
         parent_rows = {str(r['id']): r['parameters'] for r in document[role + 's']}
@@ -47,9 +49,10 @@ def inspect_dataset(root: Path, logical_path: str) -> dict:
         values = list(parent_rows.values())
         for name, value in values[0].items():
             if all(row[name] == value for row in values):
-                if role == 'model' or name in ('notional', 'cash_payoff'):
+                if role != 'product' or name in ('notional', 'cash_payoff'):
                     removed[role + '.' + name] = float(value)
-    model, kind, product = parts[4:7]
+    model, kind = parts[3:5] if fixed_income else parts[4:6]
+    product = parts[-2]
     if model in ('sabr', 'rough_sabr', 'cev'):
         removed.pop('model.spot', None)
     time = header['time_convention']
@@ -60,11 +63,12 @@ def inspect_dataset(root: Path, logical_path: str) -> dict:
         raise ValueError('Product quote conventions disagree')
     for row in mothers['product']['rows'].values():
         product_features(row, time)
-    names = [role + '.' + name for role in ('model', 'product')
+    names = [role + '.' + name for role in ('model', 'product', 'curve') if role in mothers
              for name in first[role + '_parameters']]
     return dict(path=path, logical_path=logical_path, recipe=recipe, recipe_path=recipe_path,
                 header=header, first=first, mothers=mothers, removed=removed, raw_names=names,
-                model=model, kind=kind, product=product, time=time, quotes=quotes)
+                model=model, kind=kind, product=product, time=time, quotes=quotes,
+                policy=RATES_POLICY if fixed_income else POLICY)
 
 
 def encode_parameters(raw: np.ndarray, context: dict):
@@ -104,9 +108,11 @@ def encode_parameters(raw: np.ndarray, context: dict):
     for name in context['first'].get('gradients', {}):
         if name == 'product.maturity_years' and rejects_legacy_maturity(tuple(names)):
             raise ValueError('Retired calendar maturity label must be migrated before training')
-        if name in names:
+        feature = 'product.bond_maturity_years' if (name == 'product.maturity_years' and
+            'product.bond_maturity_years' in names) else name
+        if feature in names:
             gradients.append(name)
-            indices.append(names.index(name))
+            indices.append(names.index(feature))
         elif name in context['removed']:
             dropped[name] = 'constant parent domain'
         else:
@@ -119,7 +125,9 @@ def input_specification(context: dict) -> dict:
     raw = np.array([[first[n.split('.')[0] + '_parameters'][n.split('.')[1]]
                      for n in context['raw_names']]], dtype=np.float64)
     _, names, gradients, _, factors, dropped = encode_parameters(raw, context)
-    return dict(policy=POLICY, features=names, fixed_inputs=context['removed'],
+    policy = context.get('policy', POLICY)
+    fields = {'fixed_contract_quotes': ['product.' + field for field in context['quotes']]} if policy == RATES_POLICY else {}
+    return dict(policy=policy, **fields, features=names, fixed_inputs=context['removed'],
                 absolute_contract_levels=list(factors), eligible_gradients=gradients,
                 omitted_gradients=dropped, time_unit='year', business_days_per_year=252,
                 target='price in original dataset units')
@@ -139,7 +147,7 @@ def split_dataset(prepared: PreparedPricingDataset, specification: dict):
 
 def open_cache(directory: Path, *, verify=True) -> PreparedPricingDataset:
     prepared = PreparedPricingDataset.open(directory)
-    if prepared.manifest.get('preparation_policy') != POLICY:
+    if prepared.manifest.get('preparation_policy') not in (POLICY, RATES_POLICY):
         raise ValueError('Obsolete fast-pricing preparation cache')
     if verify:
         for name, digest in prepared.manifest['array_sha256'].items():
@@ -148,12 +156,12 @@ def open_cache(directory: Path, *, verify=True) -> PreparedPricingDataset:
     return prepared
 
 
-def prepare_equity(root: Path, logical_path: str, cache_root: Path, *, row_limit=100_000):
+def prepare_dataset(root: Path, logical_path: str, cache_root: Path, *, row_limit=100_000):
     context = inspect_dataset(root, logical_path)
     path = context['path']
     identity = dict(dataset_sha256=sha256(path),
                     inputs={role: sha256(m['path']) for role, m in context['mothers'].items()},
-                    policy=POLICY, row_limit=row_limit)
+                    policy=context['policy'], row_limit=row_limit)
     key = fingerprint(identity)
     directory = cache_root / key
     if (directory / 'manifest.json').is_file():
@@ -212,6 +220,9 @@ def prepare_equity(root: Path, logical_path: str, cache_root: Path, *, row_limit
                   entity_ordinals=np.stack([model_ids[selected], product_ids[selected] - 1], axis=1),
                   diagonal_hessians=np.empty((count, 0), np.float32),
                   diagonal_hessian_standard_errors=np.empty((count, 0), np.float32), row_ids=selected)
+    if context['policy'] == RATES_POLICY:
+        from .fixed_income import quote_corrections
+        arrays['quote_corrections'] = quote_corrections(x, names, gradient_indices, context['model'], context['quotes'])
     for name, array in arrays.items():
         if name == 'gradient_standard_errors' and closed and np.isnan(array).all():
             continue
@@ -224,7 +235,7 @@ def prepare_equity(root: Path, logical_path: str, cache_root: Path, *, row_limit
     directory.mkdir(parents=True, exist_ok=True)
     for name, array in arrays.items():
         np.save(directory / (name + '.npy'), array)
-    manifest = dict(schema_version=4, preparation_policy=POLICY, cache_key=key, identity=identity,
+    manifest = dict(schema_version=4, preparation_policy=context['policy'], cache_key=key, identity=identity,
         tensor_schema=schema.to_dict(), arrays={k: k + '.npy' for k in arrays},
         array_sha256={k + '.npy': sha256(directory / (k + '.npy')) for k in arrays},
         dataset=logical_path, closed_formula=closed, inputs=input_specification(context),
@@ -232,3 +243,7 @@ def prepare_equity(root: Path, logical_path: str, cache_root: Path, *, row_limit
         dropped_gradients=dropped)
     write_json(directory / 'manifest.json', manifest)
     return open_cache(directory)
+
+
+# Historical entry point used by existing equity preparation scripts.
+prepare_equity = prepare_dataset

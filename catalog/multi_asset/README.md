@@ -9,3 +9,4 @@ For autocalls, the [contract guide](../../src/product/multi_asset_autocall/READM
 - [basket_option/](basket_option/) · [best_of_option/](best_of_option/) · [worst_of_option/](worst_of_option/) — Vanilla options on the mean, highest or lowest asset performance.
 - [basket_down_and_out_call/](basket_down_and_out_call/) — A call knocked out when the monitored mean reaches the lower barrier.
 - [multi_asset_athena_autocall/](multi_asset_athena_autocall/) · [multi_asset_phoenix_autocall/](multi_asset_phoenix_autocall/) · [multi_asset_phoenix_memory_autocall/](multi_asset_phoenix_memory_autocall/) — Autocalls with distinct redemption and coupon rules.
+- [.gitkeep](.gitkeep) — Git placeholder for this catalogue directory.

@@ -50,3 +50,5 @@ The model follows [Cox and Ross (1976)](https://doi.org/10.1016/0304-405X(76)900
 - [sample.cuh](sample.cuh) · [sample.cu](sample.cu) — Launch the model’s sample generator.
 - [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
 - [product/](product/) — Pricing entry points grouped by contract.
+- [price_delta_dynamics.cuh](price_delta_dynamics.cuh) · [price_delta_dynamics_impl.cuh](price_delta_dynamics_impl.cuh) — Public three-state CEV dynamics interface for common-innovation spot bumping.
+- [sample_parameter_sampler.cuh](sample_parameter_sampler.cuh) — Draw model parameters on the GPU for sample generation.

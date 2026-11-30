@@ -15,3 +15,15 @@ The [Philox engine](../../philox/README.md) supplies the draws. The [sensitivity
 - [coupled_node_innovations.cuh](coupled_node_innovations.cuh) — Compile-time selection between one shared innovation and node-wise coupling.
 - [coupled_poisson_events.cuh](coupled_poisson_events.cuh) — Nested compound-Poisson events shared by jump-model sensitivity adapters.
 - [coupled_terminal_simulation.cuh](coupled_terminal_simulation.cuh) — Optional model-owned terminal coupling over the common node kernel.
+- [device_prepared_diagonal_kernel.cuh](device_prepared_diagonal_kernel.cuh) — Generic one-block-per-(row,sensitivity) diagonal Monte Carlo kernel.
+- [device_prepared_first_sensitivity_kernel.cuh](device_prepared_first_sensitivity_kernel.cuh) — Generic one-block-per-(row,sensitivity) first-order Monte Carlo kernel.
+- [device_prepared_path_node_graph.cuh](device_prepared_path_node_graph.cuh) — Public composition point for path-dependent sensitivity node graphs.
+- [device_prepared_stencil_kernel.cuh](device_prepared_stencil_kernel.cuh) — Materialize represented stencils from compact row and sensitivity inputs.
+- [device_prepared_terminal_diagonal_kernel.cuh](device_prepared_terminal_diagonal_kernel.cuh) — Terminal composition over the generic diagonal Monte Carlo kernel.
+- [device_prepared_terminal_kernel.cuh](device_prepared_terminal_kernel.cuh) — One block per (row, sensitivity), with finite-difference nodes built on device.
+- [device_prepared_terminal_node_graph.cuh](device_prepared_terminal_node_graph.cuh) — Public composition point for the terminal sensitivity node graph.
+- [device_prepared_terminal_price_kernel.cuh](device_prepared_terminal_price_kernel.cuh) — Compute central prices for terminal and monitored payoffs using rows prepared on the GPU.
+- [path_schedule.cuh](path_schedule.cuh) — Compact schedule metadata shared by mono and node-graph path sensitivities.
+- [path_sensitivity_policy.cuh](path_sensitivity_policy.cuh) — Shared node preparation and coupled payoff evolution for path sensitivities.
+- [terminal_sensitivity_policy.cuh](terminal_sensitivity_policy.cuh) — Shared terminal-node preparation and payoff contraction for MC sensitivities.
+- [tuning.cuh](tuning.cuh) — Replaceable compile-time tuning for terminal Monte Carlo sensitivities.

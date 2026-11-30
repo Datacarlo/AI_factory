@@ -12,6 +12,14 @@ class ResidentDataset:
                                    'value_standard_errors', 'gradient_standard_errors',
                                    'diagonal_hessian_standard_errors', 'entity_ordinals')}
 
+        self.quote_indices = None
+        if 'quote_corrections' in prepared.manifest.get('arrays', {}):
+            corrections = np.load(prepared.directory / prepared.manifest['arrays']['quote_corrections'], mmap_mode='r')
+            self.arrays['quote_corrections'] = torch.as_tensor(np.array(corrections), device=device)
+            fields = prepared.manifest['inputs']['fixed_contract_quotes']
+            self.quote_indices = torch.tensor([prepared.schema.feature_names.index(f) for f in fields],
+                                             dtype=torch.long, device=device)
+
     def loader(self, indices, *, batch_size, shuffle=False, seed=0, generator=None):
         return ResidentLoader(self, indices, batch_size, shuffle, seed, generator)
 
@@ -33,4 +41,7 @@ class ResidentLoader:
                 generator = torch.Generator(device=self.dataset.device).manual_seed(self.seed)
             indices = indices[torch.randperm(len(indices), generator=generator, device=indices.device)]
         for selected in indices.split(self.batch_size):
-            yield dict(index=selected, **{k: v[selected] for k, v in self.dataset.arrays.items()})
+            batch = {k: v[selected] for k, v in self.dataset.arrays.items()}
+            if self.dataset.quote_indices is not None:
+                batch['quote_indices'] = self.dataset.quote_indices
+            yield dict(index=selected, **batch)

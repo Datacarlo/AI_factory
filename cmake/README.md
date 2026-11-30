@@ -18,3 +18,8 @@ Run `cmake --build build --target help` to list available targets. This director
 - [AIFactoryCatalog.cmake](AIFactoryCatalog.cmake) — Register generators from the catalogue.
 - [AIFactoryTests.cmake](AIFactoryTests.cmake) — Register the checks available through CTest.
 - [generated/](generated/) — Generated build inventories for the pricing and simulation bindings.
+- [AIFactoryHomogeneousMultiAsset.cmake](AIFactoryHomogeneousMultiAsset.cmake) — Register the homogeneous five-equity generators with CIR discounting.
+- [AIFactoryMultiAsset.cmake](AIFactoryMultiAsset.cmake) — Register the joint-model pricing targets.
+- [AIFactoryMultiAssetNovember27.cmake](AIFactoryMultiAssetNovember27.cmake) — Register the five-equity generators with CIR or Vasicek discounting.
+- [AIFactoryProductShards.cmake](AIFactoryProductShards.cmake) — Register the product subsets used by Cartesian pricing datasets.
+- [price_gradients](price_gradients) — Build modules for sensitivity targets and their tests.

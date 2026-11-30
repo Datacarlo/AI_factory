@@ -12,3 +12,4 @@ These CPU-side generators build parameter tables. The model and product names id
 - [vasicek_generation.hpp](vasicek_generation.hpp) · [vasicek_generation.cpp](vasicek_generation.cpp) — Generate vasicek parameter rows.
 - [nelson_siegel_generation.hpp](nelson_siegel_generation.hpp) · [nelson_siegel_generation.cpp](nelson_siegel_generation.cpp) — Generate Nelson–Siegel parameter rows.
 - [svensson_generation.hpp](svensson_generation.hpp) · [svensson_generation.cpp](svensson_generation.cpp) — Generate Svensson parameter rows.
+- [ornstein_uhlenbeck_generation.hpp](ornstein_uhlenbeck_generation.hpp) · [ornstein_uhlenbeck_generation.cpp](ornstein_uhlenbeck_generation.cpp) — Reusable host-side construction of Ornstein-Uhlenbeck model datasets.

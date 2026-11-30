@@ -43,3 +43,4 @@ FP32 and fast-math is forbidden.
 - [term_structure.cuh](term_structure.cuh) · [term_structure_impl.cuh](term_structure_impl.cuh) — Evaluate the curve at a requested maturity.
 - [dataset.hpp](dataset.hpp) · [dataset.cpp](dataset.cpp) — Load parameter rows from a dataset on the host.
 - [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.
+- [instantaneous_forward.cuh](instantaneous_forward.cuh) — Host FP64 and host/device FP32 Nelson-Siegel instantaneous-forward formula.

@@ -55,7 +55,21 @@ Use `--resume` with the same data and configuration to restore the optimizer, sc
 
 ## In this folder
 
-- [train.py](train.py) · [run_catalog.py](run_catalog.py) — Train one pricer or run a collection of recipes.
-- [data.py](data.py) · [supervision.py](supervision.py) — Prepare inputs and select gradient targets from the training split.
-- [engine.py](engine.py) — Fit the network and select its checkpoint on validation data.
-- [metrics.py](metrics.py) · [predict.py](predict.py) — Evaluate predictions or load a trained pricer for inference.
+- [train.py](train.py) — Train one price or Sobolev network.
+- [run_catalog.py](run_catalog.py) — Run successive recipes for a dataset while keeping its training tensors in memory.
+- [campaign.py](campaign.py) — Schedule and resume experiments across datasets and training settings.
+- [catalogue.py](catalogue.py) — Create catalogue entries for a source pricing dataset.
+- [recipes.py](recipes.py) — Read a network recipe and export the trained fast pricer.
+- [config.py](config.py) — Load experiment settings from YAML or JSON.
+- [data.py](data.py) — Build model and contract inputs from single-asset pricing rows.
+- [fixed_income.py](fixed_income.py) — Convert fixed-contract sensitivities to the quoted coordinates used by the network.
+- [subsample.py](subsample.py) — Select rows reproducibly across model IDs and core or stress products.
+- [batches.py](batches.py) — Transfer prepared tensors to the training device and construct batches.
+- [supervision.py](supervision.py) — Use training data to filter noisy derivatives and scale the gradient loss.
+- [representations.py](representations.py) — Apply pricing-specific input and output representations around the network.
+- [engine.py](engine.py) — Train the network and select its checkpoint on validation data.
+- [metrics.py](metrics.py) — Measure price and gradient prediction errors.
+- [compare.py](compare.py) — Compare two runs on the same held-out rows.
+- [predict.py](predict.py) — Load a trained network with its input order and normalization.
+- [io.py](io.py) — Locate fast-pricer recipes and output files.
+- [`__init__.py`](__init__.py) — Python package for fast-pricer training.

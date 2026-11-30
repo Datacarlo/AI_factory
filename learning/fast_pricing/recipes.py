@@ -7,7 +7,7 @@ import torch
 import yaml
 
 from learning.common.data.transforms import fit_standardization
-from .data import prepare_equity, split_dataset
+from .data import prepare_dataset, split_dataset
 from .engine import train_experiment
 from learning.common.environment import environment
 from .io import pricer_output_path, sha256, write_json, write_yaml
@@ -86,7 +86,7 @@ def run_recipe(recipe_path: Path, root: Path, *, cache_root=None, prepared=None,
     recipe = yaml.safe_load(recipe_path.read_text())
     cache_root = cache_root or root/'work/learning/fast_pricing/cache'
     if prepared is None:
-        prepared = prepare_equity(root, recipe['dataset']['path'], cache_root,
+        prepared = prepare_dataset(root, recipe['dataset']['path'], cache_root,
                                   row_limit=recipe['data']['max_rows'])
     if (prepared.schema.database_id != recipe['dataset']['id']
             or prepared.manifest['dataset'] != recipe['dataset']['path']):
