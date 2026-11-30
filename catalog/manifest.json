@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "count": 2156,
+  "count": 2159,
   "datasets": [
     {
       "source": "multi_asset/basket_down_and_out_call/five_bates_vasicek_basket_down_and_out_calls_100k_01",
@@ -23107,6 +23107,20 @@
       "originalOutput": "datasets/single_asset/equity/rough/rough_stein_stein/price_gradients/gap_calls/rough_stein_stein_01__gap_calls_01__01_price_gradient.json"
     },
     {
+      "source": "single_asset/equity/rough/rough_stein_stein/price_gradients/gap_puts/rough_stein_stein_01__gap_puts_01__01_cartesian_shard00_price_gradient",
+      "id": "rough_stein_stein_01__gap_puts_01__01_cartesian_shard00_price_gradient",
+      "kind": "price_gradients",
+      "model": "rough_stein_stein",
+      "collection": "price_gradients",
+      "product": "gap_puts",
+      "output": "datasets/single_asset/equity/rough/rough_stein_stein/price_gradients/gap_puts/rough_stein_stein_01__gap_puts_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 100000,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/gap_puts/rough_stein_stein_01__gap_puts_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/equity/rough/rough_stein_stein/price_gradients/gap_puts/rough_stein_stein_01__gap_puts_01__01_cartesian_shard00_price_gradient.json"
+    },
+    {
       "source": "single_asset/equity/rough/rough_stein_stein/price_gradients/gap_puts/rough_stein_stein_01__gap_puts_01__01_price_gradient",
       "id": "rough_stein_stein_01__gap_puts_01__01_price_gradient",
       "kind": "price_gradients",
@@ -23121,6 +23135,20 @@
       "originalOutput": "datasets/single_asset/equity/rough/rough_stein_stein/price_gradients/gap_puts/rough_stein_stein_01__gap_puts_01__01_price_gradient.json"
     },
     {
+      "source": "single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient",
+      "id": "rough_stein_stein_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient",
+      "kind": "price_gradients",
+      "model": "rough_stein_stein",
+      "collection": "price_gradients",
+      "product": "geometric_asian_calls",
+      "output": "datasets/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 100000,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient.json"
+    },
+    {
       "source": "single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_price_gradient",
       "id": "rough_stein_stein_01__geometric_asian_calls_01__01_price_gradient",
       "kind": "price_gradients",
@@ -23133,6 +23161,20 @@
       "recipeMatchesReceipt": false,
       "catalogPath": "catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_price_gradient",
       "originalOutput": "datasets/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_price_gradient.json"
+    },
+    {
+      "source": "single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient",
+      "id": "rough_stein_stein_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient",
+      "kind": "price_gradients",
+      "model": "rough_stein_stein",
+      "collection": "price_gradients",
+      "product": "geometric_asian_puts",
+      "output": "datasets/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient.json",
+      "rowCount": 100000,
+      "ready": true,
+      "recipeMatchesReceipt": true,
+      "catalogPath": "catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient",
+      "originalOutput": "datasets/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient.json"
     },
     {
       "source": "single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_price_gradient",
