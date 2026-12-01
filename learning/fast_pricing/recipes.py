@@ -100,11 +100,8 @@ def run_recipe(recipe_path: Path, root: Path, *, cache_root=None, prepared=None,
     result = train_experiment(prepared, selection, config, run_directory,
                               resident=resident, resume=resume)
     model_path.parent.mkdir(parents=True, exist_ok=True)
-    # The best checkpoint contains weights, schema, fixed inputs, normalization and Rj decisions.
-    import shutil
-    temporary = model_path.with_suffix('.tmp')
-    shutil.copyfile(run_directory/'best_model.pt', temporary)
-    temporary.replace(model_path)
+    from learning.common.inference import export_model
+    export_model(run_directory/'best_model.pt', model_path, recipe)
     metrics_path = pricer_output_path(root, recipe['output']['metrics'], output_root=output_root)
     write_json(metrics_path, dict(validation=result.manifest['metrics']['validation'],
         test=result.manifest['metrics']['test'], strata=result.manifest['metrics']['strata'],

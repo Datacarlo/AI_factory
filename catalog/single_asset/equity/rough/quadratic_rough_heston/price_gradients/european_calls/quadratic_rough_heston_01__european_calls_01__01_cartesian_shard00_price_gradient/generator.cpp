@@ -1,4 +1,5 @@
 // Generated quadratic_rough_heston european_option first-order rough graph recipe.
+#include "tools/datasets/european_implied_volatility.hpp"
 #include "model/equity/rough/quadratic_rough_heston/product/european_option_price_gradients.cuh"
 #include "model/equity/rough/quadratic_rough_heston/product/european_option.cuh"
 #include "model/equity/rough/quadratic_rough_heston/dataset.hpp"
@@ -6,6 +7,7 @@
 #include "tools/pricing/price_gradients/rough_generation.cuh"
 
 int main() {
+    ai_factory::workbench::datasets::include_european_iv_in_output = false;
     using namespace ai_factory::workbench;
     namespace pg = price_gradients;
     namespace binding = model::equity::quadratic_rough_heston;

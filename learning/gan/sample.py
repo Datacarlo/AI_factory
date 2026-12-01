@@ -9,6 +9,7 @@ from pathlib import Path
 
 import torch
 
+from learning.common.inference import is_portable
 from learning.common.data.terminal_cache import TerminalTensorSchema
 from learning.common.data.terminal_transforms import TerminalTransform
 
@@ -67,25 +68,26 @@ def main() -> int:
         else "last_model.pt"
     )
     device = _device(arguments.device)
-    checkpoint = torch.load(
-        checkpoint_path,
-        map_location=device,
-        weights_only=False,
-    )
-    schema = TerminalTensorSchema.from_dict(
-        checkpoint["tensor_schema"]
-    )
-    transform = TerminalTransform.from_dict(
-        checkpoint["transform"]
-    )
-    generator = build_generator(
-        checkpoint["generator"],
-        condition_dimension=len(schema.conditioning_names),
-        observation_dimension=len(schema.observable_names),
-    ).to(device)
-    generator.load_state_dict(
-        checkpoint["ema_generator_state_dict"]
-    )
+    if is_portable(checkpoint_path):
+        files = {'coordinates.json': '', 'metadata.json': ''}
+        portable = torch.jit.load(str(checkpoint_path), map_location=device, _extra_files=files)
+        checkpoint = json.loads(files['coordinates.json'])
+        generator = portable.generator
+        noise_dimension = json.loads(files['metadata.json'])['noise']['dimension']
+        noise_distribution, noise_minimum, noise_maximum = 'uniform', 0., 1.
+    else:
+        checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+        generator = build_generator(
+            checkpoint['generator'],
+            condition_dimension=len(checkpoint['tensor_schema']['conditioning_names']),
+            observation_dimension=len(checkpoint['tensor_schema']['observable_names']),
+        ).to(device)
+        generator.load_state_dict(checkpoint['ema_generator_state_dict'])
+        noise_dimension = generator.latent_dimension
+        noise_distribution = generator.noise_distribution
+        noise_minimum, noise_maximum = generator.noise_minimum, generator.noise_maximum
+    schema = TerminalTensorSchema.from_dict(checkpoint['tensor_schema'])
+    transform = TerminalTransform.from_dict(checkpoint['transform'])
     generator.eval()
 
     configured = _conditions(arguments.conditions)
@@ -134,12 +136,12 @@ def main() -> int:
             conditions = transform.normalize_conditions(batch)
             noise = sample_noise(
                 batch.shape[0],
-                generator.latent_dimension,
-                generator.noise_distribution,
+                noise_dimension,
+                noise_distribution,
                 random=random,
                 device=device,
-                uniform_minimum=generator.noise_minimum,
-                uniform_maximum=generator.noise_maximum,
+                uniform_minimum=noise_minimum,
+                uniform_maximum=noise_maximum,
             )
             normalized = generator(conditions, noise)
             generated = transform.denormalize_observations(

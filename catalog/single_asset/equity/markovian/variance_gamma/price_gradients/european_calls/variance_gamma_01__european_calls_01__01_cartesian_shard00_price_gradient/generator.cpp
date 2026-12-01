@@ -1,10 +1,12 @@
 // Generated variance_gamma european_option selected-gradient recipe.
+#include "tools/datasets/european_implied_volatility.hpp"
 #include "model/equity/markovian/variance_gamma/product/european_option_price_gradients.cuh"
 #include "model/equity/markovian/variance_gamma/dataset.hpp"
 #include "product/european_option/dataset.hpp"
 #include "tools/pricing/price_gradients/generation.cuh"
 
 int main() {
+    ai_factory::workbench::datasets::include_european_iv_in_output = false;
     using namespace ai_factory::workbench;
     namespace pg = price_gradients;
     try {

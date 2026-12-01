@@ -78,7 +78,10 @@ def test_training_exports_inference_model_metrics_and_receipt(tiny):
         assert sha256(collection_path(root,entry['path'],'gan'))==entry['sha256']
     import torch
     model=collection_path(root,recipe['output']['model'],'gan')
-    checkpoint=torch.load(model,map_location='cpu',weights_only=False)
+    files = {'coordinates.json':'', 'metadata.json':''}
+    torch.jit.load(str(model), _extra_files=files)
+    checkpoint = json.loads(files['coordinates.json'])
+    assert json.loads(files['metadata.json'])['kind'] == 'Conditional generator'
     assert checkpoint['tensor_schema']['conditioning_names']==list(MODELS['cir'].conditions)
     assert checkpoint['transform']['condition_mean'][0]==pytest.approx(.85)  # train only
     metrics=json.loads(collection_path(root,recipe['output']['metrics'],'gan').read_text())
@@ -139,7 +142,10 @@ def test_signed_and_joint_observables_use_same_training_engine(tmp_path,model):
     assert data.observations.min()<0
     run_recipe(path,tmp_path)
     import torch
-    checkpoint=torch.load(collection_path(tmp_path,recipe['output']['model'],'gan'),weights_only=False)
+    files = {'coordinates.json':'', 'metadata.json':''}
+    torch.jit.load(str(collection_path(tmp_path,recipe['output']['model'],'gan')), _extra_files=files)
+    checkpoint = json.loads(files['coordinates.json'])
+    assert json.loads(files['metadata.json'])['kind'] == 'Conditional generator'
     assert len(checkpoint['tensor_schema']['observable_names'])==len(spec.observables)
     assert all(x['name']=='identity' for x in checkpoint['transform']['observation_specs'])
 
@@ -189,7 +195,10 @@ def test_grouped_samples_reserve_whole_packs_and_reuse_iid_holdouts(tiny):
     np.testing.assert_array_equal(data.observations[6:,0],v[:,:16].ravel())
     run_recipe(path,root)
     import torch
-    checkpoint=torch.load(collection_path(root,recipe['output']['model'],'gan'),weights_only=False)
+    files = {'coordinates.json':'', 'metadata.json':''}
+    torch.jit.load(str(collection_path(root,recipe['output']['model'],'gan')), _extra_files=files)
+    checkpoint = json.loads(files['coordinates.json'])
+    assert json.loads(files['metadata.json'])['kind'] == 'Conditional generator'
     assert checkpoint['transform']['condition_mean'][0]==pytest.approx(.9)
     assert prepare(root,recipe).fingerprint==data.fingerprint
 

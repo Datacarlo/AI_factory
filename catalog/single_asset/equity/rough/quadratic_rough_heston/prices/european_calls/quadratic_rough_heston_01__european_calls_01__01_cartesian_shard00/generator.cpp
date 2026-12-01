@@ -1,4 +1,5 @@
 // Generated Quadratic rough-Heston european-calls N-factor price recipe.
+#include "tools/datasets/european_implied_volatility.hpp"
 #include "model/equity/rough/quadratic_rough_heston/product/european_option.cuh"
 #include "model/equity/rough/quadratic_rough_heston/dataset.hpp"
 #include "model/equity/rough/quadratic_rough_heston/markovian_n_factor_preparation.hpp"
@@ -10,6 +11,7 @@
 #include <cstdint>
 
 int main() {
+    ai_factory::workbench::datasets::include_european_iv_in_output = false;
     using namespace ai_factory::workbench;
     namespace model_binding = model::equity::quadratic_rough_heston;
     namespace pricing = offline::pricing;

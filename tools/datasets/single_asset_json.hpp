@@ -65,7 +65,7 @@ void write_single_asset_json(
         std::ofstream stream(temporary);
         if (!stream) throw std::runtime_error("Cannot open " + temporary.string());
         write_single_asset_header(stream, header);
-        if (has_european_volatility(header)) {
+        if (include_european_iv_in_output && has_european_volatility(header)) {
             constexpr size_t batch_size = 4096;
             for (size_t first = 0; first < count; first += batch_size) {
                 std::vector<nlohmann::ordered_json> rows;

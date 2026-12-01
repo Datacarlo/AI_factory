@@ -1,0 +1,12 @@
+{
+  "strike": {
+    "mode": "ratio_to_initial_forward_bond_price",
+    "unit": "dimensionless",
+    "effective_level": "strike = strike_ratio * P(0,U)/P(0,T)"
+  },
+  "barrier": {
+    "mode": "ratio_to_initial_bond_price",
+    "unit": "dimensionless",
+    "effective_level": "barrier = barrier_ratio * P(0,U)"
+  }
+}

@@ -113,9 +113,8 @@ def export(recipe_path, root, data, run_directory, *, test_metrics, output_root=
     if state['status']!='completed': raise ValueError('Only completed GANs can be exported')
     model=collection_path(root,recipe['output']['model'],'gan',output=True,output_root=output_root)
     model.parent.mkdir(parents=True,exist_ok=True)
-    temporary=model.with_suffix('.tmp')
-    shutil.copyfile(run_directory/'best_model.pt',temporary)
-    temporary.replace(model)
+    from learning.common.inference import export_model
+    export_model(run_directory/'best_model.pt', model, recipe)
     refpath=collection_path(root,recipe['reference']['path'],'gan')
     conditions,values,meta=load_reference(refpath,recipe['model'])
     g,p=meta['groups_per_split'],meta['paths_per_condition']

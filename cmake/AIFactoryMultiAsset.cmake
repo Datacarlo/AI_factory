@@ -31,13 +31,15 @@ ai_factory_add_dataset_library(
     ai_factory_fixed_income_constant_rate_dataset
     src/model/fixed_income/constant_rate/dataset.cpp
 )
-add_executable(generate_constant_rates_01 EXCLUDE_FROM_ALL
-    catalog/parameters/model/fixed_income/constant_rate/parameters/constant_rates_01/generator.cpp
-)
-target_link_libraries(generate_constant_rates_01 PRIVATE
-    ai_factory_parameter_dataset ai_factory_dataset_validation
-)
-add_dependencies(parameter_generators generate_constant_rates_01)
+if(EXISTS "${CMAKE_SOURCE_DIR}/catalog/parameters/model/fixed_income/constant_rate/parameters/constant_rates_01/generator.cpp")
+    add_executable(generate_constant_rates_01 EXCLUDE_FROM_ALL
+        catalog/parameters/model/fixed_income/constant_rate/parameters/constant_rates_01/generator.cpp
+    )
+    target_link_libraries(generate_constant_rates_01 PRIVATE
+        ai_factory_parameter_dataset ai_factory_dataset_validation
+    )
+    add_dependencies(parameter_generators generate_constant_rates_01)
+endif()
 
 # Core-only factor bases for the five-equity/CIR study.
 foreach(core_model IN ITEMS
