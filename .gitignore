@@ -6,6 +6,7 @@
 
 # Generated datasets and temporary working outputs.
 /datasets/
+/catalog_unpublished/
 /work/
 
 # Editor and operating-system files.

@@ -22,6 +22,8 @@ python catalog/gan/equity/markovian/heston/samples_02/training.py
 
 Use the source dataset and the reference archive named by the recipe to reproduce training. Inference only needs the model and its inputs.
 
+The downloadable `model.pt` accepts a condition tensor and independent uniform noise. The standalone notebook reads the input order and noise dimension from the embedded `metadata.json`.
+
 ## In this folder
 
 - [train.py](train.py) — Start training from a recipe or an experiment configuration.

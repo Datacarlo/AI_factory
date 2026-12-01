@@ -24,6 +24,8 @@ def add_dataset(root: Path, logical_path: str):
     variants = [('price', 0.)]
     if record['kind'] == 'price_gradients':
         grid = RATE_LAMBDAS[record['product']] if Path(logical_path).parts[2] == 'fixed_income' else LAMBDAS
+        if record['product'] in ('american_calls', 'american_puts'):
+            grid = (0.01, 0.1, 1.)
         variants += [('sobolev', value) for value in grid]
     for size in ARCHITECTURES:
         for method, value in variants:

@@ -200,13 +200,16 @@ endfunction()
 # optional dependency. CMake consumes that inventory without scanning source
 # text or inferring availability from model names.
 function(ai_factory_register_catalog_generator source kind)
-    # Optional recipes in work/catalog are absent from a clean checkout.
-    if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${source}")
-        return()
-    endif()
     if(NOT AI_FACTORY_MATHDX_ROOT
         AND source IN_LIST AI_FACTORY_MANIFEST_MATHDX_GENERATOR_SOURCES)
         return()
+    endif()
+    if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${source}")
+        if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/work/${source}")
+            set(source "work/${source}")
+        else()
+            return()
+        endif()
     endif()
     # Optional work recipes can be built by name, but published aggregates
     # must have the same members on a clean checkout and on a local workspace.

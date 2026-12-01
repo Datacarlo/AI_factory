@@ -4,6 +4,9 @@
 #include <vector>
 
 namespace ai_factory::workbench::datasets {
+// Each generator writes one catalogue entry. Historical European recipes omit IV.
+inline bool include_european_iv_in_output = true;
+
 inline bool has_european_volatility(const nlohmann::ordered_json& header) {
     return header.value("product_family", "") == "European Options"
         && header.at("model_family") != "Black-Scholes";

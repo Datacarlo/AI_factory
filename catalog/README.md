@@ -1,6 +1,6 @@
 # Catalogue
 
-Choose a collection to find its generation or training recipes.
+Choose a collection to find the recipe for a downloadable dataset or trained network. The supporting parameter datasets are available from the pages of the results that use them.
 
 ## In this folder
 
@@ -14,4 +14,4 @@ Choose a collection to find its generation or training recipes.
 | [Generative models](gan/README.md) | Networks that sample terminal outcomes. |
 | [manifest.json](manifest.json) | Look up dataset identifiers, catalogue entries and output paths. |
 
-Each entry has a recipe and a script. For datasets, run the C++ generator. For networks, run the Python training script. A completed entry also has a generation record with checksums. Download the data and trained models from the [project website](https://mlp.lpma.math.upmc.fr/).
+Each entry has a recipe and a script. For datasets, run the C++ generator. For networks, run the Python training script. Each entry includes a generation record with the input and output checksums. Download the data and trained models from the [project website](https://mlp.lpma.math.upmc.fr/).

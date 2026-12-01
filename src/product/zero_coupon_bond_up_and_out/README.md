@@ -27,6 +27,7 @@ See the [pricing policy](pricing_policy.cuh) and [rate models](../../model/fixed
 
 ## In this folder
 
+- [quote_convention.json](quote_convention.json) — Reference bond prices for the strike and barrier.
 - [parameters.hpp](parameters.hpp) — Contract inputs passed to the pricing engine.
 - [pricing_policy.cuh](pricing_policy.cuh) — Observe the contract and compute its payoff.
 - [price_gradients/](price_gradients/) — Prepare parameter bumps and evaluate sensitivities.

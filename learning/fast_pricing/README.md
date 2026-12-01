@@ -24,9 +24,11 @@ Small uses 3 × 64 hidden units, medium 4 × 128 and large 4 × 512, all with Si
 
 Adam starts at 0.001 with batches of 1,024. Validation price RMSE selects the checkpoint. The learning rate halves on a plateau of ten epochs, down to 0.000001. Early stopping uses patience 40 after at least 50 epochs, with a limit of 500. Evaluate the selected checkpoint on test and report price and gradient errors separately.
 
+The downloadable `model.pt` loads with `torch.jit.load`. It includes input and output normalization. Read its embedded `metadata.json` for the financial model, contract, input order, architecture and training objective.
+
 ## Sobolev weights by product
 
-The table gives the target grids for training campaigns. To reproduce an existing network, use the λ in its own recipe. For example, the earlier Heston American put recipes use 0.1, 1 and 10.
+Each product uses the three weights below. The recipe records the weight used by each Sobolev network.
 
 | Asset class | Product | Target λ |
 | --- | --- | --- |

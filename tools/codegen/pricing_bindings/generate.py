@@ -7,6 +7,7 @@ import argparse
 import difflib
 import hashlib
 import json
+from functools import lru_cache
 from pathlib import Path
 import re
 import sys
@@ -88,10 +89,28 @@ def layout_relative(path: str) -> str:
 TEMPLATE_DIR = SCRIPT_DIR / "templates"
 
 
+@lru_cache(maxsize=1)
+def _european_outputs_without_iv() -> set[str]:
+    manifest = json.loads((PROJECT_ROOT / "catalog/manifest.json").read_text())
+    return {entry["source"] for entry in manifest["datasets"]
+            if entry.get("europeanImpliedVolatility") is False}
+
+
 def _write_generated(path: Path, contents: str) -> None:
     """Keep unchanged outputs' timestamps so regeneration does not rebuild CUDA."""
+    leaf = path.parent.as_posix().rsplit("catalog/", 1)[-1]
+    legacy_iv = path.name in {"recipe.yaml", "generator.cpp"} and leaf in _european_outputs_without_iv()
     if path.name == "recipe.yaml":
         contents = recipe_yaml(yaml.safe_load(contents))
+        if legacy_iv:
+            recipe = yaml.safe_load(contents)
+            recipe.pop("implied_volatility", None)
+            if "outputs" in recipe:
+                recipe["outputs"] = [field for field in recipe["outputs"] if field != "implied_volatility"]
+            contents = yaml.safe_dump(recipe, sort_keys=False, allow_unicode=True)
+    elif legacy_iv and "include_european_iv_in_output = false" not in contents:
+        contents = contents.replace('#include', '#include "tools/datasets/european_implied_volatility.hpp"\n#include', 1)
+        contents = contents.replace("int main() {", "int main() {\n    ai_factory::workbench::datasets::include_european_iv_in_output = false;", 1)
     if not path.exists() or path.read_text() != contents:
         path.write_text(contents)
 
@@ -1906,19 +1925,19 @@ def cmake_manifest_text(
         if spec.pricing.asset_class == "fixed_income"
     })
     parameter_sources = sorted(
-        layout_relative(dataset.generator_path) for dataset in dataset_specs
+        dataset.generator_path for dataset in dataset_specs
         if dataset.dataset_kind.endswith("_parameters")
     )
     price_sources = sorted(
-        layout_relative(dataset.generator_path) for dataset in dataset_specs
+        dataset.generator_path for dataset in dataset_specs
         if dataset.dataset_kind in {"prices", "price_gradients"}
     )
     sample_sources = sorted(
-        layout_relative(dataset.generator_path) for dataset in dataset_specs
+        dataset.generator_path for dataset in dataset_specs
         if dataset.dataset_kind == "samples"
     )
     mathdx_sources = sorted(
-        layout_relative(dataset.generator_path) for dataset in dataset_specs
+        dataset.generator_path for dataset in dataset_specs
         if dataset.condition == "AI_FACTORY_MATHDX_ROOT"
     )
     return (

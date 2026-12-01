@@ -1,4 +1,5 @@
 // Generated Schobel-Zhu european-calls price-dataset recipe.
+#include "tools/datasets/european_implied_volatility.hpp"
 #include "model/equity/markovian/schobel_zhu/product/european_option.cuh"
 #include "model/equity/markovian/schobel_zhu/dataset.hpp"
 #include "product/european_option/dataset.hpp"
@@ -8,6 +9,7 @@
 #include <cstdint>
 
 int main() {
+    ai_factory::workbench::datasets::include_european_iv_in_output = false;
     using namespace ai_factory::workbench;
     namespace model_binding = model::equity::schobel_zhu;
     namespace pricing = offline::pricing;

@@ -4,6 +4,8 @@ The [fast-pricing](../fast_pricing/README.md) and [generative](../gan/README.md)
 
 ## In this folder
 
+- [inference.py](inference.py) exports standalone PyTorch models with their input conventions.
+
 - [data/](data/) — Read datasets and prepare tensors for training.
 - [networks/](networks/) — Build and select shared PyTorch networks.
 - [training/](training/) — Compute losses and derivatives.

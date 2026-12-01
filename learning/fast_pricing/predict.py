@@ -1,12 +1,25 @@
 """Load a trained price model together with its input order and normalization."""
 from pathlib import Path
+import json
 import torch
+from learning.common.inference import is_portable
 from learning.common.networks import build_network
 
 
 class FastPricer(torch.nn.Module):
     def __init__(self, checkpoint: str | Path, *, device='cpu'):
         super().__init__()
+        if is_portable(checkpoint):
+            files = {'coordinates.json': ''}
+            portable = torch.jit.load(str(checkpoint), map_location='cpu', _extra_files=files)
+            coordinates = json.loads(files['coordinates.json'])
+            self.input_policy = coordinates['input_policy']
+            self.feature_names = tuple(coordinates['tensor_schema']['feature_names'])
+            self.network = portable.network
+            for name in coordinates['transform']:
+                self.register_buffer(name, getattr(portable, name))
+            self.to(device).eval()
+            return
         saved = torch.load(checkpoint, map_location='cpu', weights_only=False)
         if saved['representation']['name'] != 'identity':
             raise ValueError('This reader supports the catalogue identity representation')

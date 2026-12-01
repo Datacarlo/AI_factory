@@ -1,4 +1,5 @@
 // Generated CEV european-calls price-dataset recipe.
+#include "tools/datasets/european_implied_volatility.hpp"
 #include "model/equity/markovian/cev/product/european_option.cuh"
 #include "model/equity/markovian/cev/dataset.hpp"
 #include "product/european_option/dataset.hpp"
@@ -8,6 +9,7 @@
 #include <cstdint>
 
 int main() {
+    ai_factory::workbench::datasets::include_european_iv_in_output = false;
     using namespace ai_factory::workbench;
     namespace model_binding = model::equity::cev;
     namespace pricing = offline::pricing;

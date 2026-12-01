@@ -1347,7 +1347,9 @@ set(AI_FACTORY_MANIFEST_PARAMETER_GENERATOR_SOURCES
 )
 
 set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
+    catalog/single_asset/equity/markovian/bates/price_gradients/american_calls/bates_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/american_calls/bates_01__american_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/bates/price_gradients/american_puts/bates_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/american_puts/bates_01__american_puts_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/asian_calls/bates_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/asian_calls/bates_01__asian_calls_01__01_price_gradient/generator.cpp
@@ -1395,39 +1397,64 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/bates/price_gradients/phoenix_autocalls/bates_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/phoenix_memory_autocalls/bates_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/phoenix_memory_autocalls/bates_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/bates/price_gradients/range_accruals/bates_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/range_accruals/bates_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/bates/price_gradients/straddles/bates_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/straddles/bates_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/bates/price_gradients/up_and_in_calls/bates_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/up_and_in_calls/bates_01__up_and_in_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/up_and_out_calls/bates_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/up_and_out_calls/bates_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/bates/price_gradients/up_no_touches/bates_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/up_no_touches/bates_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/bates/price_gradients/up_one_touches/bates_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/price_gradients/up_one_touches/bates_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/american_calls/bates_01__american_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/american_calls/bates_01__american_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/american_puts/bates_01__american_puts_01__01/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/american_puts/bates_01__american_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/asian_calls/bates_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/asian_calls/bates_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/asian_puts/bates_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/asian_puts/bates_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/asset_or_nothing_calls/bates_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/asset_or_nothing_calls/bates_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/asset_or_nothing_puts/bates_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/asset_or_nothing_puts/bates_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/athena_autocalls/bates_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/athena_autocalls/bates_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/cliquets/bates_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/cliquets/bates_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/digital_calls/bates_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/digital_calls/bates_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/digital_puts/bates_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/digital_puts/bates_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/double_knock_out_calls/bates_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/double_knock_out_calls/bates_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/double_knock_out_puts/bates_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/double_knock_out_puts/bates_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/down_and_in_puts/bates_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/down_and_in_puts/bates_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/down_and_out_puts/bates_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/down_and_out_puts/bates_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/european_calls/bates_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/european_calls/bates_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/european_puts/bates_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/european_puts/bates_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/forward_start_calls/bates_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/forward_start_calls/bates_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/forward_start_puts/bates_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/forward_start_puts/bates_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/gap_calls/bates_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/gap_calls/bates_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/gap_puts/bates_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/gap_puts/bates_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/geometric_asian_calls/bates_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/geometric_asian_calls/bates_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/geometric_asian_puts/bates_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/geometric_asian_puts/bates_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/lookback_options/bates_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/lookback_options/bates_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/phoenix_autocalls/bates_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/phoenix_autocalls/bates_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/phoenix_memory_autocalls/bates_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -1435,26 +1462,37 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/bates/prices/range_accruals/bates_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/range_accruals/bates_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/straddles/bates_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/straddles/bates_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/up_and_in_calls/bates_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/up_and_in_calls/bates_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/up_and_out_calls/bates_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/up_and_out_calls/bates_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/up_no_touches/bates_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/up_no_touches/bates_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/bates/prices/up_one_touches/bates_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/bates/prices/up_one_touches/bates_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/american_calls/black_scholes_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/american_calls/black_scholes_01__american_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/american_puts/black_scholes_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/american_puts/black_scholes_01__american_puts_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/asian_calls/black_scholes_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/asian_calls/black_scholes_01__asian_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/asian_puts/black_scholes_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/asian_puts/black_scholes_01__asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/asset_or_nothing_calls/black_scholes_01__asset_or_nothing_calls_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/asset_or_nothing_calls/black_scholes_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/asset_or_nothing_calls/black_scholes_01__asset_or_nothing_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/asset_or_nothing_puts/black_scholes_01__asset_or_nothing_puts_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/asset_or_nothing_puts/black_scholes_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/asset_or_nothing_puts/black_scholes_01__asset_or_nothing_puts_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/athena_autocalls/black_scholes_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/athena_autocalls/black_scholes_01__athena_autocalls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/cliquets/black_scholes_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/cliquets/black_scholes_01__cliquets_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/digital_calls/black_scholes_01__digital_calls_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/digital_calls/black_scholes_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/digital_calls/black_scholes_01__digital_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/digital_puts/black_scholes_01__digital_puts_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/digital_puts/black_scholes_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/digital_puts/black_scholes_01__digital_puts_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/double_knock_out_calls/black_scholes_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -1467,18 +1505,25 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/down_and_out_puts/black_scholes_01__down_and_out_puts_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/european_calls/black_scholes_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/european_calls/black_scholes_01__european_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/european_puts/black_scholes_01__european_puts_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/european_puts/black_scholes_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/european_puts/black_scholes_01__european_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/forward_start_calls/black_scholes_01__forward_start_calls_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/forward_start_calls/black_scholes_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/forward_start_calls/black_scholes_01__forward_start_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/forward_start_puts/black_scholes_01__forward_start_puts_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/forward_start_puts/black_scholes_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/forward_start_puts/black_scholes_01__forward_start_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/gap_calls/black_scholes_01__gap_calls_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/gap_calls/black_scholes_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/gap_calls/black_scholes_01__gap_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/gap_puts/black_scholes_01__gap_puts_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/gap_puts/black_scholes_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/gap_puts/black_scholes_01__gap_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/geometric_asian_calls/black_scholes_01__geometric_asian_calls_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/geometric_asian_calls/black_scholes_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/geometric_asian_calls/black_scholes_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/geometric_asian_puts/black_scholes_01__geometric_asian_puts_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/geometric_asian_puts/black_scholes_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/geometric_asian_puts/black_scholes_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/lookback_options/black_scholes_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -1489,6 +1534,7 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/phoenix_memory_autocalls/black_scholes_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/range_accruals/black_scholes_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/range_accruals/black_scholes_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/price_gradients/straddles/black_scholes_01__straddles_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/straddles/black_scholes_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/straddles/black_scholes_01__straddles_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/up_and_in_calls/black_scholes_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -1499,29 +1545,63 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/up_no_touches/black_scholes_01__up_no_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/up_one_touches/black_scholes_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/price_gradients/up_one_touches/black_scholes_01__up_one_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/american_calls/black_scholes_01__american_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/american_calls/black_scholes_01__american_calls_01__01_cartesian_shard00/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/american_puts/black_scholes_01__american_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/american_puts/black_scholes_01__american_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/asian_calls/black_scholes_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/asian_calls/black_scholes_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/asian_puts/black_scholes_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/asian_puts/black_scholes_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/asset_or_nothing_calls/black_scholes_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/asset_or_nothing_calls/black_scholes_01__asset_or_nothing_calls_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/asset_or_nothing_calls/black_scholes_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/asset_or_nothing_puts/black_scholes_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/asset_or_nothing_puts/black_scholes_01__asset_or_nothing_puts_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/asset_or_nothing_puts/black_scholes_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/athena_autocalls/black_scholes_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/athena_autocalls/black_scholes_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/cliquets/black_scholes_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/cliquets/black_scholes_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/digital_calls/black_scholes_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/digital_calls/black_scholes_01__digital_calls_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/digital_calls/black_scholes_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/digital_puts/black_scholes_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/digital_puts/black_scholes_01__digital_puts_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/digital_puts/black_scholes_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/double_knock_out_calls/black_scholes_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/double_knock_out_calls/black_scholes_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/double_knock_out_puts/black_scholes_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/double_knock_out_puts/black_scholes_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/down_and_in_puts/black_scholes_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/down_and_in_puts/black_scholes_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/down_and_out_puts/black_scholes_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/down_and_out_puts/black_scholes_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/european_calls/black_scholes_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/european_calls/black_scholes_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/european_puts/black_scholes_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/european_puts/black_scholes_01__european_puts_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/european_puts/black_scholes_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/forward_start_calls/black_scholes_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/forward_start_calls/black_scholes_01__forward_start_calls_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/forward_start_calls/black_scholes_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/forward_start_puts/black_scholes_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/forward_start_puts/black_scholes_01__forward_start_puts_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/forward_start_puts/black_scholes_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/gap_calls/black_scholes_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/gap_calls/black_scholes_01__gap_calls_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/gap_calls/black_scholes_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/gap_puts/black_scholes_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/gap_puts/black_scholes_01__gap_puts_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/gap_puts/black_scholes_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/geometric_asian_calls/black_scholes_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/geometric_asian_calls/black_scholes_01__geometric_asian_calls_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/geometric_asian_calls/black_scholes_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/geometric_asian_puts/black_scholes_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/geometric_asian_puts/black_scholes_01__geometric_asian_puts_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/geometric_asian_puts/black_scholes_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/lookback_options/black_scholes_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/lookback_options/black_scholes_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/phoenix_autocalls/black_scholes_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/phoenix_autocalls/black_scholes_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/phoenix_memory_autocalls/black_scholes_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -1529,67 +1609,124 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/black_scholes/prices/range_accruals/black_scholes_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/range_accruals/black_scholes_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/straddles/black_scholes_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/straddles/black_scholes_01__straddles_01__01_cartesian/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/straddles/black_scholes_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/up_and_in_calls/black_scholes_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/up_and_in_calls/black_scholes_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/up_and_out_calls/black_scholes_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/up_and_out_calls/black_scholes_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/up_no_touches/black_scholes_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/up_no_touches/black_scholes_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/black_scholes/prices/up_one_touches/black_scholes_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/black_scholes/prices/up_one_touches/black_scholes_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/american_calls/cev_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/american_calls/cev_01__american_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/american_puts/cev_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/american_puts/cev_01__american_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/asian_calls/cev_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/asian_calls/cev_01__asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/asian_puts/cev_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/asian_puts/cev_01__asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/asset_or_nothing_calls/cev_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/asset_or_nothing_calls/cev_01__asset_or_nothing_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/asset_or_nothing_puts/cev_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/asset_or_nothing_puts/cev_01__asset_or_nothing_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/athena_autocalls/cev_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/athena_autocalls/cev_01__athena_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/cliquets/cev_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/cliquets/cev_01__cliquets_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/digital_calls/cev_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/digital_calls/cev_01__digital_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/digital_puts/cev_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/digital_puts/cev_01__digital_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/double_knock_out_calls/cev_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/double_knock_out_calls/cev_01__double_knock_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/double_knock_out_puts/cev_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/double_knock_out_puts/cev_01__double_knock_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/down_and_in_puts/cev_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/down_and_in_puts/cev_01__down_and_in_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/down_and_out_puts/cev_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/down_and_out_puts/cev_01__down_and_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/european_calls/cev_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/european_calls/cev_01__european_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/european_puts/cev_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/european_puts/cev_01__european_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/forward_start_calls/cev_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/forward_start_calls/cev_01__forward_start_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/forward_start_puts/cev_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/forward_start_puts/cev_01__forward_start_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/gap_calls/cev_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/gap_calls/cev_01__gap_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/gap_puts/cev_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/gap_puts/cev_01__gap_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/geometric_asian_calls/cev_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/geometric_asian_calls/cev_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/geometric_asian_puts/cev_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/geometric_asian_puts/cev_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/lookback_options/cev_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/lookback_options/cev_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/phoenix_autocalls/cev_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/phoenix_autocalls/cev_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/phoenix_memory_autocalls/cev_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/phoenix_memory_autocalls/cev_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/range_accruals/cev_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/range_accruals/cev_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/straddles/cev_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/straddles/cev_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/up_and_in_calls/cev_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/up_and_in_calls/cev_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/up_and_out_calls/cev_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/up_and_out_calls/cev_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/up_no_touches/cev_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/up_no_touches/cev_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/cev/price_gradients/up_one_touches/cev_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/price_gradients/up_one_touches/cev_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/american_calls/cev_01__american_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/american_calls/cev_01__american_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/american_puts/cev_01__american_puts_01__01/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/american_puts/cev_01__american_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/asian_calls/cev_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/asian_calls/cev_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/asian_puts/cev_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/asian_puts/cev_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/asset_or_nothing_calls/cev_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/asset_or_nothing_calls/cev_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/asset_or_nothing_puts/cev_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/asset_or_nothing_puts/cev_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/athena_autocalls/cev_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/athena_autocalls/cev_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/cliquets/cev_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/cliquets/cev_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/digital_calls/cev_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/digital_calls/cev_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/digital_puts/cev_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/digital_puts/cev_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/double_knock_out_calls/cev_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/double_knock_out_calls/cev_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/double_knock_out_puts/cev_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/double_knock_out_puts/cev_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/down_and_in_puts/cev_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/down_and_in_puts/cev_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/down_and_out_puts/cev_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/down_and_out_puts/cev_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/european_calls/cev_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/european_calls/cev_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/european_puts/cev_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/european_puts/cev_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/forward_start_calls/cev_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/forward_start_calls/cev_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/forward_start_puts/cev_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/forward_start_puts/cev_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/gap_calls/cev_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/gap_calls/cev_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/gap_puts/cev_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/gap_puts/cev_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/geometric_asian_calls/cev_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/geometric_asian_calls/cev_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/geometric_asian_puts/cev_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/geometric_asian_puts/cev_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/lookback_options/cev_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/lookback_options/cev_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/phoenix_autocalls/cev_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/phoenix_autocalls/cev_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/phoenix_memory_autocalls/cev_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -1597,10 +1734,15 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/cev/prices/range_accruals/cev_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/range_accruals/cev_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/straddles/cev_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/straddles/cev_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/up_and_in_calls/cev_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/up_and_in_calls/cev_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/up_and_out_calls/cev_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/up_and_out_calls/cev_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/up_no_touches/cev_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/up_no_touches/cev_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/cev/prices/up_one_touches/cev_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/cev/prices/up_one_touches/cev_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/price_gradients/american_calls/heston_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston/price_gradients/american_calls/heston_01__american_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston/price_gradients/american_puts/heston_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -1664,31 +1806,51 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/heston/price_gradients/up_one_touches/heston_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston/price_gradients/up_one_touches/heston_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/american_calls/heston_01__american_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/american_calls/heston_01__american_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/american_puts/heston_01__american_puts_01__01/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/american_puts/heston_01__american_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/asian_calls/heston_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/asian_calls/heston_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/asian_puts/heston_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/asian_puts/heston_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/asset_or_nothing_calls/heston_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/asset_or_nothing_calls/heston_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/asset_or_nothing_puts/heston_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/asset_or_nothing_puts/heston_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/athena_autocalls/heston_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/athena_autocalls/heston_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/cliquets/heston_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/cliquets/heston_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/digital_calls/heston_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/digital_calls/heston_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/digital_puts/heston_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/digital_puts/heston_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/double_knock_out_calls/heston_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/double_knock_out_calls/heston_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/double_knock_out_puts/heston_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/double_knock_out_puts/heston_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/down_and_in_puts/heston_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/down_and_in_puts/heston_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/down_and_out_puts/heston_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/down_and_out_puts/heston_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/european_calls/heston_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/european_calls/heston_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/european_puts/heston_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/european_puts/heston_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/forward_start_calls/heston_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/forward_start_calls/heston_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/forward_start_puts/heston_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/forward_start_puts/heston_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/gap_calls/heston_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/gap_calls/heston_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/gap_puts/heston_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/gap_puts/heston_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/geometric_asian_calls/heston_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/geometric_asian_calls/heston_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/geometric_asian_puts/heston_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/geometric_asian_puts/heston_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/lookback_options/heston_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/lookback_options/heston_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/phoenix_autocalls/heston_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/phoenix_autocalls/heston_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/phoenix_memory_autocalls/heston_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -1696,70 +1858,123 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/heston/prices/range_accruals/heston_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/range_accruals/heston_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/straddles/heston_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/straddles/heston_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/up_and_in_calls/heston_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/up_and_in_calls/heston_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/up_and_out_calls/heston_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/up_and_out_calls/heston_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/up_no_touches/heston_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/up_no_touches/heston_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston/prices/up_one_touches/heston_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston/prices/up_one_touches/heston_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/american_calls/heston_3_2_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/american_calls/heston_3_2_01__american_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/american_puts/heston_3_2_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/american_puts/heston_3_2_01__american_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asian_calls/heston_3_2_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asian_calls/heston_3_2_01__asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asian_puts/heston_3_2_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asian_puts/heston_3_2_01__asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asset_or_nothing_calls/heston_3_2_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asset_or_nothing_calls/heston_3_2_01__asset_or_nothing_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asset_or_nothing_puts/heston_3_2_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asset_or_nothing_puts/heston_3_2_01__asset_or_nothing_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/athena_autocalls/heston_3_2_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/athena_autocalls/heston_3_2_01__athena_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/cliquets/heston_3_2_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/cliquets/heston_3_2_01__cliquets_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/digital_calls/heston_3_2_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/digital_calls/heston_3_2_01__digital_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/digital_puts/heston_3_2_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/digital_puts/heston_3_2_01__digital_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/double_knock_out_calls/heston_3_2_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/double_knock_out_calls/heston_3_2_01__double_knock_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/double_knock_out_puts/heston_3_2_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/double_knock_out_puts/heston_3_2_01__double_knock_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/down_and_in_puts/heston_3_2_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/down_and_in_puts/heston_3_2_01__down_and_in_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/down_and_out_puts/heston_3_2_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/down_and_out_puts/heston_3_2_01__down_and_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/european_calls/heston_3_2_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/european_calls/heston_3_2_01__european_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/european_puts/heston_3_2_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/european_puts/heston_3_2_01__european_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/forward_start_calls/heston_3_2_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/forward_start_calls/heston_3_2_01__forward_start_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/forward_start_puts/heston_3_2_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/forward_start_puts/heston_3_2_01__forward_start_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/gap_calls/heston_3_2_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/gap_calls/heston_3_2_01__gap_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/gap_puts/heston_3_2_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/gap_puts/heston_3_2_01__gap_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/geometric_asian_calls/heston_3_2_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/geometric_asian_calls/heston_3_2_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/geometric_asian_puts/heston_3_2_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/geometric_asian_puts/heston_3_2_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/lookback_options/heston_3_2_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/lookback_options/heston_3_2_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/phoenix_autocalls/heston_3_2_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/phoenix_autocalls/heston_3_2_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/phoenix_memory_autocalls/heston_3_2_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/phoenix_memory_autocalls/heston_3_2_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/range_accruals/heston_3_2_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/range_accruals/heston_3_2_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/straddles/heston_3_2_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/straddles/heston_3_2_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_and_in_calls/heston_3_2_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_and_in_calls/heston_3_2_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_and_out_calls/heston_3_2_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_and_out_calls/heston_3_2_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_no_touches/heston_3_2_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_no_touches/heston_3_2_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_one_touches/heston_3_2_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_one_touches/heston_3_2_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/american_calls/heston_3_2_01__american_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/american_calls/heston_3_2_01__american_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/american_puts/heston_3_2_01__american_puts_01__01/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/american_puts/heston_3_2_01__american_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/asian_calls/heston_3_2_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/asian_calls/heston_3_2_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/asian_puts/heston_3_2_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/asian_puts/heston_3_2_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/asset_or_nothing_calls/heston_3_2_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/asset_or_nothing_calls/heston_3_2_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/asset_or_nothing_puts/heston_3_2_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/asset_or_nothing_puts/heston_3_2_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/athena_autocalls/heston_3_2_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/athena_autocalls/heston_3_2_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/cliquets/heston_3_2_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/cliquets/heston_3_2_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/digital_calls/heston_3_2_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/digital_calls/heston_3_2_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/digital_puts/heston_3_2_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/digital_puts/heston_3_2_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/double_knock_out_calls/heston_3_2_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/double_knock_out_calls/heston_3_2_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/double_knock_out_puts/heston_3_2_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/double_knock_out_puts/heston_3_2_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/down_and_in_puts/heston_3_2_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/down_and_in_puts/heston_3_2_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/down_and_out_puts/heston_3_2_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/down_and_out_puts/heston_3_2_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/european_calls/heston_3_2_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/european_calls/heston_3_2_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/european_puts/heston_3_2_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/european_puts/heston_3_2_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/forward_start_calls/heston_3_2_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/forward_start_calls/heston_3_2_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/forward_start_puts/heston_3_2_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/forward_start_puts/heston_3_2_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/gap_calls/heston_3_2_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/gap_calls/heston_3_2_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/gap_puts/heston_3_2_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/gap_puts/heston_3_2_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/geometric_asian_calls/heston_3_2_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/geometric_asian_calls/heston_3_2_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/geometric_asian_puts/heston_3_2_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/geometric_asian_puts/heston_3_2_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/lookback_options/heston_3_2_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/lookback_options/heston_3_2_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/phoenix_autocalls/heston_3_2_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/phoenix_autocalls/heston_3_2_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/phoenix_memory_autocalls/heston_3_2_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -1767,67 +1982,123 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/heston_3_2/prices/range_accruals/heston_3_2_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/range_accruals/heston_3_2_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/straddles/heston_3_2_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/straddles/heston_3_2_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/up_and_in_calls/heston_3_2_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/up_and_in_calls/heston_3_2_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/up_and_out_calls/heston_3_2_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/up_and_out_calls/heston_3_2_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/up_no_touches/heston_3_2_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/up_no_touches/heston_3_2_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/heston_3_2/prices/up_one_touches/heston_3_2_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/heston_3_2/prices/up_one_touches/heston_3_2_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/american_calls/kou_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/american_calls/kou_01__american_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/american_puts/kou_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/american_puts/kou_01__american_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/asian_calls/kou_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/asian_calls/kou_01__asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/asian_puts/kou_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/asian_puts/kou_01__asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/asset_or_nothing_calls/kou_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/asset_or_nothing_calls/kou_01__asset_or_nothing_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/asset_or_nothing_puts/kou_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/asset_or_nothing_puts/kou_01__asset_or_nothing_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/athena_autocalls/kou_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/athena_autocalls/kou_01__athena_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/cliquets/kou_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/cliquets/kou_01__cliquets_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/digital_calls/kou_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/digital_calls/kou_01__digital_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/digital_puts/kou_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/digital_puts/kou_01__digital_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/double_knock_out_calls/kou_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/double_knock_out_calls/kou_01__double_knock_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/double_knock_out_puts/kou_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/double_knock_out_puts/kou_01__double_knock_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/down_and_in_puts/kou_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/down_and_in_puts/kou_01__down_and_in_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/down_and_out_puts/kou_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/down_and_out_puts/kou_01__down_and_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/european_calls/kou_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/european_calls/kou_01__european_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/european_puts/kou_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/european_puts/kou_01__european_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/forward_start_calls/kou_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/forward_start_calls/kou_01__forward_start_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/forward_start_puts/kou_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/forward_start_puts/kou_01__forward_start_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/gap_calls/kou_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/gap_calls/kou_01__gap_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/gap_puts/kou_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/gap_puts/kou_01__gap_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/geometric_asian_calls/kou_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/geometric_asian_calls/kou_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/geometric_asian_puts/kou_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/geometric_asian_puts/kou_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/lookback_options/kou_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/lookback_options/kou_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/phoenix_autocalls/kou_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/phoenix_autocalls/kou_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/phoenix_memory_autocalls/kou_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/phoenix_memory_autocalls/kou_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/range_accruals/kou_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/range_accruals/kou_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/straddles/kou_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/straddles/kou_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/up_and_in_calls/kou_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/up_and_in_calls/kou_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/up_and_out_calls/kou_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/up_and_out_calls/kou_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/up_no_touches/kou_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/up_no_touches/kou_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/kou/price_gradients/up_one_touches/kou_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/price_gradients/up_one_touches/kou_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/american_calls/kou_01__american_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/american_calls/kou_01__american_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/american_puts/kou_01__american_puts_01__01/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/american_puts/kou_01__american_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/asian_calls/kou_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/asian_calls/kou_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/asian_puts/kou_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/asian_puts/kou_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/asset_or_nothing_calls/kou_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/asset_or_nothing_calls/kou_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/asset_or_nothing_puts/kou_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/asset_or_nothing_puts/kou_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/athena_autocalls/kou_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/athena_autocalls/kou_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/cliquets/kou_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/cliquets/kou_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/digital_calls/kou_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/digital_calls/kou_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/digital_puts/kou_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/digital_puts/kou_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/double_knock_out_calls/kou_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/double_knock_out_calls/kou_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/double_knock_out_puts/kou_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/double_knock_out_puts/kou_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/down_and_in_puts/kou_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/down_and_in_puts/kou_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/down_and_out_puts/kou_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/down_and_out_puts/kou_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/european_calls/kou_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/european_calls/kou_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/european_puts/kou_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/european_puts/kou_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/forward_start_calls/kou_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/forward_start_calls/kou_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/forward_start_puts/kou_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/forward_start_puts/kou_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/gap_calls/kou_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/gap_calls/kou_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/gap_puts/kou_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/gap_puts/kou_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/geometric_asian_calls/kou_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/geometric_asian_calls/kou_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/geometric_asian_puts/kou_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/geometric_asian_puts/kou_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/lookback_options/kou_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/lookback_options/kou_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/phoenix_autocalls/kou_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/phoenix_autocalls/kou_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/phoenix_memory_autocalls/kou_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -1835,67 +2106,123 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/kou/prices/range_accruals/kou_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/range_accruals/kou_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/straddles/kou_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/straddles/kou_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/up_and_in_calls/kou_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/up_and_in_calls/kou_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/up_and_out_calls/kou_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/up_and_out_calls/kou_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/up_no_touches/kou_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/up_no_touches/kou_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/kou/prices/up_one_touches/kou_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/kou/prices/up_one_touches/kou_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/american_calls/merton_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/american_calls/merton_01__american_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/american_puts/merton_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/american_puts/merton_01__american_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/asian_calls/merton_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/asian_calls/merton_01__asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/asian_puts/merton_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/asian_puts/merton_01__asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/asset_or_nothing_calls/merton_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/asset_or_nothing_calls/merton_01__asset_or_nothing_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/asset_or_nothing_puts/merton_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/asset_or_nothing_puts/merton_01__asset_or_nothing_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/athena_autocalls/merton_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/athena_autocalls/merton_01__athena_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/cliquets/merton_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/cliquets/merton_01__cliquets_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/digital_calls/merton_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/digital_calls/merton_01__digital_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/digital_puts/merton_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/digital_puts/merton_01__digital_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/double_knock_out_calls/merton_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/double_knock_out_calls/merton_01__double_knock_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/double_knock_out_puts/merton_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/double_knock_out_puts/merton_01__double_knock_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/down_and_in_puts/merton_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/down_and_in_puts/merton_01__down_and_in_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/down_and_out_puts/merton_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/down_and_out_puts/merton_01__down_and_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/european_calls/merton_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/european_calls/merton_01__european_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/european_puts/merton_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/european_puts/merton_01__european_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/forward_start_calls/merton_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/forward_start_calls/merton_01__forward_start_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/forward_start_puts/merton_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/forward_start_puts/merton_01__forward_start_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/gap_calls/merton_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/gap_calls/merton_01__gap_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/gap_puts/merton_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/gap_puts/merton_01__gap_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/geometric_asian_calls/merton_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/geometric_asian_calls/merton_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/geometric_asian_puts/merton_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/geometric_asian_puts/merton_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/lookback_options/merton_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/lookback_options/merton_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/phoenix_autocalls/merton_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/phoenix_autocalls/merton_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/phoenix_memory_autocalls/merton_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/phoenix_memory_autocalls/merton_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/range_accruals/merton_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/range_accruals/merton_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/straddles/merton_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/straddles/merton_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/up_and_in_calls/merton_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/up_and_in_calls/merton_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/up_and_out_calls/merton_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/up_and_out_calls/merton_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/up_no_touches/merton_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/up_no_touches/merton_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/merton/price_gradients/up_one_touches/merton_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/price_gradients/up_one_touches/merton_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/american_calls/merton_01__american_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/american_calls/merton_01__american_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/american_puts/merton_01__american_puts_01__01/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/american_puts/merton_01__american_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/asian_calls/merton_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/asian_calls/merton_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/asian_puts/merton_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/asian_puts/merton_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/asset_or_nothing_calls/merton_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/asset_or_nothing_calls/merton_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/asset_or_nothing_puts/merton_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/asset_or_nothing_puts/merton_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/athena_autocalls/merton_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/athena_autocalls/merton_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/cliquets/merton_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/cliquets/merton_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/digital_calls/merton_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/digital_calls/merton_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/digital_puts/merton_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/digital_puts/merton_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/double_knock_out_calls/merton_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/double_knock_out_calls/merton_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/double_knock_out_puts/merton_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/double_knock_out_puts/merton_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/down_and_in_puts/merton_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/down_and_in_puts/merton_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/down_and_out_puts/merton_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/down_and_out_puts/merton_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/european_calls/merton_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/european_calls/merton_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/european_puts/merton_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/european_puts/merton_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/forward_start_calls/merton_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/forward_start_calls/merton_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/forward_start_puts/merton_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/forward_start_puts/merton_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/gap_calls/merton_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/gap_calls/merton_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/gap_puts/merton_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/gap_puts/merton_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/geometric_asian_calls/merton_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/geometric_asian_calls/merton_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/geometric_asian_puts/merton_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/geometric_asian_puts/merton_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/lookback_options/merton_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/lookback_options/merton_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/phoenix_autocalls/merton_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/phoenix_autocalls/merton_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/phoenix_memory_autocalls/merton_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -1903,67 +2230,123 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/merton/prices/range_accruals/merton_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/range_accruals/merton_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/straddles/merton_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/straddles/merton_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/up_and_in_calls/merton_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/up_and_in_calls/merton_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/up_and_out_calls/merton_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/up_and_out_calls/merton_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/up_no_touches/merton_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/up_no_touches/merton_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/merton/prices/up_one_touches/merton_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/merton/prices/up_one_touches/merton_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/american_calls/normal_inverse_gaussian_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/american_calls/normal_inverse_gaussian_01__american_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/american_puts/normal_inverse_gaussian_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/american_puts/normal_inverse_gaussian_01__american_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asian_calls/normal_inverse_gaussian_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asian_calls/normal_inverse_gaussian_01__asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asian_puts/normal_inverse_gaussian_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asian_puts/normal_inverse_gaussian_01__asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asset_or_nothing_calls/normal_inverse_gaussian_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asset_or_nothing_calls/normal_inverse_gaussian_01__asset_or_nothing_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asset_or_nothing_puts/normal_inverse_gaussian_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asset_or_nothing_puts/normal_inverse_gaussian_01__asset_or_nothing_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/athena_autocalls/normal_inverse_gaussian_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/athena_autocalls/normal_inverse_gaussian_01__athena_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/cliquets/normal_inverse_gaussian_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/cliquets/normal_inverse_gaussian_01__cliquets_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/digital_calls/normal_inverse_gaussian_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/digital_calls/normal_inverse_gaussian_01__digital_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/digital_puts/normal_inverse_gaussian_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/digital_puts/normal_inverse_gaussian_01__digital_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/double_knock_out_calls/normal_inverse_gaussian_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/double_knock_out_calls/normal_inverse_gaussian_01__double_knock_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/double_knock_out_puts/normal_inverse_gaussian_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/double_knock_out_puts/normal_inverse_gaussian_01__double_knock_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/down_and_in_puts/normal_inverse_gaussian_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/down_and_in_puts/normal_inverse_gaussian_01__down_and_in_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/down_and_out_puts/normal_inverse_gaussian_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/down_and_out_puts/normal_inverse_gaussian_01__down_and_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/european_calls/normal_inverse_gaussian_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/european_calls/normal_inverse_gaussian_01__european_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/european_puts/normal_inverse_gaussian_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/european_puts/normal_inverse_gaussian_01__european_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/forward_start_calls/normal_inverse_gaussian_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/forward_start_calls/normal_inverse_gaussian_01__forward_start_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/forward_start_puts/normal_inverse_gaussian_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/forward_start_puts/normal_inverse_gaussian_01__forward_start_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/gap_calls/normal_inverse_gaussian_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/gap_calls/normal_inverse_gaussian_01__gap_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/gap_puts/normal_inverse_gaussian_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/gap_puts/normal_inverse_gaussian_01__gap_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/geometric_asian_calls/normal_inverse_gaussian_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/geometric_asian_calls/normal_inverse_gaussian_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/geometric_asian_puts/normal_inverse_gaussian_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/geometric_asian_puts/normal_inverse_gaussian_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/lookback_options/normal_inverse_gaussian_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/lookback_options/normal_inverse_gaussian_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/phoenix_autocalls/normal_inverse_gaussian_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/phoenix_autocalls/normal_inverse_gaussian_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/phoenix_memory_autocalls/normal_inverse_gaussian_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/phoenix_memory_autocalls/normal_inverse_gaussian_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/range_accruals/normal_inverse_gaussian_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/range_accruals/normal_inverse_gaussian_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/straddles/normal_inverse_gaussian_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/straddles/normal_inverse_gaussian_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_and_in_calls/normal_inverse_gaussian_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_and_in_calls/normal_inverse_gaussian_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_and_out_calls/normal_inverse_gaussian_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_and_out_calls/normal_inverse_gaussian_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_no_touches/normal_inverse_gaussian_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_no_touches/normal_inverse_gaussian_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_one_touches/normal_inverse_gaussian_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_one_touches/normal_inverse_gaussian_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/american_calls/normal_inverse_gaussian_01__american_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/american_calls/normal_inverse_gaussian_01__american_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/american_puts/normal_inverse_gaussian_01__american_puts_01__01/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/american_puts/normal_inverse_gaussian_01__american_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asian_calls/normal_inverse_gaussian_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asian_calls/normal_inverse_gaussian_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asian_puts/normal_inverse_gaussian_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asian_puts/normal_inverse_gaussian_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asset_or_nothing_calls/normal_inverse_gaussian_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asset_or_nothing_calls/normal_inverse_gaussian_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asset_or_nothing_puts/normal_inverse_gaussian_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asset_or_nothing_puts/normal_inverse_gaussian_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/athena_autocalls/normal_inverse_gaussian_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/athena_autocalls/normal_inverse_gaussian_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/cliquets/normal_inverse_gaussian_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/cliquets/normal_inverse_gaussian_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/digital_calls/normal_inverse_gaussian_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/digital_calls/normal_inverse_gaussian_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/digital_puts/normal_inverse_gaussian_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/digital_puts/normal_inverse_gaussian_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/double_knock_out_calls/normal_inverse_gaussian_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/double_knock_out_calls/normal_inverse_gaussian_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/double_knock_out_puts/normal_inverse_gaussian_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/double_knock_out_puts/normal_inverse_gaussian_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/down_and_in_puts/normal_inverse_gaussian_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/down_and_in_puts/normal_inverse_gaussian_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/down_and_out_puts/normal_inverse_gaussian_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/down_and_out_puts/normal_inverse_gaussian_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/european_calls/normal_inverse_gaussian_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/european_calls/normal_inverse_gaussian_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/european_puts/normal_inverse_gaussian_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/european_puts/normal_inverse_gaussian_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/forward_start_calls/normal_inverse_gaussian_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/forward_start_calls/normal_inverse_gaussian_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/forward_start_puts/normal_inverse_gaussian_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/forward_start_puts/normal_inverse_gaussian_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/gap_calls/normal_inverse_gaussian_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/gap_calls/normal_inverse_gaussian_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/gap_puts/normal_inverse_gaussian_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/gap_puts/normal_inverse_gaussian_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/geometric_asian_calls/normal_inverse_gaussian_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/geometric_asian_calls/normal_inverse_gaussian_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/geometric_asian_puts/normal_inverse_gaussian_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/geometric_asian_puts/normal_inverse_gaussian_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/lookback_options/normal_inverse_gaussian_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/lookback_options/normal_inverse_gaussian_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/phoenix_autocalls/normal_inverse_gaussian_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/phoenix_autocalls/normal_inverse_gaussian_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/phoenix_memory_autocalls/normal_inverse_gaussian_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -1971,10 +2354,15 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/range_accruals/normal_inverse_gaussian_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/range_accruals/normal_inverse_gaussian_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/straddles/normal_inverse_gaussian_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/straddles/normal_inverse_gaussian_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_and_in_calls/normal_inverse_gaussian_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_and_in_calls/normal_inverse_gaussian_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_and_out_calls/normal_inverse_gaussian_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_and_out_calls/normal_inverse_gaussian_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_no_touches/normal_inverse_gaussian_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_no_touches/normal_inverse_gaussian_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_one_touches/normal_inverse_gaussian_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_one_touches/normal_inverse_gaussian_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/american_calls/sabr_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/american_calls/sabr_01__american_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/american_puts/sabr_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -2013,45 +2401,76 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/sabr/price_gradients/forward_start_puts/sabr_01__forward_start_puts_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/gap_calls/sabr_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/gap_calls/sabr_01__gap_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/gap_puts/sabr_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/gap_puts/sabr_01__gap_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/geometric_asian_calls/sabr_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/geometric_asian_calls/sabr_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/geometric_asian_puts/sabr_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/geometric_asian_puts/sabr_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/lookback_options/sabr_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/lookback_options/sabr_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/phoenix_autocalls/sabr_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/phoenix_autocalls/sabr_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/phoenix_memory_autocalls/sabr_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/phoenix_memory_autocalls/sabr_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/range_accruals/sabr_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/range_accruals/sabr_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/straddles/sabr_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/straddles/sabr_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/up_and_in_calls/sabr_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/up_and_in_calls/sabr_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/up_and_out_calls/sabr_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/up_and_out_calls/sabr_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/up_no_touches/sabr_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/up_no_touches/sabr_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/price_gradients/up_one_touches/sabr_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/price_gradients/up_one_touches/sabr_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/american_calls/sabr_01__american_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/american_calls/sabr_01__american_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/american_puts/sabr_01__american_puts_01__01/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/american_puts/sabr_01__american_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/asian_calls/sabr_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/asian_calls/sabr_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/asian_puts/sabr_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/asian_puts/sabr_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/asset_or_nothing_calls/sabr_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/asset_or_nothing_calls/sabr_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/asset_or_nothing_puts/sabr_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/asset_or_nothing_puts/sabr_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/athena_autocalls/sabr_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/athena_autocalls/sabr_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/cliquets/sabr_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/cliquets/sabr_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/digital_calls/sabr_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/digital_calls/sabr_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/digital_puts/sabr_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/digital_puts/sabr_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/double_knock_out_calls/sabr_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/double_knock_out_calls/sabr_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/double_knock_out_puts/sabr_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/double_knock_out_puts/sabr_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/down_and_in_puts/sabr_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/down_and_in_puts/sabr_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/down_and_out_puts/sabr_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/down_and_out_puts/sabr_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/european_calls/sabr_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/european_calls/sabr_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/european_puts/sabr_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/european_puts/sabr_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/forward_start_calls/sabr_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/forward_start_calls/sabr_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/forward_start_puts/sabr_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/forward_start_puts/sabr_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/gap_calls/sabr_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/gap_calls/sabr_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/gap_puts/sabr_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/gap_puts/sabr_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/geometric_asian_calls/sabr_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/geometric_asian_calls/sabr_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/geometric_asian_puts/sabr_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/geometric_asian_puts/sabr_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/lookback_options/sabr_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/lookback_options/sabr_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/phoenix_autocalls/sabr_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/phoenix_autocalls/sabr_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/phoenix_memory_autocalls/sabr_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -2059,11 +2478,18 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/sabr/prices/range_accruals/sabr_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/range_accruals/sabr_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/straddles/sabr_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/straddles/sabr_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/up_and_in_calls/sabr_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/up_and_in_calls/sabr_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/up_and_out_calls/sabr_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/up_and_out_calls/sabr_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/up_no_touches/sabr_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/up_no_touches/sabr_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/sabr/prices/up_one_touches/sabr_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/sabr/prices/up_one_touches/sabr_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/american_calls/schobel_zhu_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/american_calls/schobel_zhu_01__american_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/american_puts/schobel_zhu_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/american_puts/schobel_zhu_01__american_puts_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/asian_calls/schobel_zhu_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/asian_calls/schobel_zhu_01__asian_calls_01__01_price_gradient/generator.cpp
@@ -2101,43 +2527,74 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/gap_calls/schobel_zhu_01__gap_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/gap_puts/schobel_zhu_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/gap_puts/schobel_zhu_01__gap_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/geometric_asian_calls/schobel_zhu_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/geometric_asian_calls/schobel_zhu_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/geometric_asian_puts/schobel_zhu_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/geometric_asian_puts/schobel_zhu_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/lookback_options/schobel_zhu_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/lookback_options/schobel_zhu_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/phoenix_autocalls/schobel_zhu_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/phoenix_autocalls/schobel_zhu_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/phoenix_memory_autocalls/schobel_zhu_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/phoenix_memory_autocalls/schobel_zhu_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/range_accruals/schobel_zhu_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/range_accruals/schobel_zhu_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/straddles/schobel_zhu_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/straddles/schobel_zhu_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_and_in_calls/schobel_zhu_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_and_in_calls/schobel_zhu_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_and_out_calls/schobel_zhu_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_and_out_calls/schobel_zhu_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_no_touches/schobel_zhu_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_no_touches/schobel_zhu_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_one_touches/schobel_zhu_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_one_touches/schobel_zhu_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/american_calls/schobel_zhu_01__american_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/american_calls/schobel_zhu_01__american_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/american_puts/schobel_zhu_01__american_puts_01__01/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/american_puts/schobel_zhu_01__american_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/asian_calls/schobel_zhu_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/asian_calls/schobel_zhu_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/asian_puts/schobel_zhu_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/asian_puts/schobel_zhu_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/asset_or_nothing_calls/schobel_zhu_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/asset_or_nothing_calls/schobel_zhu_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/asset_or_nothing_puts/schobel_zhu_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/asset_or_nothing_puts/schobel_zhu_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/athena_autocalls/schobel_zhu_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/athena_autocalls/schobel_zhu_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/cliquets/schobel_zhu_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/cliquets/schobel_zhu_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/digital_calls/schobel_zhu_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/digital_calls/schobel_zhu_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/digital_puts/schobel_zhu_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/digital_puts/schobel_zhu_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/double_knock_out_calls/schobel_zhu_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/double_knock_out_calls/schobel_zhu_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/double_knock_out_puts/schobel_zhu_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/double_knock_out_puts/schobel_zhu_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/down_and_in_puts/schobel_zhu_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/down_and_in_puts/schobel_zhu_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/down_and_out_puts/schobel_zhu_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/down_and_out_puts/schobel_zhu_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/european_calls/schobel_zhu_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/european_calls/schobel_zhu_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/european_puts/schobel_zhu_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/european_puts/schobel_zhu_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/forward_start_calls/schobel_zhu_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/forward_start_calls/schobel_zhu_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/forward_start_puts/schobel_zhu_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/forward_start_puts/schobel_zhu_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/gap_calls/schobel_zhu_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/gap_calls/schobel_zhu_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/gap_puts/schobel_zhu_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/gap_puts/schobel_zhu_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/geometric_asian_calls/schobel_zhu_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/geometric_asian_calls/schobel_zhu_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/geometric_asian_puts/schobel_zhu_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/geometric_asian_puts/schobel_zhu_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/lookback_options/schobel_zhu_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/lookback_options/schobel_zhu_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/phoenix_autocalls/schobel_zhu_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/phoenix_autocalls/schobel_zhu_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/phoenix_memory_autocalls/schobel_zhu_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -2145,10 +2602,15 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/schobel_zhu/prices/range_accruals/schobel_zhu_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/range_accruals/schobel_zhu_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/straddles/schobel_zhu_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/straddles/schobel_zhu_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/up_and_in_calls/schobel_zhu_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/up_and_in_calls/schobel_zhu_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/up_and_out_calls/schobel_zhu_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/up_and_out_calls/schobel_zhu_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/up_no_touches/schobel_zhu_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/up_no_touches/schobel_zhu_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/schobel_zhu/prices/up_one_touches/schobel_zhu_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/schobel_zhu/prices/up_one_touches/schobel_zhu_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/price_gradients/american_calls/variance_gamma_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/price_gradients/american_calls/variance_gamma_01__american_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/price_gradients/american_puts/variance_gamma_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -2212,31 +2674,51 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/variance_gamma/price_gradients/up_one_touches/variance_gamma_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/price_gradients/up_one_touches/variance_gamma_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/american_calls/variance_gamma_01__american_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/american_calls/variance_gamma_01__american_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/american_puts/variance_gamma_01__american_puts_01__01/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/american_puts/variance_gamma_01__american_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/asian_calls/variance_gamma_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/asian_calls/variance_gamma_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/asian_puts/variance_gamma_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/asian_puts/variance_gamma_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/asset_or_nothing_calls/variance_gamma_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/asset_or_nothing_calls/variance_gamma_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/asset_or_nothing_puts/variance_gamma_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/asset_or_nothing_puts/variance_gamma_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/athena_autocalls/variance_gamma_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/athena_autocalls/variance_gamma_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/cliquets/variance_gamma_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/cliquets/variance_gamma_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/digital_calls/variance_gamma_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/digital_calls/variance_gamma_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/digital_puts/variance_gamma_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/digital_puts/variance_gamma_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/double_knock_out_calls/variance_gamma_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/double_knock_out_calls/variance_gamma_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/double_knock_out_puts/variance_gamma_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/double_knock_out_puts/variance_gamma_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/down_and_in_puts/variance_gamma_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/down_and_in_puts/variance_gamma_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/down_and_out_puts/variance_gamma_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/down_and_out_puts/variance_gamma_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/european_calls/variance_gamma_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/european_calls/variance_gamma_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/european_puts/variance_gamma_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/european_puts/variance_gamma_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/forward_start_calls/variance_gamma_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/forward_start_calls/variance_gamma_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/forward_start_puts/variance_gamma_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/forward_start_puts/variance_gamma_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/gap_calls/variance_gamma_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/gap_calls/variance_gamma_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/gap_puts/variance_gamma_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/gap_puts/variance_gamma_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/geometric_asian_calls/variance_gamma_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/geometric_asian_calls/variance_gamma_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/geometric_asian_puts/variance_gamma_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/geometric_asian_puts/variance_gamma_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/lookback_options/variance_gamma_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/lookback_options/variance_gamma_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/phoenix_autocalls/variance_gamma_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/phoenix_autocalls/variance_gamma_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/phoenix_memory_autocalls/variance_gamma_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -2244,62 +2726,115 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/markovian/variance_gamma/prices/range_accruals/variance_gamma_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/range_accruals/variance_gamma_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/straddles/variance_gamma_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/straddles/variance_gamma_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/up_and_in_calls/variance_gamma_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/up_and_in_calls/variance_gamma_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/up_and_out_calls/variance_gamma_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/up_and_out_calls/variance_gamma_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/up_no_touches/variance_gamma_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/up_no_touches/variance_gamma_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/markovian/variance_gamma/prices/up_one_touches/variance_gamma_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/markovian/variance_gamma/prices/up_one_touches/variance_gamma_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_memory_autocalls/log_modulated_rough_bergomi_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_memory_autocalls/log_modulated_rough_bergomi_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/range_accruals/log_modulated_rough_bergomi_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/range_accruals/log_modulated_rough_bergomi_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/straddles/log_modulated_rough_bergomi_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/straddles/log_modulated_rough_bergomi_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/phoenix_memory_autocalls/log_modulated_rough_bergomi_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -2307,10 +2842,15 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/range_accruals/log_modulated_rough_bergomi_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/range_accruals/log_modulated_rough_bergomi_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/straddles/log_modulated_rough_bergomi_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/straddles/log_modulated_rough_bergomi_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/price_gradients/asian_calls/quadratic_rough_heston_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/price_gradients/asian_calls/quadratic_rough_heston_01__asian_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/price_gradients/asian_puts/quadratic_rough_heston_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -2370,28 +2910,47 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/quadratic_rough_heston/price_gradients/up_one_touches/quadratic_rough_heston_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/price_gradients/up_one_touches/quadratic_rough_heston_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asian_calls/quadratic_rough_heston_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asian_calls/quadratic_rough_heston_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asian_puts/quadratic_rough_heston_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asian_puts/quadratic_rough_heston_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asset_or_nothing_calls/quadratic_rough_heston_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asset_or_nothing_calls/quadratic_rough_heston_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asset_or_nothing_puts/quadratic_rough_heston_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asset_or_nothing_puts/quadratic_rough_heston_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/athena_autocalls/quadratic_rough_heston_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/athena_autocalls/quadratic_rough_heston_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/cliquets/quadratic_rough_heston_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/cliquets/quadratic_rough_heston_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/digital_calls/quadratic_rough_heston_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/digital_calls/quadratic_rough_heston_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/digital_puts/quadratic_rough_heston_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/digital_puts/quadratic_rough_heston_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/double_knock_out_calls/quadratic_rough_heston_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/double_knock_out_calls/quadratic_rough_heston_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/double_knock_out_puts/quadratic_rough_heston_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/double_knock_out_puts/quadratic_rough_heston_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/down_and_in_puts/quadratic_rough_heston_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/down_and_in_puts/quadratic_rough_heston_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/down_and_out_puts/quadratic_rough_heston_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/down_and_out_puts/quadratic_rough_heston_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/european_calls/quadratic_rough_heston_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/european_calls/quadratic_rough_heston_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/european_puts/quadratic_rough_heston_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/european_puts/quadratic_rough_heston_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/forward_start_calls/quadratic_rough_heston_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/forward_start_calls/quadratic_rough_heston_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/forward_start_puts/quadratic_rough_heston_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/forward_start_puts/quadratic_rough_heston_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/gap_calls/quadratic_rough_heston_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/gap_calls/quadratic_rough_heston_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/gap_puts/quadratic_rough_heston_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/gap_puts/quadratic_rough_heston_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/geometric_asian_calls/quadratic_rough_heston_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/geometric_asian_calls/quadratic_rough_heston_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/geometric_asian_puts/quadratic_rough_heston_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/geometric_asian_puts/quadratic_rough_heston_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/lookback_options/quadratic_rough_heston_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/lookback_options/quadratic_rough_heston_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/phoenix_autocalls/quadratic_rough_heston_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/phoenix_autocalls/quadratic_rough_heston_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/phoenix_memory_autocalls/quadratic_rough_heston_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -2399,10 +2958,15 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/range_accruals/quadratic_rough_heston_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/range_accruals/quadratic_rough_heston_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/straddles/quadratic_rough_heston_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/straddles/quadratic_rough_heston_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_and_in_calls/quadratic_rough_heston_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_and_in_calls/quadratic_rough_heston_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_and_out_calls/quadratic_rough_heston_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_and_out_calls/quadratic_rough_heston_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_no_touches/quadratic_rough_heston_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_no_touches/quadratic_rough_heston_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_one_touches/quadratic_rough_heston_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_one_touches/quadratic_rough_heston_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/price_gradients/asian_calls/rough_bergomi_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/price_gradients/asian_calls/rough_bergomi_01__asian_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/price_gradients/asian_puts/rough_bergomi_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -2462,28 +3026,47 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_bergomi/price_gradients/up_one_touches/rough_bergomi_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/price_gradients/up_one_touches/rough_bergomi_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/asian_calls/rough_bergomi_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/asian_calls/rough_bergomi_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/asian_puts/rough_bergomi_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/asian_puts/rough_bergomi_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_calls/rough_bergomi_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_calls/rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_puts/rough_bergomi_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_puts/rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/athena_autocalls/rough_bergomi_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/athena_autocalls/rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/cliquets/rough_bergomi_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/cliquets/rough_bergomi_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/digital_calls/rough_bergomi_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/digital_calls/rough_bergomi_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/digital_puts/rough_bergomi_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/digital_puts/rough_bergomi_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_calls/rough_bergomi_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_calls/rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_puts/rough_bergomi_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_puts/rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_in_puts/rough_bergomi_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_in_puts/rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_out_puts/rough_bergomi_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_out_puts/rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/european_calls/rough_bergomi_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/european_calls/rough_bergomi_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/european_puts/rough_bergomi_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/european_puts/rough_bergomi_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_calls/rough_bergomi_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_calls/rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_puts/rough_bergomi_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_puts/rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/gap_calls/rough_bergomi_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/gap_calls/rough_bergomi_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/gap_puts/rough_bergomi_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/gap_puts/rough_bergomi_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_calls/rough_bergomi_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_calls/rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_puts/rough_bergomi_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_puts/rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/lookback_options/rough_bergomi_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/lookback_options/rough_bergomi_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/phoenix_autocalls/rough_bergomi_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/phoenix_autocalls/rough_bergomi_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/phoenix_memory_autocalls/rough_bergomi_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -2491,10 +3074,15 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_bergomi/prices/range_accruals/rough_bergomi_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/range_accruals/rough_bergomi_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/straddles/rough_bergomi_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/straddles/rough_bergomi_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_in_calls/rough_bergomi_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_in_calls/rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_out_calls/rough_bergomi_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_out_calls/rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/up_no_touches/rough_bergomi_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/up_no_touches/rough_bergomi_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/up_one_touches/rough_bergomi_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/up_one_touches/rough_bergomi_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/price_gradients/asian_calls/rough_heston_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/price_gradients/asian_calls/rough_heston_01__asian_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/price_gradients/asian_puts/rough_heston_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -2554,28 +3142,47 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_heston/price_gradients/up_one_touches/rough_heston_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/price_gradients/up_one_touches/rough_heston_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/asian_calls/rough_heston_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/asian_calls/rough_heston_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/asian_puts/rough_heston_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/asian_puts/rough_heston_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/asset_or_nothing_calls/rough_heston_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/asset_or_nothing_calls/rough_heston_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/asset_or_nothing_puts/rough_heston_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/asset_or_nothing_puts/rough_heston_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/athena_autocalls/rough_heston_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/athena_autocalls/rough_heston_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/cliquets/rough_heston_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/cliquets/rough_heston_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/digital_calls/rough_heston_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/digital_calls/rough_heston_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/digital_puts/rough_heston_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/digital_puts/rough_heston_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/double_knock_out_calls/rough_heston_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/double_knock_out_calls/rough_heston_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/double_knock_out_puts/rough_heston_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/double_knock_out_puts/rough_heston_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/down_and_in_puts/rough_heston_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/down_and_in_puts/rough_heston_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/down_and_out_puts/rough_heston_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/down_and_out_puts/rough_heston_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/european_calls/rough_heston_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/european_calls/rough_heston_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/european_puts/rough_heston_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/european_puts/rough_heston_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/forward_start_calls/rough_heston_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/forward_start_calls/rough_heston_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/forward_start_puts/rough_heston_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/forward_start_puts/rough_heston_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/gap_calls/rough_heston_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/gap_calls/rough_heston_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/gap_puts/rough_heston_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/gap_puts/rough_heston_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/geometric_asian_calls/rough_heston_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/geometric_asian_calls/rough_heston_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/geometric_asian_puts/rough_heston_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/geometric_asian_puts/rough_heston_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/lookback_options/rough_heston_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/lookback_options/rough_heston_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/phoenix_autocalls/rough_heston_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/phoenix_autocalls/rough_heston_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/phoenix_memory_autocalls/rough_heston_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -2583,10 +3190,15 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_heston/prices/range_accruals/rough_heston_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/range_accruals/rough_heston_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/straddles/rough_heston_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/straddles/rough_heston_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/up_and_in_calls/rough_heston_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/up_and_in_calls/rough_heston_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/up_and_out_calls/rough_heston_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/up_and_out_calls/rough_heston_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/up_no_touches/rough_heston_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/up_no_touches/rough_heston_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_heston/prices/up_one_touches/rough_heston_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_heston/prices/up_one_touches/rough_heston_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/asian_calls/rough_sabr_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/asian_calls/rough_sabr_01__asian_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/asian_puts/rough_sabr_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -2629,37 +3241,64 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/lookback_options/rough_sabr_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/lookback_options/rough_sabr_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_autocalls/rough_sabr_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_autocalls/rough_sabr_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_memory_autocalls/rough_sabr_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_memory_autocalls/rough_sabr_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/range_accruals/rough_sabr_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/range_accruals/rough_sabr_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/straddles/rough_sabr_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/straddles/rough_sabr_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_no_touches/rough_sabr_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_no_touches/rough_sabr_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_one_touches/rough_sabr_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_one_touches/rough_sabr_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/asian_calls/rough_sabr_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/asian_calls/rough_sabr_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/asian_puts/rough_sabr_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/asian_puts/rough_sabr_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_calls/rough_sabr_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_calls/rough_sabr_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_puts/rough_sabr_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_puts/rough_sabr_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/athena_autocalls/rough_sabr_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/athena_autocalls/rough_sabr_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/cliquets/rough_sabr_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/cliquets/rough_sabr_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/digital_calls/rough_sabr_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/digital_calls/rough_sabr_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/digital_puts/rough_sabr_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/digital_puts/rough_sabr_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_calls/rough_sabr_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_calls/rough_sabr_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_puts/rough_sabr_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_puts/rough_sabr_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/down_and_in_puts/rough_sabr_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/down_and_in_puts/rough_sabr_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/down_and_out_puts/rough_sabr_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/down_and_out_puts/rough_sabr_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/european_calls/rough_sabr_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/european_calls/rough_sabr_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/european_puts/rough_sabr_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/european_puts/rough_sabr_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_calls/rough_sabr_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_calls/rough_sabr_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_puts/rough_sabr_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_puts/rough_sabr_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/gap_calls/rough_sabr_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/gap_calls/rough_sabr_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/gap_puts/rough_sabr_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/gap_puts/rough_sabr_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_calls/rough_sabr_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_calls/rough_sabr_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/lookback_options/rough_sabr_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/lookback_options/rough_sabr_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/phoenix_autocalls/rough_sabr_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/phoenix_autocalls/rough_sabr_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/phoenix_memory_autocalls/rough_sabr_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -2667,10 +3306,15 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_sabr/prices/range_accruals/rough_sabr_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/range_accruals/rough_sabr_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/straddles/rough_sabr_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/straddles/rough_sabr_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/up_no_touches/rough_sabr_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/up_no_touches/rough_sabr_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/up_one_touches/rough_sabr_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/up_one_touches/rough_sabr_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/asian_calls/rough_stein_stein_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/asian_calls/rough_stein_stein_01__asian_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/asian_puts/rough_stein_stein_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -2711,38 +3355,66 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/lookback_options/rough_stein_stein_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/lookback_options/rough_stein_stein_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_autocalls/rough_stein_stein_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_autocalls/rough_stein_stein_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_memory_autocalls/rough_stein_stein_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_memory_autocalls/rough_stein_stein_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/range_accruals/rough_stein_stein_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/range_accruals/rough_stein_stein_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/straddles/rough_stein_stein_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/straddles/rough_stein_stein_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_no_touches/rough_stein_stein_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_no_touches/rough_stein_stein_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_one_touches/rough_stein_stein_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_one_touches/rough_stein_stein_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_calls/rough_stein_stein_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_calls/rough_stein_stein_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_puts/rough_stein_stein_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_puts/rough_stein_stein_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_calls/rough_stein_stein_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_calls/rough_stein_stein_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_puts/rough_stein_stein_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_puts/rough_stein_stein_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/athena_autocalls/rough_stein_stein_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/athena_autocalls/rough_stein_stein_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/cliquets/rough_stein_stein_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/cliquets/rough_stein_stein_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_calls/rough_stein_stein_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_calls/rough_stein_stein_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_puts/rough_stein_stein_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_puts/rough_stein_stein_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_calls/rough_stein_stein_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_calls/rough_stein_stein_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_puts/rough_stein_stein_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_puts/rough_stein_stein_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_in_puts/rough_stein_stein_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_in_puts/rough_stein_stein_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_out_puts/rough_stein_stein_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_out_puts/rough_stein_stein_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/european_calls/rough_stein_stein_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/european_calls/rough_stein_stein_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/european_puts/rough_stein_stein_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/european_puts/rough_stein_stein_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_calls/rough_stein_stein_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_calls/rough_stein_stein_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_puts/rough_stein_stein_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_puts/rough_stein_stein_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_calls/rough_stein_stein_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_calls/rough_stein_stein_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_puts/rough_stein_stein_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_puts/rough_stein_stein_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/lookback_options/rough_stein_stein_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/lookback_options/rough_stein_stein_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/phoenix_autocalls/rough_stein_stein_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/phoenix_autocalls/rough_stein_stein_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/phoenix_memory_autocalls/rough_stein_stein_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -2750,15 +3422,22 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_stein_stein/prices/range_accruals/rough_stein_stein_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/range_accruals/rough_stein_stein_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/straddles/rough_stein_stein_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/straddles/rough_stein_stein_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/up_no_touches/rough_stein_stein_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/up_no_touches/rough_stein_stein_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/up_one_touches/rough_stein_stein_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/up_one_touches/rough_stein_stein_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/fixed_income/cir/price_gradients/bermudan_payer_swaptions/cir_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir/price_gradients/bermudan_payer_swaptions/cir_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/cir/price_gradients/bermudan_payer_swaptions/cir_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir/price_gradients/bermudan_payer_swaptions/cir_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/cir/price_gradients/bermudan_receiver_swaptions/cir_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir/price_gradients/bermudan_receiver_swaptions/cir_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/cir/price_gradients/bermudan_receiver_swaptions/cir_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir/price_gradients/bermudan_receiver_swaptions/cir_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/cir/price_gradients/caplets/cir_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/cir/price_gradients/caplets/cir_01__caplets_01__01_price_gradient/generator.cpp
@@ -2794,9 +3473,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/cir/prices/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/bermudan_payer_swaptions/cir_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/bermudan_payer_swaptions/cir_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/bermudan_payer_swaptions/cir_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/bermudan_payer_swaptions/cir_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/bermudan_receiver_swaptions/cir_plus_plus_01__flat_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/bermudan_receiver_swaptions/cir_plus_plus_01__flat_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/bermudan_receiver_swaptions/cir_plus_plus_01__flat_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/bermudan_receiver_swaptions/cir_plus_plus_01__flat_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/caplets/cir_plus_plus_01__flat_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/caplets/cir_plus_plus_01__flat_01__caplets_01__01_price_gradient/generator.cpp
@@ -2814,9 +3495,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/bermudan_receiver_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/bermudan_receiver_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/bermudan_receiver_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/bermudan_receiver_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/caplets/cir_plus_plus_01__nelson_siegel_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/caplets/cir_plus_plus_01__nelson_siegel_01__caplets_01__01_price_gradient/generator.cpp
@@ -2834,9 +3517,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/cir_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/cir_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/cir_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/cir_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/bermudan_receiver_swaptions/cir_plus_plus_01__svensson_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/bermudan_receiver_swaptions/cir_plus_plus_01__svensson_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/bermudan_receiver_swaptions/cir_plus_plus_01__svensson_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/bermudan_receiver_swaptions/cir_plus_plus_01__svensson_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/caplets/cir_plus_plus_01__svensson_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/caplets/cir_plus_plus_01__svensson_01__caplets_01__01_price_gradient/generator.cpp
@@ -2908,9 +3593,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/cir_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/cir_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/fixed_income/g2/price_gradients/bermudan_payer_swaptions/g2_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2/price_gradients/bermudan_payer_swaptions/g2_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/g2/price_gradients/bermudan_payer_swaptions/g2_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2/price_gradients/bermudan_payer_swaptions/g2_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/g2/price_gradients/bermudan_receiver_swaptions/g2_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2/price_gradients/bermudan_receiver_swaptions/g2_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/g2/price_gradients/bermudan_receiver_swaptions/g2_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2/price_gradients/bermudan_receiver_swaptions/g2_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/g2/price_gradients/caplets/g2_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/g2/price_gradients/caplets/g2_01__caplets_01__01_price_gradient/generator.cpp
@@ -2946,9 +3633,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/g2/prices/zero_coupon_bond_up_and_out_calls/g2_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/bermudan_payer_swaptions/g2_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/bermudan_payer_swaptions/g2_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/bermudan_payer_swaptions/g2_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/bermudan_payer_swaptions/g2_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/bermudan_receiver_swaptions/g2_plus_plus_01__flat_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/bermudan_receiver_swaptions/g2_plus_plus_01__flat_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/bermudan_receiver_swaptions/g2_plus_plus_01__flat_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/bermudan_receiver_swaptions/g2_plus_plus_01__flat_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/caplets/g2_plus_plus_01__flat_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/caplets/g2_plus_plus_01__flat_01__caplets_01__01_price_gradient/generator.cpp
@@ -2966,9 +3655,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/bermudan_receiver_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/bermudan_receiver_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/bermudan_receiver_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/bermudan_receiver_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/caplets/g2_plus_plus_01__nelson_siegel_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/caplets/g2_plus_plus_01__nelson_siegel_01__caplets_01__01_price_gradient/generator.cpp
@@ -2986,9 +3677,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/g2_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/g2_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/g2_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/g2_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/bermudan_receiver_swaptions/g2_plus_plus_01__svensson_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/bermudan_receiver_swaptions/g2_plus_plus_01__svensson_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/bermudan_receiver_swaptions/g2_plus_plus_01__svensson_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/bermudan_receiver_swaptions/g2_plus_plus_01__svensson_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/caplets/g2_plus_plus_01__svensson_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/caplets/g2_plus_plus_01__svensson_01__caplets_01__01_price_gradient/generator.cpp
@@ -3060,9 +3753,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/g2_plus_plus/prices/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/flat/bermudan_payer_swaptions/hull_white_01__flat_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/flat/bermudan_payer_swaptions/hull_white_01__flat_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/hull_white/price_gradients/flat/bermudan_payer_swaptions/hull_white_01__flat_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/flat/bermudan_payer_swaptions/hull_white_01__flat_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/flat/bermudan_receiver_swaptions/hull_white_01__flat_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/flat/bermudan_receiver_swaptions/hull_white_01__flat_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/hull_white/price_gradients/flat/bermudan_receiver_swaptions/hull_white_01__flat_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/flat/bermudan_receiver_swaptions/hull_white_01__flat_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/flat/caplets/hull_white_01__flat_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/flat/caplets/hull_white_01__flat_01__caplets_01__01_price_gradient/generator.cpp
@@ -3080,9 +3775,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/hull_white/price_gradients/flat/zero_coupon_bond_up_and_out_calls/hull_white_01__flat_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/bermudan_payer_swaptions/hull_white_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/bermudan_payer_swaptions/hull_white_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/bermudan_payer_swaptions/hull_white_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/bermudan_payer_swaptions/hull_white_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/bermudan_receiver_swaptions/hull_white_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/bermudan_receiver_swaptions/hull_white_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/bermudan_receiver_swaptions/hull_white_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/bermudan_receiver_swaptions/hull_white_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/caplets/hull_white_01__nelson_siegel_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/caplets/hull_white_01__nelson_siegel_01__caplets_01__01_price_gradient/generator.cpp
@@ -3100,9 +3797,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/zero_coupon_bond_up_and_out_calls/hull_white_01__nelson_siegel_01__zero_coupon_bond_up_and_out_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/bermudan_payer_swaptions/hull_white_01__svensson_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/bermudan_payer_swaptions/hull_white_01__svensson_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/bermudan_payer_swaptions/hull_white_01__svensson_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/bermudan_payer_swaptions/hull_white_01__svensson_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/bermudan_receiver_swaptions/hull_white_01__svensson_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/bermudan_receiver_swaptions/hull_white_01__svensson_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/bermudan_receiver_swaptions/hull_white_01__svensson_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/bermudan_receiver_swaptions/hull_white_01__svensson_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/caplets/hull_white_01__svensson_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/caplets/hull_white_01__svensson_01__caplets_01__01_price_gradient/generator.cpp
@@ -3174,9 +3873,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/hull_white/prices/svensson/zero_coupon_bond_up_and_out_calls/hull_white_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/bermudan_payer_swaptions/ornstein_uhlenbeck_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/bermudan_payer_swaptions/ornstein_uhlenbeck_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/bermudan_payer_swaptions/ornstein_uhlenbeck_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/bermudan_payer_swaptions/ornstein_uhlenbeck_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/bermudan_receiver_swaptions/ornstein_uhlenbeck_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/bermudan_receiver_swaptions/ornstein_uhlenbeck_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/bermudan_receiver_swaptions/ornstein_uhlenbeck_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/bermudan_receiver_swaptions/ornstein_uhlenbeck_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/caplets/ornstein_uhlenbeck_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/caplets/ornstein_uhlenbeck_01__caplets_01__01_price_gradient/generator.cpp
@@ -3212,9 +3913,11 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/ornstein_uhlenbeck/prices/zero_coupon_bond_up_and_out_calls/ornstein_uhlenbeck_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/fixed_income/vasicek/price_gradients/bermudan_payer_swaptions/vasicek_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/vasicek/price_gradients/bermudan_payer_swaptions/vasicek_01__bermudan_payer_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/vasicek/price_gradients/bermudan_payer_swaptions/vasicek_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/vasicek/price_gradients/bermudan_payer_swaptions/vasicek_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/vasicek/price_gradients/bermudan_receiver_swaptions/vasicek_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/vasicek/price_gradients/bermudan_receiver_swaptions/vasicek_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_policy/generator.cpp
+    catalog/single_asset/fixed_income/vasicek/price_gradients/bermudan_receiver_swaptions/vasicek_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
     catalog/single_asset/fixed_income/vasicek/price_gradients/bermudan_receiver_swaptions/vasicek_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_policy/generator.cpp
     catalog/single_asset/fixed_income/vasicek/price_gradients/caplets/vasicek_01__caplets_01__01_cartesian_price_gradient/generator.cpp
     catalog/single_asset/fixed_income/vasicek/price_gradients/caplets/vasicek_01__caplets_01__01_price_gradient/generator.cpp
@@ -3248,709 +3951,6 @@ set(AI_FACTORY_MANIFEST_PRICE_GENERATOR_SOURCES
     catalog/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_puts/vasicek_01__zero_coupon_bond_puts_01__01_cartesian/generator.cpp
     catalog/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01/generator.cpp
     catalog/single_asset/fixed_income/vasicek/prices/zero_coupon_bond_up_and_out_calls/vasicek_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/price_gradients/american_calls/bates_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/price_gradients/american_puts/bates_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/price_gradients/range_accruals/bates_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/price_gradients/straddles/bates_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/price_gradients/up_and_in_calls/bates_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/price_gradients/up_no_touches/bates_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/price_gradients/up_one_touches/bates_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/american_calls/bates_01__american_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/asian_calls/bates_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/asian_puts/bates_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/asset_or_nothing_calls/bates_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/asset_or_nothing_puts/bates_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/cliquets/bates_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/digital_calls/bates_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/digital_puts/bates_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/double_knock_out_calls/bates_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/double_knock_out_puts/bates_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/down_and_in_puts/bates_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/down_and_out_puts/bates_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/european_puts/bates_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/forward_start_calls/bates_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/forward_start_puts/bates_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/gap_calls/bates_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/gap_puts/bates_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/geometric_asian_calls/bates_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/geometric_asian_puts/bates_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/lookback_options/bates_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/straddles/bates_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/up_and_in_calls/bates_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/up_and_out_calls/bates_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/up_no_touches/bates_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/bates/prices/up_one_touches/bates_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/american_calls/black_scholes_01__american_calls_01__01_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/american_puts/black_scholes_01__american_puts_01__01_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/asset_or_nothing_calls/black_scholes_01__asset_or_nothing_calls_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/asset_or_nothing_puts/black_scholes_01__asset_or_nothing_puts_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/digital_calls/black_scholes_01__digital_calls_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/digital_puts/black_scholes_01__digital_puts_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/european_puts/black_scholes_01__european_puts_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/forward_start_calls/black_scholes_01__forward_start_calls_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/forward_start_puts/black_scholes_01__forward_start_puts_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/gap_calls/black_scholes_01__gap_calls_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/gap_puts/black_scholes_01__gap_puts_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/geometric_asian_calls/black_scholes_01__geometric_asian_calls_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/geometric_asian_puts/black_scholes_01__geometric_asian_puts_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/price_gradients/straddles/black_scholes_01__straddles_01__01_cartesian_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/american_calls/black_scholes_01__american_calls_01__01/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/american_calls/black_scholes_01__american_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/american_puts/black_scholes_01__american_puts_01__01/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/american_puts/black_scholes_01__american_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/asian_calls/black_scholes_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/asian_puts/black_scholes_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/asset_or_nothing_calls/black_scholes_01__asset_or_nothing_calls_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/asset_or_nothing_calls/black_scholes_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/asset_or_nothing_puts/black_scholes_01__asset_or_nothing_puts_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/asset_or_nothing_puts/black_scholes_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/cliquets/black_scholes_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/digital_calls/black_scholes_01__digital_calls_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/digital_calls/black_scholes_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/digital_puts/black_scholes_01__digital_puts_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/digital_puts/black_scholes_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/double_knock_out_calls/black_scholes_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/double_knock_out_puts/black_scholes_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/down_and_in_puts/black_scholes_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/down_and_out_puts/black_scholes_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/european_puts/black_scholes_01__european_puts_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/european_puts/black_scholes_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/forward_start_calls/black_scholes_01__forward_start_calls_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/forward_start_calls/black_scholes_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/forward_start_puts/black_scholes_01__forward_start_puts_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/forward_start_puts/black_scholes_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/gap_calls/black_scholes_01__gap_calls_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/gap_calls/black_scholes_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/gap_puts/black_scholes_01__gap_puts_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/gap_puts/black_scholes_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/geometric_asian_calls/black_scholes_01__geometric_asian_calls_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/geometric_asian_calls/black_scholes_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/geometric_asian_puts/black_scholes_01__geometric_asian_puts_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/geometric_asian_puts/black_scholes_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/lookback_options/black_scholes_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/straddles/black_scholes_01__straddles_01__01_cartesian/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/straddles/black_scholes_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/up_and_in_calls/black_scholes_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/up_and_out_calls/black_scholes_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/up_no_touches/black_scholes_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/black_scholes/prices/up_one_touches/black_scholes_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/american_calls/cev_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/american_puts/cev_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/asian_calls/cev_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/asian_puts/cev_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/asset_or_nothing_calls/cev_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/asset_or_nothing_puts/cev_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/athena_autocalls/cev_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/cliquets/cev_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/digital_calls/cev_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/digital_puts/cev_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/double_knock_out_calls/cev_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/double_knock_out_puts/cev_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/down_and_in_puts/cev_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/down_and_out_puts/cev_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/european_calls/cev_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/european_puts/cev_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/forward_start_calls/cev_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/forward_start_puts/cev_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/gap_calls/cev_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/gap_puts/cev_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/geometric_asian_calls/cev_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/geometric_asian_puts/cev_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/lookback_options/cev_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/phoenix_autocalls/cev_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/phoenix_memory_autocalls/cev_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/range_accruals/cev_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/straddles/cev_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/up_and_in_calls/cev_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/up_and_out_calls/cev_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/up_no_touches/cev_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/price_gradients/up_one_touches/cev_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/american_calls/cev_01__american_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/asian_calls/cev_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/asian_puts/cev_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/asset_or_nothing_calls/cev_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/asset_or_nothing_puts/cev_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/cliquets/cev_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/digital_calls/cev_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/digital_puts/cev_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/double_knock_out_calls/cev_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/double_knock_out_puts/cev_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/down_and_in_puts/cev_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/down_and_out_puts/cev_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/european_puts/cev_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/forward_start_calls/cev_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/forward_start_puts/cev_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/gap_calls/cev_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/gap_puts/cev_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/geometric_asian_calls/cev_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/geometric_asian_puts/cev_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/lookback_options/cev_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/straddles/cev_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/up_and_in_calls/cev_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/up_and_out_calls/cev_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/up_no_touches/cev_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/cev/prices/up_one_touches/cev_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/american_calls/heston_01__american_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/asian_calls/heston_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/asian_puts/heston_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/asset_or_nothing_calls/heston_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/asset_or_nothing_puts/heston_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/cliquets/heston_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/digital_calls/heston_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/digital_puts/heston_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/double_knock_out_calls/heston_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/double_knock_out_puts/heston_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/down_and_in_puts/heston_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/down_and_out_puts/heston_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/european_puts/heston_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/forward_start_calls/heston_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/forward_start_puts/heston_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/gap_calls/heston_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/gap_puts/heston_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/geometric_asian_calls/heston_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/geometric_asian_puts/heston_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/lookback_options/heston_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/straddles/heston_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/up_and_in_calls/heston_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/up_and_out_calls/heston_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/up_no_touches/heston_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston/prices/up_one_touches/heston_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asian_calls/heston_3_2_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asian_puts/heston_3_2_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asset_or_nothing_calls/heston_3_2_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/asset_or_nothing_puts/heston_3_2_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/athena_autocalls/heston_3_2_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/cliquets/heston_3_2_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/digital_calls/heston_3_2_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/digital_puts/heston_3_2_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/double_knock_out_calls/heston_3_2_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/double_knock_out_puts/heston_3_2_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/down_and_in_puts/heston_3_2_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/down_and_out_puts/heston_3_2_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/european_calls/heston_3_2_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/european_puts/heston_3_2_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/forward_start_calls/heston_3_2_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/forward_start_puts/heston_3_2_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/gap_calls/heston_3_2_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/gap_puts/heston_3_2_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/geometric_asian_calls/heston_3_2_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/geometric_asian_puts/heston_3_2_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/lookback_options/heston_3_2_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/phoenix_autocalls/heston_3_2_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/phoenix_memory_autocalls/heston_3_2_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/range_accruals/heston_3_2_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/straddles/heston_3_2_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_and_in_calls/heston_3_2_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_and_out_calls/heston_3_2_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_no_touches/heston_3_2_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/price_gradients/up_one_touches/heston_3_2_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/asian_calls/heston_3_2_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/asian_puts/heston_3_2_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/asset_or_nothing_calls/heston_3_2_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/asset_or_nothing_puts/heston_3_2_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/cliquets/heston_3_2_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/digital_calls/heston_3_2_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/digital_puts/heston_3_2_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/double_knock_out_calls/heston_3_2_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/double_knock_out_puts/heston_3_2_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/down_and_in_puts/heston_3_2_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/down_and_out_puts/heston_3_2_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/european_puts/heston_3_2_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/forward_start_calls/heston_3_2_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/forward_start_puts/heston_3_2_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/gap_calls/heston_3_2_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/gap_puts/heston_3_2_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/geometric_asian_calls/heston_3_2_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/geometric_asian_puts/heston_3_2_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/lookback_options/heston_3_2_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/straddles/heston_3_2_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/up_and_in_calls/heston_3_2_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/up_and_out_calls/heston_3_2_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/up_no_touches/heston_3_2_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/heston_3_2/prices/up_one_touches/heston_3_2_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/american_calls/kou_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/american_puts/kou_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/asian_calls/kou_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/asian_puts/kou_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/asset_or_nothing_calls/kou_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/asset_or_nothing_puts/kou_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/athena_autocalls/kou_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/cliquets/kou_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/digital_calls/kou_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/digital_puts/kou_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/double_knock_out_calls/kou_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/double_knock_out_puts/kou_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/down_and_in_puts/kou_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/down_and_out_puts/kou_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/european_calls/kou_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/european_puts/kou_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/forward_start_calls/kou_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/forward_start_puts/kou_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/gap_calls/kou_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/gap_puts/kou_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/geometric_asian_calls/kou_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/geometric_asian_puts/kou_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/lookback_options/kou_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/phoenix_autocalls/kou_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/phoenix_memory_autocalls/kou_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/range_accruals/kou_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/straddles/kou_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/up_and_in_calls/kou_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/up_and_out_calls/kou_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/up_no_touches/kou_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/price_gradients/up_one_touches/kou_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/american_calls/kou_01__american_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/asian_calls/kou_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/asian_puts/kou_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/asset_or_nothing_calls/kou_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/asset_or_nothing_puts/kou_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/cliquets/kou_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/digital_calls/kou_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/digital_puts/kou_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/double_knock_out_calls/kou_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/double_knock_out_puts/kou_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/down_and_in_puts/kou_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/down_and_out_puts/kou_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/european_puts/kou_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/forward_start_calls/kou_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/forward_start_puts/kou_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/gap_calls/kou_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/gap_puts/kou_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/geometric_asian_calls/kou_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/geometric_asian_puts/kou_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/lookback_options/kou_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/straddles/kou_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/up_and_in_calls/kou_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/up_and_out_calls/kou_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/up_no_touches/kou_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/kou/prices/up_one_touches/kou_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/american_calls/merton_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/american_puts/merton_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/asian_calls/merton_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/asian_puts/merton_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/asset_or_nothing_calls/merton_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/asset_or_nothing_puts/merton_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/athena_autocalls/merton_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/cliquets/merton_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/digital_calls/merton_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/digital_puts/merton_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/double_knock_out_calls/merton_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/double_knock_out_puts/merton_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/down_and_in_puts/merton_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/down_and_out_puts/merton_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/european_calls/merton_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/european_puts/merton_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/forward_start_calls/merton_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/forward_start_puts/merton_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/gap_calls/merton_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/gap_puts/merton_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/geometric_asian_calls/merton_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/geometric_asian_puts/merton_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/lookback_options/merton_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/phoenix_autocalls/merton_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/phoenix_memory_autocalls/merton_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/range_accruals/merton_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/straddles/merton_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/up_and_in_calls/merton_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/up_and_out_calls/merton_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/up_no_touches/merton_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/price_gradients/up_one_touches/merton_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/american_calls/merton_01__american_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/asian_calls/merton_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/asian_puts/merton_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/asset_or_nothing_calls/merton_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/asset_or_nothing_puts/merton_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/cliquets/merton_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/digital_calls/merton_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/digital_puts/merton_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/double_knock_out_calls/merton_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/double_knock_out_puts/merton_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/down_and_in_puts/merton_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/down_and_out_puts/merton_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/european_puts/merton_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/forward_start_calls/merton_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/forward_start_puts/merton_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/gap_calls/merton_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/gap_puts/merton_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/geometric_asian_calls/merton_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/geometric_asian_puts/merton_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/lookback_options/merton_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/straddles/merton_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/up_and_in_calls/merton_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/up_and_out_calls/merton_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/up_no_touches/merton_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/merton/prices/up_one_touches/merton_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/american_calls/normal_inverse_gaussian_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/american_puts/normal_inverse_gaussian_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asian_calls/normal_inverse_gaussian_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asian_puts/normal_inverse_gaussian_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asset_or_nothing_calls/normal_inverse_gaussian_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/asset_or_nothing_puts/normal_inverse_gaussian_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/athena_autocalls/normal_inverse_gaussian_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/cliquets/normal_inverse_gaussian_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/digital_calls/normal_inverse_gaussian_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/digital_puts/normal_inverse_gaussian_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/double_knock_out_calls/normal_inverse_gaussian_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/double_knock_out_puts/normal_inverse_gaussian_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/down_and_in_puts/normal_inverse_gaussian_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/down_and_out_puts/normal_inverse_gaussian_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/european_calls/normal_inverse_gaussian_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/european_puts/normal_inverse_gaussian_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/forward_start_calls/normal_inverse_gaussian_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/forward_start_puts/normal_inverse_gaussian_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/gap_calls/normal_inverse_gaussian_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/gap_puts/normal_inverse_gaussian_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/geometric_asian_calls/normal_inverse_gaussian_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/geometric_asian_puts/normal_inverse_gaussian_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/lookback_options/normal_inverse_gaussian_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/phoenix_autocalls/normal_inverse_gaussian_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/phoenix_memory_autocalls/normal_inverse_gaussian_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/range_accruals/normal_inverse_gaussian_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/straddles/normal_inverse_gaussian_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_and_in_calls/normal_inverse_gaussian_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_and_out_calls/normal_inverse_gaussian_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_no_touches/normal_inverse_gaussian_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/price_gradients/up_one_touches/normal_inverse_gaussian_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/american_calls/normal_inverse_gaussian_01__american_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asian_calls/normal_inverse_gaussian_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asian_puts/normal_inverse_gaussian_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asset_or_nothing_calls/normal_inverse_gaussian_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/asset_or_nothing_puts/normal_inverse_gaussian_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/cliquets/normal_inverse_gaussian_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/digital_calls/normal_inverse_gaussian_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/digital_puts/normal_inverse_gaussian_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/double_knock_out_calls/normal_inverse_gaussian_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/double_knock_out_puts/normal_inverse_gaussian_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/down_and_in_puts/normal_inverse_gaussian_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/down_and_out_puts/normal_inverse_gaussian_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/european_puts/normal_inverse_gaussian_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/forward_start_calls/normal_inverse_gaussian_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/forward_start_puts/normal_inverse_gaussian_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/gap_calls/normal_inverse_gaussian_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/gap_puts/normal_inverse_gaussian_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/geometric_asian_calls/normal_inverse_gaussian_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/geometric_asian_puts/normal_inverse_gaussian_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/lookback_options/normal_inverse_gaussian_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/straddles/normal_inverse_gaussian_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_and_in_calls/normal_inverse_gaussian_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_and_out_calls/normal_inverse_gaussian_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_no_touches/normal_inverse_gaussian_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/normal_inverse_gaussian/prices/up_one_touches/normal_inverse_gaussian_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/gap_puts/sabr_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/geometric_asian_calls/sabr_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/geometric_asian_puts/sabr_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/lookback_options/sabr_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/phoenix_autocalls/sabr_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/phoenix_memory_autocalls/sabr_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/range_accruals/sabr_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/straddles/sabr_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/up_and_in_calls/sabr_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/up_and_out_calls/sabr_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/up_no_touches/sabr_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/price_gradients/up_one_touches/sabr_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/asian_calls/sabr_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/asian_puts/sabr_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/asset_or_nothing_calls/sabr_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/asset_or_nothing_puts/sabr_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/cliquets/sabr_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/digital_calls/sabr_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/digital_puts/sabr_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/double_knock_out_calls/sabr_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/double_knock_out_puts/sabr_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/down_and_in_puts/sabr_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/down_and_out_puts/sabr_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/european_puts/sabr_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/forward_start_calls/sabr_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/forward_start_puts/sabr_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/gap_calls/sabr_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/gap_puts/sabr_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/geometric_asian_calls/sabr_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/geometric_asian_puts/sabr_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/lookback_options/sabr_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/straddles/sabr_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/up_and_in_calls/sabr_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/up_and_out_calls/sabr_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/up_no_touches/sabr_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/sabr/prices/up_one_touches/sabr_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/american_calls/schobel_zhu_01__american_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/american_puts/schobel_zhu_01__american_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/geometric_asian_calls/schobel_zhu_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/geometric_asian_puts/schobel_zhu_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/lookback_options/schobel_zhu_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/phoenix_autocalls/schobel_zhu_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/phoenix_memory_autocalls/schobel_zhu_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/range_accruals/schobel_zhu_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/straddles/schobel_zhu_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_and_in_calls/schobel_zhu_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_and_out_calls/schobel_zhu_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_no_touches/schobel_zhu_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/price_gradients/up_one_touches/schobel_zhu_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/american_calls/schobel_zhu_01__american_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/asian_calls/schobel_zhu_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/asian_puts/schobel_zhu_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/asset_or_nothing_calls/schobel_zhu_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/asset_or_nothing_puts/schobel_zhu_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/cliquets/schobel_zhu_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/digital_calls/schobel_zhu_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/digital_puts/schobel_zhu_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/double_knock_out_calls/schobel_zhu_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/double_knock_out_puts/schobel_zhu_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/down_and_in_puts/schobel_zhu_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/down_and_out_puts/schobel_zhu_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/european_puts/schobel_zhu_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/forward_start_calls/schobel_zhu_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/forward_start_puts/schobel_zhu_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/gap_calls/schobel_zhu_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/gap_puts/schobel_zhu_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/geometric_asian_calls/schobel_zhu_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/geometric_asian_puts/schobel_zhu_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/lookback_options/schobel_zhu_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/straddles/schobel_zhu_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/up_and_in_calls/schobel_zhu_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/up_and_out_calls/schobel_zhu_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/up_no_touches/schobel_zhu_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/schobel_zhu/prices/up_one_touches/schobel_zhu_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/american_calls/variance_gamma_01__american_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/asian_calls/variance_gamma_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/asian_puts/variance_gamma_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/asset_or_nothing_calls/variance_gamma_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/asset_or_nothing_puts/variance_gamma_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/cliquets/variance_gamma_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/digital_calls/variance_gamma_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/digital_puts/variance_gamma_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/double_knock_out_calls/variance_gamma_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/double_knock_out_puts/variance_gamma_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/down_and_in_puts/variance_gamma_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/down_and_out_puts/variance_gamma_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/european_puts/variance_gamma_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/forward_start_calls/variance_gamma_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/forward_start_puts/variance_gamma_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/gap_calls/variance_gamma_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/gap_puts/variance_gamma_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/geometric_asian_calls/variance_gamma_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/geometric_asian_puts/variance_gamma_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/lookback_options/variance_gamma_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/straddles/variance_gamma_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/up_and_in_calls/variance_gamma_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/up_and_out_calls/variance_gamma_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/up_no_touches/variance_gamma_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/markovian/variance_gamma/prices/up_one_touches/variance_gamma_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_memory_autocalls/log_modulated_rough_bergomi_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/range_accruals/log_modulated_rough_bergomi_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/straddles/log_modulated_rough_bergomi_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/straddles/log_modulated_rough_bergomi_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asian_calls/quadratic_rough_heston_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asian_puts/quadratic_rough_heston_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asset_or_nothing_calls/quadratic_rough_heston_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/asset_or_nothing_puts/quadratic_rough_heston_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/cliquets/quadratic_rough_heston_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/digital_calls/quadratic_rough_heston_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/digital_puts/quadratic_rough_heston_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/double_knock_out_calls/quadratic_rough_heston_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/double_knock_out_puts/quadratic_rough_heston_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/down_and_in_puts/quadratic_rough_heston_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/down_and_out_puts/quadratic_rough_heston_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/european_puts/quadratic_rough_heston_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/forward_start_calls/quadratic_rough_heston_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/forward_start_puts/quadratic_rough_heston_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/gap_calls/quadratic_rough_heston_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/gap_puts/quadratic_rough_heston_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/geometric_asian_calls/quadratic_rough_heston_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/geometric_asian_puts/quadratic_rough_heston_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/lookback_options/quadratic_rough_heston_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/straddles/quadratic_rough_heston_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_and_in_calls/quadratic_rough_heston_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_and_out_calls/quadratic_rough_heston_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_no_touches/quadratic_rough_heston_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/quadratic_rough_heston/prices/up_one_touches/quadratic_rough_heston_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/asian_calls/rough_bergomi_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/asian_puts/rough_bergomi_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_calls/rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_puts/rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/cliquets/rough_bergomi_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/digital_calls/rough_bergomi_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/digital_puts/rough_bergomi_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_calls/rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_puts/rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_in_puts/rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_out_puts/rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/european_puts/rough_bergomi_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_calls/rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_puts/rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/gap_calls/rough_bergomi_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/gap_puts/rough_bergomi_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_calls/rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_puts/rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/lookback_options/rough_bergomi_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/straddles/rough_bergomi_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_in_calls/rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_out_calls/rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/up_no_touches/rough_bergomi_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/up_one_touches/rough_bergomi_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/asian_calls/rough_heston_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/asian_puts/rough_heston_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/asset_or_nothing_calls/rough_heston_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/asset_or_nothing_puts/rough_heston_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/cliquets/rough_heston_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/digital_calls/rough_heston_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/digital_puts/rough_heston_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/double_knock_out_calls/rough_heston_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/double_knock_out_puts/rough_heston_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/down_and_in_puts/rough_heston_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/down_and_out_puts/rough_heston_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/european_puts/rough_heston_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/forward_start_calls/rough_heston_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/forward_start_puts/rough_heston_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/gap_calls/rough_heston_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/gap_puts/rough_heston_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/geometric_asian_calls/rough_heston_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/geometric_asian_puts/rough_heston_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/lookback_options/rough_heston_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/straddles/rough_heston_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/up_and_in_calls/rough_heston_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/up_and_out_calls/rough_heston_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/up_no_touches/rough_heston_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_heston/prices/up_one_touches/rough_heston_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_autocalls/rough_sabr_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_memory_autocalls/rough_sabr_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/range_accruals/rough_sabr_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/straddles/rough_sabr_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_no_touches/rough_sabr_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_one_touches/rough_sabr_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/asian_calls/rough_sabr_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/asian_puts/rough_sabr_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_calls/rough_sabr_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_puts/rough_sabr_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/cliquets/rough_sabr_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/digital_calls/rough_sabr_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/digital_puts/rough_sabr_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_calls/rough_sabr_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_puts/rough_sabr_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/down_and_in_puts/rough_sabr_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/down_and_out_puts/rough_sabr_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/european_puts/rough_sabr_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_calls/rough_sabr_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_puts/rough_sabr_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/gap_calls/rough_sabr_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/gap_puts/rough_sabr_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_calls/rough_sabr_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/lookback_options/rough_sabr_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/straddles/rough_sabr_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/up_no_touches/rough_sabr_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/up_one_touches/rough_sabr_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/lookback_options/rough_stein_stein_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_autocalls/rough_stein_stein_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_memory_autocalls/rough_stein_stein_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/range_accruals/rough_stein_stein_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/straddles/rough_stein_stein_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_no_touches/rough_stein_stein_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_one_touches/rough_stein_stein_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_calls/rough_stein_stein_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_puts/rough_stein_stein_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_calls/rough_stein_stein_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_puts/rough_stein_stein_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/cliquets/rough_stein_stein_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_calls/rough_stein_stein_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_puts/rough_stein_stein_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_calls/rough_stein_stein_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_puts/rough_stein_stein_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_in_puts/rough_stein_stein_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_out_puts/rough_stein_stein_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/european_puts/rough_stein_stein_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_calls/rough_stein_stein_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_puts/rough_stein_stein_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_calls/rough_stein_stein_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_puts/rough_stein_stein_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/lookback_options/rough_stein_stein_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/straddles/rough_stein_stein_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/up_no_touches/rough_stein_stein_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/up_one_touches/rough_stein_stein_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/fixed_income/cir/price_gradients/bermudan_payer_swaptions/cir_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/cir/price_gradients/bermudan_receiver_swaptions/cir_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/bermudan_payer_swaptions/cir_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/bermudan_receiver_swaptions/cir_plus_plus_01__flat_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/nelson_siegel/bermudan_receiver_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/cir_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/cir_plus_plus/price_gradients/svensson/bermudan_receiver_swaptions/cir_plus_plus_01__svensson_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/g2/price_gradients/bermudan_payer_swaptions/g2_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/g2/price_gradients/bermudan_receiver_swaptions/g2_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/bermudan_payer_swaptions/g2_plus_plus_01__flat_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/flat/bermudan_receiver_swaptions/g2_plus_plus_01__flat_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/bermudan_payer_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/nelson_siegel/bermudan_receiver_swaptions/g2_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/bermudan_payer_swaptions/g2_plus_plus_01__svensson_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/bermudan_receiver_swaptions/g2_plus_plus_01__svensson_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/hull_white/price_gradients/flat/bermudan_payer_swaptions/hull_white_01__flat_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/hull_white/price_gradients/flat/bermudan_receiver_swaptions/hull_white_01__flat_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/bermudan_payer_swaptions/hull_white_01__nelson_siegel_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/hull_white/price_gradients/nelson_siegel/bermudan_receiver_swaptions/hull_white_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/bermudan_payer_swaptions/hull_white_01__svensson_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/hull_white/price_gradients/svensson/bermudan_receiver_swaptions/hull_white_01__svensson_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/bermudan_payer_swaptions/ornstein_uhlenbeck_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/ornstein_uhlenbeck/price_gradients/bermudan_receiver_swaptions/ornstein_uhlenbeck_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/vasicek/price_gradients/bermudan_payer_swaptions/vasicek_01__bermudan_payer_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
-    work/catalog/single_asset/fixed_income/vasicek/price_gradients/bermudan_receiver_swaptions/vasicek_01__bermudan_receiver_swaptions_01__01_price_gradient_frozen_exercise/generator.cpp
 )
 
 set(AI_FACTORY_MANIFEST_SAMPLE_GENERATOR_SOURCES
@@ -3982,58 +3982,106 @@ set(AI_FACTORY_MANIFEST_MATHDX_GENERATOR_SOURCES
     catalog/samples/equity/rough/rough_bergomi/samples_02/generator.cpp
     catalog/samples/equity/rough/rough_sabr/samples_02/generator.cpp
     catalog/samples/equity/rough/rough_stein_stein/samples_02/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_memory_autocalls/log_modulated_rough_bergomi_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_memory_autocalls/log_modulated_rough_bergomi_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/range_accruals/log_modulated_rough_bergomi_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/range_accruals/log_modulated_rough_bergomi_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/straddles/log_modulated_rough_bergomi_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/straddles/log_modulated_rough_bergomi_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/phoenix_memory_autocalls/log_modulated_rough_bergomi_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -4041,10 +4089,15 @@ set(AI_FACTORY_MANIFEST_MATHDX_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/range_accruals/log_modulated_rough_bergomi_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/range_accruals/log_modulated_rough_bergomi_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/straddles/log_modulated_rough_bergomi_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/straddles/log_modulated_rough_bergomi_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/price_gradients/asian_calls/rough_bergomi_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/price_gradients/asian_calls/rough_bergomi_01__asian_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/price_gradients/asian_puts/rough_bergomi_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -4104,28 +4157,47 @@ set(AI_FACTORY_MANIFEST_MATHDX_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_bergomi/price_gradients/up_one_touches/rough_bergomi_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/price_gradients/up_one_touches/rough_bergomi_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/asian_calls/rough_bergomi_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/asian_calls/rough_bergomi_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/asian_puts/rough_bergomi_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/asian_puts/rough_bergomi_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_calls/rough_bergomi_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_calls/rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_puts/rough_bergomi_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_puts/rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/athena_autocalls/rough_bergomi_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/athena_autocalls/rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/cliquets/rough_bergomi_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/cliquets/rough_bergomi_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/digital_calls/rough_bergomi_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/digital_calls/rough_bergomi_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/digital_puts/rough_bergomi_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/digital_puts/rough_bergomi_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_calls/rough_bergomi_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_calls/rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_puts/rough_bergomi_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_puts/rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_in_puts/rough_bergomi_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_in_puts/rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_out_puts/rough_bergomi_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_out_puts/rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/european_calls/rough_bergomi_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/european_calls/rough_bergomi_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/european_puts/rough_bergomi_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/european_puts/rough_bergomi_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_calls/rough_bergomi_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_calls/rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_puts/rough_bergomi_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_puts/rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/gap_calls/rough_bergomi_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/gap_calls/rough_bergomi_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/gap_puts/rough_bergomi_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/gap_puts/rough_bergomi_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_calls/rough_bergomi_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_calls/rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_puts/rough_bergomi_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_puts/rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/lookback_options/rough_bergomi_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/lookback_options/rough_bergomi_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/phoenix_autocalls/rough_bergomi_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/phoenix_autocalls/rough_bergomi_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/phoenix_memory_autocalls/rough_bergomi_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -4133,10 +4205,15 @@ set(AI_FACTORY_MANIFEST_MATHDX_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_bergomi/prices/range_accruals/rough_bergomi_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/range_accruals/rough_bergomi_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/straddles/rough_bergomi_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/straddles/rough_bergomi_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_in_calls/rough_bergomi_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_in_calls/rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_out_calls/rough_bergomi_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_out_calls/rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/up_no_touches/rough_bergomi_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/up_no_touches/rough_bergomi_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_bergomi/prices/up_one_touches/rough_bergomi_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_bergomi/prices/up_one_touches/rough_bergomi_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/asian_calls/rough_sabr_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/asian_calls/rough_sabr_01__asian_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/asian_puts/rough_sabr_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -4179,37 +4256,64 @@ set(AI_FACTORY_MANIFEST_MATHDX_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/lookback_options/rough_sabr_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/lookback_options/rough_sabr_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_autocalls/rough_sabr_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_autocalls/rough_sabr_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_memory_autocalls/rough_sabr_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_memory_autocalls/rough_sabr_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/range_accruals/rough_sabr_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/range_accruals/rough_sabr_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/straddles/rough_sabr_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/straddles/rough_sabr_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_no_touches/rough_sabr_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_no_touches/rough_sabr_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_one_touches/rough_sabr_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_one_touches/rough_sabr_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/asian_calls/rough_sabr_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/asian_calls/rough_sabr_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/asian_puts/rough_sabr_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/asian_puts/rough_sabr_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_calls/rough_sabr_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_calls/rough_sabr_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_puts/rough_sabr_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_puts/rough_sabr_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/athena_autocalls/rough_sabr_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/athena_autocalls/rough_sabr_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/cliquets/rough_sabr_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/cliquets/rough_sabr_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/digital_calls/rough_sabr_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/digital_calls/rough_sabr_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/digital_puts/rough_sabr_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/digital_puts/rough_sabr_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_calls/rough_sabr_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_calls/rough_sabr_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_puts/rough_sabr_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_puts/rough_sabr_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/down_and_in_puts/rough_sabr_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/down_and_in_puts/rough_sabr_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/down_and_out_puts/rough_sabr_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/down_and_out_puts/rough_sabr_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/european_calls/rough_sabr_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/european_calls/rough_sabr_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/european_puts/rough_sabr_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/european_puts/rough_sabr_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_calls/rough_sabr_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_calls/rough_sabr_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_puts/rough_sabr_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_puts/rough_sabr_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/gap_calls/rough_sabr_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/gap_calls/rough_sabr_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/gap_puts/rough_sabr_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/gap_puts/rough_sabr_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_calls/rough_sabr_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_calls/rough_sabr_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/lookback_options/rough_sabr_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/lookback_options/rough_sabr_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/phoenix_autocalls/rough_sabr_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/phoenix_autocalls/rough_sabr_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/phoenix_memory_autocalls/rough_sabr_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -4217,10 +4321,15 @@ set(AI_FACTORY_MANIFEST_MATHDX_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_sabr/prices/range_accruals/rough_sabr_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/range_accruals/rough_sabr_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/straddles/rough_sabr_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/straddles/rough_sabr_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/up_no_touches/rough_sabr_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/up_no_touches/rough_sabr_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_sabr/prices/up_one_touches/rough_sabr_01__up_one_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_sabr/prices/up_one_touches/rough_sabr_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/asian_calls/rough_stein_stein_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/asian_calls/rough_stein_stein_01__asian_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/asian_puts/rough_stein_stein_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
@@ -4261,38 +4370,66 @@ set(AI_FACTORY_MANIFEST_MATHDX_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/lookback_options/rough_stein_stein_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/lookback_options/rough_stein_stein_01__lookback_options_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_autocalls/rough_stein_stein_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_autocalls/rough_stein_stein_01__phoenix_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_memory_autocalls/rough_stein_stein_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_memory_autocalls/rough_stein_stein_01__phoenix_memory_autocalls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/range_accruals/rough_stein_stein_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/range_accruals/rough_stein_stein_01__range_accruals_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/straddles/rough_stein_stein_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/straddles/rough_stein_stein_01__straddles_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_no_touches/rough_stein_stein_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_no_touches/rough_stein_stein_01__up_no_touches_01__01_price_gradient/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_one_touches/rough_stein_stein_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_one_touches/rough_stein_stein_01__up_one_touches_01__01_price_gradient/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_calls/rough_stein_stein_01__asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_calls/rough_stein_stein_01__asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_puts/rough_stein_stein_01__asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_puts/rough_stein_stein_01__asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_calls/rough_stein_stein_01__asset_or_nothing_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_calls/rough_stein_stein_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_puts/rough_stein_stein_01__asset_or_nothing_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_puts/rough_stein_stein_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/athena_autocalls/rough_stein_stein_01__athena_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/athena_autocalls/rough_stein_stein_01__athena_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/cliquets/rough_stein_stein_01__cliquets_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/cliquets/rough_stein_stein_01__cliquets_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_calls/rough_stein_stein_01__digital_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_calls/rough_stein_stein_01__digital_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_puts/rough_stein_stein_01__digital_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_puts/rough_stein_stein_01__digital_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_calls/rough_stein_stein_01__double_knock_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_calls/rough_stein_stein_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_puts/rough_stein_stein_01__double_knock_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_puts/rough_stein_stein_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_in_puts/rough_stein_stein_01__down_and_in_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_in_puts/rough_stein_stein_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_out_puts/rough_stein_stein_01__down_and_out_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_out_puts/rough_stein_stein_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/european_calls/rough_stein_stein_01__european_calls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/european_calls/rough_stein_stein_01__european_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/european_puts/rough_stein_stein_01__european_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/european_puts/rough_stein_stein_01__european_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_calls/rough_stein_stein_01__forward_start_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_calls/rough_stein_stein_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_puts/rough_stein_stein_01__forward_start_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_puts/rough_stein_stein_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_calls/rough_stein_stein_01__gap_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_calls/rough_stein_stein_01__gap_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_puts/rough_stein_stein_01__gap_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_puts/rough_stein_stein_01__gap_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/lookback_options/rough_stein_stein_01__lookback_options_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/lookback_options/rough_stein_stein_01__lookback_options_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/phoenix_autocalls/rough_stein_stein_01__phoenix_autocalls_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/phoenix_autocalls/rough_stein_stein_01__phoenix_autocalls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/phoenix_memory_autocalls/rough_stein_stein_01__phoenix_memory_autocalls_01__01/generator.cpp
@@ -4300,150 +4437,13 @@ set(AI_FACTORY_MANIFEST_MATHDX_GENERATOR_SOURCES
     catalog/single_asset/equity/rough/rough_stein_stein/prices/range_accruals/rough_stein_stein_01__range_accruals_01__01/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/range_accruals/rough_stein_stein_01__range_accruals_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/straddles/rough_stein_stein_01__straddles_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/straddles/rough_stein_stein_01__straddles_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/up_no_touches/rough_stein_stein_01__up_no_touches_01__01/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/up_no_touches/rough_stein_stein_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
     catalog/single_asset/equity/rough/rough_stein_stein/prices/up_one_touches/rough_stein_stein_01__up_one_touches_01__01/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_autocalls/log_modulated_rough_bergomi_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/phoenix_memory_autocalls/log_modulated_rough_bergomi_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/range_accruals/log_modulated_rough_bergomi_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/straddles/log_modulated_rough_bergomi_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/price_gradients/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_calls/log_modulated_rough_bergomi_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asian_puts/log_modulated_rough_bergomi_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_calls/log_modulated_rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/asset_or_nothing_puts/log_modulated_rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/cliquets/log_modulated_rough_bergomi_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_calls/log_modulated_rough_bergomi_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/digital_puts/log_modulated_rough_bergomi_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_calls/log_modulated_rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/double_knock_out_puts/log_modulated_rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_in_puts/log_modulated_rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/down_and_out_puts/log_modulated_rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_puts/log_modulated_rough_bergomi_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_calls/log_modulated_rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/forward_start_puts/log_modulated_rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_calls/log_modulated_rough_bergomi_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/gap_puts/log_modulated_rough_bergomi_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_calls/log_modulated_rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/geometric_asian_puts/log_modulated_rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/lookback_options/log_modulated_rough_bergomi_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/straddles/log_modulated_rough_bergomi_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_in_calls/log_modulated_rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_and_out_calls/log_modulated_rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_no_touches/log_modulated_rough_bergomi_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/log_modulated_rough_bergomi/prices/up_one_touches/log_modulated_rough_bergomi_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/asian_calls/rough_bergomi_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/asian_puts/rough_bergomi_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_calls/rough_bergomi_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/asset_or_nothing_puts/rough_bergomi_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/cliquets/rough_bergomi_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/digital_calls/rough_bergomi_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/digital_puts/rough_bergomi_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_calls/rough_bergomi_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/double_knock_out_puts/rough_bergomi_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_in_puts/rough_bergomi_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/down_and_out_puts/rough_bergomi_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/european_puts/rough_bergomi_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_calls/rough_bergomi_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/forward_start_puts/rough_bergomi_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/gap_calls/rough_bergomi_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/gap_puts/rough_bergomi_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_calls/rough_bergomi_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/geometric_asian_puts/rough_bergomi_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/lookback_options/rough_bergomi_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/straddles/rough_bergomi_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_in_calls/rough_bergomi_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/up_and_out_calls/rough_bergomi_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/up_no_touches/rough_bergomi_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_bergomi/prices/up_one_touches/rough_bergomi_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_autocalls/rough_sabr_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/phoenix_memory_autocalls/rough_sabr_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/range_accruals/rough_sabr_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/straddles/rough_sabr_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_no_touches/rough_sabr_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/price_gradients/up_one_touches/rough_sabr_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/asian_calls/rough_sabr_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/asian_puts/rough_sabr_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_calls/rough_sabr_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/asset_or_nothing_puts/rough_sabr_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/cliquets/rough_sabr_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/digital_calls/rough_sabr_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/digital_puts/rough_sabr_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_calls/rough_sabr_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/double_knock_out_puts/rough_sabr_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/down_and_in_puts/rough_sabr_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/down_and_out_puts/rough_sabr_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/european_puts/rough_sabr_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_calls/rough_sabr_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/forward_start_puts/rough_sabr_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/gap_calls/rough_sabr_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/gap_puts/rough_sabr_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_calls/rough_sabr_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/geometric_asian_puts/rough_sabr_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/lookback_options/rough_sabr_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/straddles/rough_sabr_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/up_and_in_calls/rough_sabr_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/up_and_out_calls/rough_sabr_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/up_no_touches/rough_sabr_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_sabr/prices/up_one_touches/rough_sabr_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/lookback_options/rough_stein_stein_01__lookback_options_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_autocalls/rough_stein_stein_01__phoenix_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/phoenix_memory_autocalls/rough_stein_stein_01__phoenix_memory_autocalls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/range_accruals/rough_stein_stein_01__range_accruals_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/straddles/rough_stein_stein_01__straddles_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_no_touches/rough_stein_stein_01__up_no_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/price_gradients/up_one_touches/rough_stein_stein_01__up_one_touches_01__01_cartesian_shard00_price_gradient/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_calls/rough_stein_stein_01__asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/asian_puts/rough_stein_stein_01__asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_calls/rough_stein_stein_01__asset_or_nothing_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/asset_or_nothing_puts/rough_stein_stein_01__asset_or_nothing_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/cliquets/rough_stein_stein_01__cliquets_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_calls/rough_stein_stein_01__digital_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/digital_puts/rough_stein_stein_01__digital_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_calls/rough_stein_stein_01__double_knock_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/double_knock_out_puts/rough_stein_stein_01__double_knock_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_in_puts/rough_stein_stein_01__down_and_in_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/down_and_out_puts/rough_stein_stein_01__down_and_out_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/european_puts/rough_stein_stein_01__european_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_calls/rough_stein_stein_01__forward_start_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/forward_start_puts/rough_stein_stein_01__forward_start_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_calls/rough_stein_stein_01__gap_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/gap_puts/rough_stein_stein_01__gap_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_calls/rough_stein_stein_01__geometric_asian_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/geometric_asian_puts/rough_stein_stein_01__geometric_asian_puts_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/lookback_options/rough_stein_stein_01__lookback_options_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/straddles/rough_stein_stein_01__straddles_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_in_calls/rough_stein_stein_01__up_and_in_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/up_and_out_calls/rough_stein_stein_01__up_and_out_calls_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/up_no_touches/rough_stein_stein_01__up_no_touches_01__01_cartesian_shard00/generator.cpp
-    work/catalog/single_asset/equity/rough/rough_stein_stein/prices/up_one_touches/rough_stein_stein_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
+    catalog/single_asset/equity/rough/rough_stein_stein/prices/up_one_touches/rough_stein_stein_01__up_one_touches_01__01_cartesian_shard00/generator.cpp
 )

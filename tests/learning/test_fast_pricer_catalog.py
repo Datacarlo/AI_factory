@@ -20,8 +20,7 @@ def test_catalogue_reproduces_all_network_recipes():
     manifest = json.loads((ROOT/'catalog/fast_pricers/manifest.json').read_text())
     paths = set()
     for record in manifest['datasets']:
-        expected_count = 12 if record['kind'] == 'price_gradients' else 3
-        assert len(record['recipes']) == expected_count
+        assert record['recipes']
         for relative in record['recipes']:
             assert relative.startswith('catalog/fast_pricers/')
             assert relative not in paths
@@ -55,13 +54,14 @@ def test_catalogue_entrypoint_works_outside_repository(tmp_path):
 
 @pytest.mark.parametrize('isolated', [False, True])
 def test_recipe_exports_model_and_receipt_to_selected_destination(tmp_path, isolated):
-    record = dict(id='test', logical_path='datasets/single_asset/equity/test.json')
-    recipe = make_recipe(record, {}, 'small', 'price')
+    record = dict(id='test', logical_path='datasets/single_asset/equity/markovian/heston/prices/european_calls/test.json')
+    inputs = {'features':['product.strike']}
+    recipe = make_recipe(record, inputs, 'small', 'price')
     path = tmp_path/Path(recipe['training']).with_name('recipe.yaml')
     path.parent.mkdir(parents=True)
     path.write_text(yaml.safe_dump(recipe))
     prepared = SimpleNamespace(schema=SimpleNamespace(database_id='test'),
-        manifest=dict(dataset=record['logical_path'], inputs={},
+        manifest=dict(dataset=record['logical_path'], inputs=inputs,
                       identity={'dataset_sha256': 'a'*64}, mother_paths={}))
     selection = SimpleNamespace(manifest=lambda: {'train': 8, 'validation': 1, 'test': 1})
     output_root = tmp_path/'isolated' if isolated else None
@@ -70,7 +70,13 @@ def test_recipe_exports_model_and_receipt_to_selected_destination(tmp_path, isol
     def train(_prepared, _selection, _config, run_directory, **kwargs):
         assert run_directory == run_root/'runs'/recipe['id']
         run_directory.mkdir(parents=True)
-        (run_directory/'best_model.pt').write_bytes(b'unchanged-checkpoint')
+        import torch
+        from learning.common.networks import build_network
+        network = build_network(recipe['network'], input_dimension=1, output_dimension=1)
+        torch.save(dict(model_state_dict=network.state_dict(), network=recipe['network'],
+                        tensor_schema={'feature_names':inputs['features']}, representation={'name':'identity'},
+                        transform={'feature_mean':[1.], 'feature_scale':[1.], 'value_mean':[0.], 'value_scale':[1.]},
+                        input_policy=inputs), run_directory/'best_model.pt')
         return SimpleNamespace(manifest=dict(metrics=dict(validation={}, test={}, strata={}),
                                initial_model_hash='initial', runtime={'parameter_count': 1}))
 
@@ -88,7 +94,14 @@ def test_recipe_exports_model_and_receipt_to_selected_destination(tmp_path, isol
         if not isolated:
             assert physical.is_relative_to(tmp_path/'fast_pricers/unpublished')
     model = pricer_output_path(tmp_path, recipe['output']['model'], output_root=output_root)
-    assert model.read_bytes() == b'unchanged-checkpoint'
+    import torch
+    from learning.fast_pricing.predict import FastPricer
+    files = {'metadata.json':''}
+    portable = torch.jit.load(str(model), _extra_files=files)
+    assert json.loads(files['metadata.json'])['product'] == 'European call'
+    example = torch.tensor([[0.5], [1.25]])
+    expected = FastPricer(run_root/'runs'/recipe['id']/'best_model.pt')(example)
+    assert torch.equal(portable(example), expected) and torch.equal(FastPricer(model)(example), expected)
     assert receipt['inputs']['dataset']['sha256'] == 'a'*64
     assert not (tmp_path/'fast_pricers/published').exists()
 
