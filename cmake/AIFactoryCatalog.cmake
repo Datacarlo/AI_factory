@@ -184,12 +184,6 @@ function(ai_factory_catalog_generator_target output source)
             string(APPEND target "_${component}")
         endforeach()
         string(APPEND target "_${version}")
-    elseif(source MATCHES
-        "(catalog|work/catalog)/samples/equity/(markovian|rough)/([^/]+)/")
-        set(target "generate_${CMAKE_MATCH_3}_${recipe_id}")
-    elseif(source MATCHES
-        "(catalog|work/catalog)/samples/fixed_income/([^/]+)/")
-        set(target "generate_${CMAKE_MATCH_2}_${recipe_id}")
     else()
         set(target "generate_${recipe_id}")
     endif()

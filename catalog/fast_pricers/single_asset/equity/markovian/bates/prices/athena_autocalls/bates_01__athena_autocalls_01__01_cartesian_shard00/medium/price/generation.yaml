@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/bates/prices/athena_autocalls/bates_01__athena_autocalls_01__01_cartesian_shard00/medium/price/model.pt
-    sha256: 1c6c8ae620c8e949f9ece402d31d7fa5884f0a199c74c839bd36073ad1dc0255
+    sha256: 1c8246b6da9c65326e137eb7bd62afb8f189adb6912cb49bd7a5ea5b7f8bb2f7
   metrics:
     path: fast_pricers/single_asset/equity/markovian/bates/prices/athena_autocalls/bates_01__athena_autocalls_01__01_cartesian_shard00/medium/price/metrics.json
     sha256: 5ce90df39ae6e2811a519ae17edd9f5a539ed86fa413ac2dff098aa5ec900b2e

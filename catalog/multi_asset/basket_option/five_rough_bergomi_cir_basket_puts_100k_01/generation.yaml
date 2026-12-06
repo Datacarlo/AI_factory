@@ -27,7 +27,7 @@ inputs:
     sha256: ac7358175a9093c2c184447eabd27195f4171ded40ac6c71c545d66d3a560118
 output:
   path: datasets/multi_asset/basket_option/five_rough_bergomi_cir_basket_puts_100k_01.json
-  sha256: c16d5d6b6ee71f26829a8095c0b03d91eab6d70d5b8d740eb5a1640b3f138815
+  sha256: c1f3ce751429e66a1b36ea9b834f76f4911b092e6de32a533e5452a79eca1bda
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

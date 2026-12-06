@@ -27,7 +27,7 @@ inputs:
     sha256: f955d21aaa438ffc44349e678c21912eb9d7589b9090583dcbc7b68cb460f092
 output:
   path: datasets/multi_asset/best_of_option/five_sabr_cir_best_of_calls_100k_01.json
-  sha256: ce8a2040a387ab2151e18671503d97f12838317f4b8ca802d426e7dec9c8ad37
+  sha256: cabf240ff1114cdb4de2528b6ee879de79ab6430e23b089ac61ef40f339a4d45
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

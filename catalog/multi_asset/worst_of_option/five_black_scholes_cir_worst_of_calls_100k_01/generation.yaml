@@ -27,7 +27,7 @@ inputs:
     sha256: f4f0b68dfd1a8d14d96ee58d3ec092e747b8bdb3083c9dab9ba1384ee2727065
 output:
   path: datasets/multi_asset/worst_of_option/five_black_scholes_cir_worst_of_calls_100k_01.json
-  sha256: 6954caaf82392f520d942f9d2bbed956d8080c54a4588a23995dde1c14cb7f34
+  sha256: 8afc0999ca3ae250f871a05d95fd06bb97728eb56c6ef86889c095e1eebe35e6
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

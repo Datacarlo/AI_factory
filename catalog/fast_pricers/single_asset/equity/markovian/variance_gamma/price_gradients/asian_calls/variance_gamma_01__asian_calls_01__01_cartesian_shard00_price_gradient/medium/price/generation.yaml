@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/asian_calls/variance_gamma_01__asian_calls_01__01_cartesian_shard00_price_gradient/medium/price/model.pt
-    sha256: 72d596798fd7a3e7f321a37f689194f660742f7eae4b15fc5326836ab6bbf83e
+    sha256: 6a3ae28e1502cb882186b5dfeec4fa58c3b9b1504dd9eb4f1fba206b8f871ceb
   metrics:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/asian_calls/variance_gamma_01__asian_calls_01__01_cartesian_shard00_price_gradient/medium/price/metrics.json
     sha256: 00557f9e8ce41265ca284529fcb905f102b08d0fd69a883099acbf242fc6dafc

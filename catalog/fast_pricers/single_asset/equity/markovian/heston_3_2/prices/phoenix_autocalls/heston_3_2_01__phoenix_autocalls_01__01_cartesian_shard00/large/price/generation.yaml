@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/heston_3_2/prices/phoenix_autocalls/heston_3_2_01__phoenix_autocalls_01__01_cartesian_shard00/large/price/model.pt
-    sha256: 9c01a896ac9d8fa8e80ba002be2295fe1b01057f6f6a193c2c0da4993c7727bb
+    sha256: 464457ef78f0e5d9bec324f05f19374dc04b063dd7312afc2d2e074575055bb8
   metrics:
     path: fast_pricers/single_asset/equity/markovian/heston_3_2/prices/phoenix_autocalls/heston_3_2_01__phoenix_autocalls_01__01_cartesian_shard00/large/price/metrics.json
     sha256: 5b6aca1f7fb782d1ef00f0e8c0305cbdfb39206499f4cf32c17b44329774f9c7

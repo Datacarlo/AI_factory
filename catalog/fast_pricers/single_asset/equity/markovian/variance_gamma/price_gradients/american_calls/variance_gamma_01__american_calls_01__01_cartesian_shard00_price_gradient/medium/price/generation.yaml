@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/american_calls/variance_gamma_01__american_calls_01__01_cartesian_shard00_price_gradient/medium/price/model.pt
-    sha256: 258bbae7888139e66134d05da6771f71fff019d67560753e116db52e753a7b76
+    sha256: 6bc808e9b3863898db4cee7ba299cacb6d93ebac3fa7526fea30ec1c066d19b5
   metrics:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/american_calls/variance_gamma_01__american_calls_01__01_cartesian_shard00_price_gradient/medium/price/metrics.json
     sha256: 2c4c449e8615b0f77990536e4946728758ce042afe827ee37ea6374f7a241763

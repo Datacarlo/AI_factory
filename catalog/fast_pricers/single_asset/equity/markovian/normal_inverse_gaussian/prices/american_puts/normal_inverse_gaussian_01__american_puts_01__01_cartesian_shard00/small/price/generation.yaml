@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/normal_inverse_gaussian/prices/american_puts/normal_inverse_gaussian_01__american_puts_01__01_cartesian_shard00/small/price/model.pt
-    sha256: d35e2e638f6f1f0c3a2d2d915a41ae135c7035b526546bd88809f2d5137af471
+    sha256: 9cd8b0233456934d4d254507290ab55a2c4d072c3d4d9dfb4a9008f5945436d9
   metrics:
     path: fast_pricers/single_asset/equity/markovian/normal_inverse_gaussian/prices/american_puts/normal_inverse_gaussian_01__american_puts_01__01_cartesian_shard00/small/price/metrics.json
     sha256: 97fccb530a057f23c19954a4ebf95438d73bc1570be24c013e57c1f69abea8c4

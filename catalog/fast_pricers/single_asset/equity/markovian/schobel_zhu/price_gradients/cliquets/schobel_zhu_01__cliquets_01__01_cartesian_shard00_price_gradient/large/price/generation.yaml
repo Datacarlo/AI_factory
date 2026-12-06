@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/price_gradients/cliquets/schobel_zhu_01__cliquets_01__01_cartesian_shard00_price_gradient/large/price/model.pt
-    sha256: 62b6c229b2d07a5c682bb7706f04bcf934492660903fe6d0cca90567646454e8
+    sha256: 55d04529a6be4a2a2b4666ca57d2bc20cc9ed8c664c343a05461b250300e5173
   metrics:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/price_gradients/cliquets/schobel_zhu_01__cliquets_01__01_cartesian_shard00_price_gradient/large/price/metrics.json
     sha256: 836af5d634a51ba28ae5b4d94464fddab6ee867807204f5c0ca26a484bda0a2a

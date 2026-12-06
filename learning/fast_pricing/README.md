@@ -10,6 +10,20 @@ Each single-asset pricing dataset has a training campaign for three feedforward 
 | Medium | 4 | 128 | SiLU |
 | Large | 4 | 512 | SiLU |
 
+## Gradient noise filter
+
+Monte Carlo bumping estimates a sensitivity from a difference of simulated prices. When sampling noise is large relative to that sensitivity, its estimate gives an unreliable target for Sobolev training.
+
+For derivative $j$ on training row $i$, let $G_{ij}$ be the sensitivity estimate and $e_{ij}$ its Monte Carlo standard error. Compute one ratio over the full training split $I$:
+
+```math
+R_j = \frac{\sum_{i\in I} e_{ij}^2}{\sum_{i\in I} G_{ij}^2}.
+```
+
+Keep derivative $j$ when $R_j \le 0.04$. This allows an RMS standard error of up to 20% of the RMS sensitivity. Above the threshold, omit that derivative from the gradient loss on every row. The input and all price targets remain in training.
+
+If all training estimates for a derivative are zero, keep it only if all its standard errors are zero. Closed-form derivatives with no sampling error bypass the filter. [Filter implementation](supervision.py)
+
 ## Training pipeline
 
 | Setting | Catalogue configuration |
@@ -24,19 +38,15 @@ Paired price-only and Sobolev runs share their split and initialization. Price R
 
 ## Training objective
 
-For standardized inputs $x$ and price $y$, the network minimizes
+For a batch of $B$ rows with standardized inputs $x_i$ and prices $y_i$, the network minimizes
 
 ```math
-\mathcal L = \operatorname{MSE}(f(x), y)
-+ \frac{\lambda}{d}\sum_{j\in J}
-  \operatorname{mean}_i\!\left[
-    \left(\frac{\partial_j f(x_i)-g_{ij}}{a_j}\right)^2
-  \right].
+\mathcal{L} = \frac{1}{B}\sum_{i=1}^{B}\big(f(x_i)-y_i\big)^2
++ \frac{\lambda}{Bd}\sum_{i=1}^{B}\sum_{j\in J}
+  \left(\frac{\partial_j f(x_i)-g_{ij}}{a_j}\right)^2.
 ```
 
-With $\lambda=0$ only prices supervise the network. For positive $\lambda$, autodifferentiation supplies the predicted sensitivities. The targets $g_{ij}$ are in standardized units. Each scale $a_j$ is the training RMS of that sensitivity, subject to a floor.
-
-Of the $d$ eligible coordinates, $J$ contains the derivatives retained for supervision. For Monte Carlo labels the filter retains coordinate $j$ when the sum of squared standard errors divided by the sum of squared targets is at most 0.04 across training rows. Closed-form derivatives without sampling error remain eligible. The implementation specifies the RMS floor and zero-target convention. [Gradient scaling and filtering](supervision.py) · [Sobolev training](https://arxiv.org/abs/1706.04859) · [Differential machine learning](https://arxiv.org/abs/2005.02347)
+With $\lambda=0$ only prices supervise the network. For positive $\lambda$, autodifferentiation supplies the predicted sensitivities. The targets $g_{ij}$ are in standardized units. Each scale $a_j$ is the training RMS of that sensitivity, subject to a floor. The set $J$ contains the derivatives retained by the noise filter. The denominator $d$ counts eligible derivatives before filtering. [Gradient scaling](supervision.py) · [Sobolev training](https://arxiv.org/abs/1706.04859) · [Differential machine learning](https://arxiv.org/abs/2005.02347)
 
 | Product | Positive Sobolev weights $\lambda$ |
 | --- | --- |

@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/bates/price_gradients/double_knock_out_calls/bates_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_10/model.pt
-    sha256: bd5f083fa79575a602d00d205a2ee48eb54417795a369ce7ba2196212b133a24
+    sha256: ec11e9235f7e78a2d0fb68c262b7cbaef832d20a1e597ee3059de823334cb59c
   metrics:
     path: fast_pricers/single_asset/equity/markovian/bates/price_gradients/double_knock_out_calls/bates_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_10/metrics.json
     sha256: 086d7e97edeabb0e953afc4448262e2e64881a97e1a6a25ee89c6ab6db59b770

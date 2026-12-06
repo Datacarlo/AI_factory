@@ -251,8 +251,6 @@ class DatasetSpec:
             names = [component.rsplit("_", 1)[0] for component in components]
             version = self.dataset_id.split("__")[-1]
             return "generate_" + "_".join((*names, version))
-        if self.dataset_kind == "samples":
-            return f"generate_{self.model}_{self.dataset_id}"
         return f"generate_{self.dataset_id}"
 
 
@@ -1979,8 +1977,22 @@ validate_price_capability_graph(DATASET_SPECS, PRODUCT_BINDING_SPECS)
 RETIRED_CATALOG_MODELS = frozenset({"stein_stein"})
 
 
+# Public IID names changed after generation. Keep the original Philox reservations,
+# including the retired grouped samples, for numerical replay.
+_IID_SAMPLE_RENAMES = {}
+for _sample in DATASET_SPECS:
+    if _sample.dataset_kind != "samples" or _sample.dataset_id != "samples_02":
+        continue
+    _id = f"{_sample.model}_samples_01"
+    _path = str(PurePosixPath(_sample.generator_path).parents[1] / _id / "generator.cpp")
+    _IID_SAMPLE_RENAMES[_sample.generator_path] = replace(_sample, dataset_id=_id, generator_path=_path)
+    if _sample.generator_path in RNG_DOMAIN_BY_GENERATOR:
+        RNG_DOMAIN_BY_GENERATOR[_path] = replace(RNG_DOMAIN_BY_GENERATOR[_sample.generator_path],
+                                                 generator_path=_path)
+
+
 def _active_catalog_datasets(specs):
-    return tuple(spec for spec in specs
+    return tuple(_IID_SAMPLE_RENAMES.get(spec.generator_path, spec) for spec in specs
                  if spec.model not in RETIRED_CATALOG_MODELS
                  and not (spec.dataset_kind == "samples"
                           and (spec.model in RETIRED_SAMPLE_MODELS

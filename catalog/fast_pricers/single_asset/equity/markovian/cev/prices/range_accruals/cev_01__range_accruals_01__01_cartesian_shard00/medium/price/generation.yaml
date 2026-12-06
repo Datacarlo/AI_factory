@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/cev/prices/range_accruals/cev_01__range_accruals_01__01_cartesian_shard00/medium/price/model.pt
-    sha256: fe462f8c29fe5583fba698e79a3fb45fd4ee3fc1cb219770c59aa5685e554451
+    sha256: 0792351557f4e545f2cb5810bb2cfb63cf57140f7a363ae9554972c3dc348afa
   metrics:
     path: fast_pricers/single_asset/equity/markovian/cev/prices/range_accruals/cev_01__range_accruals_01__01_cartesian_shard00/medium/price/metrics.json
     sha256: 86bb2f03ad296e1a44db61324d6a4c85769dac07a9f1b9818f2b1e3d14aebdad

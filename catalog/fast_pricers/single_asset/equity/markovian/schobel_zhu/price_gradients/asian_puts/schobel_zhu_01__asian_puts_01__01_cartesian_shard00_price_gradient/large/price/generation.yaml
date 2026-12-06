@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/price_gradients/asian_puts/schobel_zhu_01__asian_puts_01__01_cartesian_shard00_price_gradient/large/price/model.pt
-    sha256: 3c0fe08b4a85528f3e81f077cdd748b15f94a66e8da7963cede8c616e946a7f3
+    sha256: ecaab55440bdfd9986139766e76c8d3e4771d8180137efc4ea8c8bca3c95b65c
   metrics:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/price_gradients/asian_puts/schobel_zhu_01__asian_puts_01__01_cartesian_shard00_price_gradient/large/price/metrics.json
     sha256: 2087d67953d1f131c4bf244d53855046d0810dc8d10bb9391b3fccaca3b45618

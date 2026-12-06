@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/normal_inverse_gaussian/prices/athena_autocalls/normal_inverse_gaussian_01__athena_autocalls_01__01_cartesian_shard00/small/price/model.pt
-    sha256: 0c32ea836f7f3c35ffa6928a8b857f2ea8b5059a311a1c12c787d8c1f027acc7
+    sha256: f6f730f95d936bb38612036806ebd715b042db3e3df375f1b9c292e88cf73ef4
   metrics:
     path: fast_pricers/single_asset/equity/markovian/normal_inverse_gaussian/prices/athena_autocalls/normal_inverse_gaussian_01__athena_autocalls_01__01_cartesian_shard00/small/price/metrics.json
     sha256: 8e2eefca374585b0cb6b7d6a349380a7006a88f06380b287f52279214b0e445f

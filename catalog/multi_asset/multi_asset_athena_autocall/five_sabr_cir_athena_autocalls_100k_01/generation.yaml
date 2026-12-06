@@ -27,7 +27,7 @@ inputs:
     sha256: f955d21aaa438ffc44349e678c21912eb9d7589b9090583dcbc7b68cb460f092
 output:
   path: datasets/multi_asset/multi_asset_athena_autocall/five_sabr_cir_athena_autocalls_100k_01.json
-  sha256: 896d3ec21a8a91ac399c7a537ff4f0b163d38350908d7bec287292f2947a029a
+  sha256: ef0cbd53a97143d43ffc7ccea7eac329d26bc083867929fd8220d70abf4eff1a
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

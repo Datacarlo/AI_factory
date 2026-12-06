@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/athena_autocalls/variance_gamma_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/medium/price/model.pt
-    sha256: 318265c0762aab5effee00072d0df4a8348a51aac04d5c812f3896e0e706a4cb
+    sha256: 32468bd90c89e8d7f3c6594efb388c92955d432e91d6698a0ec1a62b6c45817b
   metrics:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/athena_autocalls/variance_gamma_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/medium/price/metrics.json
     sha256: d0b5132946752821ef9d5f92acebe53430d91e786fdfab370b96da4527d24bd5

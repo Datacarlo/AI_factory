@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/bates/prices/range_accruals/bates_01__range_accruals_01__01_cartesian_shard00/large/price/model.pt
-    sha256: 772f48b67fc09d782c1db7449088eb6c967eab5844365d15a52b1a77a33b637c
+    sha256: c732897146e44cd0194df50ef9d49c00ca39c14c394945cdde7a2d7c82d4ede1
   metrics:
     path: fast_pricers/single_asset/equity/markovian/bates/prices/range_accruals/bates_01__range_accruals_01__01_cartesian_shard00/large/price/metrics.json
     sha256: ce138839de853151f94f5775cbc9f0f50c2d7032c8fc3e757d606eb4d1a5195c

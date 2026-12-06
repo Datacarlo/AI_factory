@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/normal_inverse_gaussian/prices/european_calls/normal_inverse_gaussian_01__european_calls_01__01_cartesian_shard00/medium/price/model.pt
-    sha256: 8474244a7500eed8caf5381b2ccbea9824b7cf0e601feacb4f0fc3c5c50e3b70
+    sha256: 8f9a8d8194d0b8b1ef8e05760643cde46a52eabe173fb0e6f01a0e5aa2533927
   metrics:
     path: fast_pricers/single_asset/equity/markovian/normal_inverse_gaussian/prices/european_calls/normal_inverse_gaussian_01__european_calls_01__01_cartesian_shard00/medium/price/metrics.json
     sha256: 78a34e9329a7048dc81368e9108c2b2b3e58e8c2d2c53958e0fc4bef10d1196a

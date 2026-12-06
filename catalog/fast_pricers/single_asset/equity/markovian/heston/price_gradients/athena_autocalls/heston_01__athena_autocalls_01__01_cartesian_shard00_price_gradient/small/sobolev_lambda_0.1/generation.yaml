@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/heston/price_gradients/athena_autocalls/heston_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.1/model.pt
-    sha256: 551837ac0dfc0b6aeef51de34c84ca8ba0ac7993294734d32cca8c3ae79f6827
+    sha256: 960ca8c6ffd3060809d5328209bfc3c1672d8372ed78524992284db4fa804c72
   metrics:
     path: fast_pricers/single_asset/equity/markovian/heston/price_gradients/athena_autocalls/heston_01__athena_autocalls_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.1/metrics.json
     sha256: b23319cbd9929290b50956d733f1ec2ac734fa67e49cc4749b46c6e166e94c6e

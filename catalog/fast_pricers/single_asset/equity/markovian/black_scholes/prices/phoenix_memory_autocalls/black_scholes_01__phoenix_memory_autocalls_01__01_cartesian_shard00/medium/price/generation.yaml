@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/black_scholes/prices/phoenix_memory_autocalls/black_scholes_01__phoenix_memory_autocalls_01__01_cartesian_shard00/medium/price/model.pt
-    sha256: 17cb1a93885532265b9b4e1a641bd6939fe1f408d58d3a7697d6c94bb3ece197
+    sha256: 4a0edb13dd1e93c00a73476f1069cfb309bfed8215863265933c9863f48806f4
   metrics:
     path: fast_pricers/single_asset/equity/markovian/black_scholes/prices/phoenix_memory_autocalls/black_scholes_01__phoenix_memory_autocalls_01__01_cartesian_shard00/medium/price/metrics.json
     sha256: c0a316395edab957f2224c351a2cfd048a30e2b81b1e95a01413534ab1821a40

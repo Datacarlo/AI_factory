@@ -27,7 +27,7 @@ inputs:
     sha256: f955d21aaa438ffc44349e678c21912eb9d7589b9090583dcbc7b68cb460f092
 output:
   path: datasets/multi_asset/worst_of_option/five_sabr_cir_worst_of_puts_100k_01.json
-  sha256: 5f1eada651ff9ceb734bc6191ced47bd4142d5f1e479738ade4ecf1dd02ae61d
+  sha256: a8b88319637891d5ab1bdce647c465c7fda876ca712a1f5168efea57ca0db516
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

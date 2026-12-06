@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/cev/prices/phoenix_autocalls/cev_01__phoenix_autocalls_01__01_cartesian_shard00/medium/price/model.pt
-    sha256: 2ffa07eda232e066789ef87a365d16e8a370776d96ef3168ba0e5968316ab5b1
+    sha256: aa48992fb8a1885a7de2ffba7e730bb18e27d1b5a40eabf799b5d874fb2960fc
   metrics:
     path: fast_pricers/single_asset/equity/markovian/cev/prices/phoenix_autocalls/cev_01__phoenix_autocalls_01__01_cartesian_shard00/medium/price/metrics.json
     sha256: 596510df3cef3cb661a0a9006fcff8a3975fb9f67ea5cbb6d30774e1c5510e41

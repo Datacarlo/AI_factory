@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/cev/prices/european_calls/cev_01__european_calls_01__01_cartesian_shard00/medium/price/model.pt
-    sha256: 29421f8b20a43ef12b9d20d02caae84fdac2573b3167c4d568b9ef111f49ae08
+    sha256: 2d83d444ec0a7d56b0a9199b0944eddafd75a51dbc7546fc4cfba572b6779129
   metrics:
     path: fast_pricers/single_asset/equity/markovian/cev/prices/european_calls/cev_01__european_calls_01__01_cartesian_shard00/medium/price/metrics.json
     sha256: 869bdcc3cb8ade2e9f04d42c3b6f5c5b302438d80ee1b3a085b8d0ac2ed2ab38

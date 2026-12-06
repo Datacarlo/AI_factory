@@ -1,5 +1,4 @@
 // Generated Log-modulated rough-Bergomi european-calls Volterra-FFT price recipe.
-#include "tools/datasets/european_implied_volatility.hpp"
 #include "model/equity/rough/log_modulated_rough_bergomi/product/european_option.cuh"
 #include "model/equity/rough/log_modulated_rough_bergomi/dataset.hpp"
 #include "model/equity/rough/log_modulated_rough_bergomi/volterra_fft_workspace.cuh"
@@ -9,7 +8,6 @@
 #include <cstddef>
 
 int main() {
-    ai_factory::workbench::datasets::include_european_iv_in_output = false;
     using namespace ai_factory::workbench;
     namespace model_binding = model::equity::log_modulated_rough_bergomi;
     namespace pricing = offline::pricing;

@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/merton/prices/range_accruals/merton_01__range_accruals_01__01_cartesian_shard00/medium/price/model.pt
-    sha256: 21b773ea56f2268c4653fef4881f09ba95d840844be1190a601ba7af23121d3a
+    sha256: 03070efea213728d0068945efea5ee564e7b131bff62008dc00b273f53c20c82
   metrics:
     path: fast_pricers/single_asset/equity/markovian/merton/prices/range_accruals/merton_01__range_accruals_01__01_cartesian_shard00/medium/price/metrics.json
     sha256: 7fa22c3687a46d8694dfd7ac30a936eca3dcb73767adb4ae142f528d85aec8d8

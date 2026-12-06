@@ -27,7 +27,7 @@ inputs:
     sha256: f4f0b68dfd1a8d14d96ee58d3ec092e747b8bdb3083c9dab9ba1384ee2727065
 output:
   path: datasets/multi_asset/multi_asset_athena_autocall/five_black_scholes_cir_athena_autocalls_100k_01.json
-  sha256: 0d86702b5ab095053ef84f62451ba8394a406da42e5be899a1873820be7a434e
+  sha256: 9375b06e83ac85d7cd84656368557da6dabee17232363c3eddd5fbd559e133ec
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

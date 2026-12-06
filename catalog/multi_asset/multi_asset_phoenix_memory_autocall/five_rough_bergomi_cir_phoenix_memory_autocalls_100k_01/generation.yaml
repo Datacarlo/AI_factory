@@ -27,7 +27,7 @@ inputs:
     sha256: ac7358175a9093c2c184447eabd27195f4171ded40ac6c71c545d66d3a560118
 output:
   path: datasets/multi_asset/multi_asset_phoenix_memory_autocall/five_rough_bergomi_cir_phoenix_memory_autocalls_100k_01.json
-  sha256: 4c5d5a8bda6d3c79e81bd939f598417f7196c581b642a4c31156d78fbed83412
+  sha256: 08e7ab0f5c853291bcb25a8b2e5aecf972ed576d956ffba7e584d47c3bd98a32
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

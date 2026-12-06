@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/bates/price_gradients/cliquets/bates_01__cliquets_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_10/model.pt
-    sha256: 234f1aa99bd0188955dd5d201f8fe8625a28b750cd110397f3c13b2752026f66
+    sha256: 1f7fe0223677d1f064af6b8e69739ea052bb07ba9efb3fbc08fdfa503626f8df
   metrics:
     path: fast_pricers/single_asset/equity/markovian/bates/price_gradients/cliquets/bates_01__cliquets_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_10/metrics.json
     sha256: c7f33d4628a7ec6f954c49d43e7fb45cbaa2eb644e6418d1b4debbf985e4955d

@@ -27,7 +27,7 @@ inputs:
     sha256: f4f0b68dfd1a8d14d96ee58d3ec092e747b8bdb3083c9dab9ba1384ee2727065
 output:
   path: datasets/multi_asset/basket_down_and_out_call/five_black_scholes_cir_basket_down_and_out_calls_100k_01.json
-  sha256: 7db3f5dee990dfe9696070f190ab3e566c530945c58d89e9d96edaa87392aaff
+  sha256: 1112c6c24c3f1f92e06871ce3b864c8f589826952f0e25f7237281e78caee0a7
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/black_scholes/price_gradients/digital_calls/black_scholes_01__digital_calls_01__01_cartesian_shard00_price_gradient/small/price/model.pt
-    sha256: f18c32c5db67d2cf236487eea39cd5e7c177324390398b1db552a94539e51bdb
+    sha256: e27738d8a1a2734ecfd415cf1d971d318d5e548a6fad38252cea071256e335eb
   metrics:
     path: fast_pricers/single_asset/equity/markovian/black_scholes/price_gradients/digital_calls/black_scholes_01__digital_calls_01__01_cartesian_shard00_price_gradient/small/price/metrics.json
     sha256: f86664b33151b30f80ed4e29b8e8d40269028ae15e19c3273efa72363a7eeb12

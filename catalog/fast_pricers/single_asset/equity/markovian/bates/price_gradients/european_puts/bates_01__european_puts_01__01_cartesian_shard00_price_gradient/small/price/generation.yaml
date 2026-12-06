@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/bates/price_gradients/european_puts/bates_01__european_puts_01__01_cartesian_shard00_price_gradient/small/price/model.pt
-    sha256: 03a264bbaf5642e4a0d7d888f7cb84b9bf082153618dbfafcf81c2998c9b6dd3
+    sha256: 9a04cbeeec1c36e8de2f938830e3527a3ff8e2b3c2bf2508e42c01cf24854c87
   metrics:
     path: fast_pricers/single_asset/equity/markovian/bates/price_gradients/european_puts/bates_01__european_puts_01__01_cartesian_shard00_price_gradient/small/price/metrics.json
     sha256: 8367653fcc1522b606c2d96b00315f812d2b644b48712804aca9947c23bb91f9

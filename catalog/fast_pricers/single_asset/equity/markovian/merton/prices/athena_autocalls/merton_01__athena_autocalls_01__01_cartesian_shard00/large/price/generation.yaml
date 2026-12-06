@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/merton/prices/athena_autocalls/merton_01__athena_autocalls_01__01_cartesian_shard00/large/price/model.pt
-    sha256: 06d1b2824a8afb609dcd4f6b922205cbd1ddfdf33e41493f27fa68c3fdaff41e
+    sha256: f0d082a848c55927643e8ae0b2472bac04f8d489d1154cc68db86c45bd52d7da
   metrics:
     path: fast_pricers/single_asset/equity/markovian/merton/prices/athena_autocalls/merton_01__athena_autocalls_01__01_cartesian_shard00/large/price/metrics.json
     sha256: 9d098de9a5534722da422ce5ec33eea7e1e3d86aa8a4113d89230c832058d869

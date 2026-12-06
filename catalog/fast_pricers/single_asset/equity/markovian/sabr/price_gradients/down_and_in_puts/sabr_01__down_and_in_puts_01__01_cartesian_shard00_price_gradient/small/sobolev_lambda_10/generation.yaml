@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/sabr/price_gradients/down_and_in_puts/sabr_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_10/model.pt
-    sha256: 4621e96eebb66c73544eb2f2e3f7599ee70786b3a43952dd00ca57d2b4a20164
+    sha256: 4a47681e832af12dd6a0b963e2bb7d8c0908185160f4cecf95da67be31945564
   metrics:
     path: fast_pricers/single_asset/equity/markovian/sabr/price_gradients/down_and_in_puts/sabr_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_10/metrics.json
     sha256: b92a4fcbe65e1644717de55a925e151035bb2e56254fb277219816b10d772fcc

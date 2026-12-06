@@ -27,7 +27,7 @@ inputs:
     sha256: f955d21aaa438ffc44349e678c21912eb9d7589b9090583dcbc7b68cb460f092
 output:
   path: datasets/multi_asset/basket_down_and_out_call/five_sabr_cir_basket_down_and_out_calls_100k_01.json
-  sha256: d10a2ac3adfe94f2d81c7b3b2d21deb0cd23a024a020262a7b3bfe0d04e51db3
+  sha256: ee466fdc96539f430ad80137eea7e8389dabf26f0c313be4a46a51db85be066e
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

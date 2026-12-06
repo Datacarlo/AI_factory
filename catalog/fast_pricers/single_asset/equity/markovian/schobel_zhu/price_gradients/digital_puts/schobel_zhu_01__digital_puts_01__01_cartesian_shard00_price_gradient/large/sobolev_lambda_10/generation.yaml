@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/price_gradients/digital_puts/schobel_zhu_01__digital_puts_01__01_cartesian_shard00_price_gradient/large/sobolev_lambda_10/model.pt
-    sha256: 7d63193d79d3028fde98a72ed993bd2aeef471a38015875c4fe2c5ff0f7b26de
+    sha256: 0f5b2ec0c13a21e5c3cb99e816a6dde0cb1fa82bb55fab6c0a54ee240e536803
   metrics:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/price_gradients/digital_puts/schobel_zhu_01__digital_puts_01__01_cartesian_shard00_price_gradient/large/sobolev_lambda_10/metrics.json
     sha256: 1c15bb3df689f067604028d87699f46e140518c49645a29c9ff9f61dedaf3407

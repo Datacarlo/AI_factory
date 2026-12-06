@@ -1,5 +1,4 @@
 // Generated Rough Stein-Stein european-calls Volterra-FFT price recipe.
-#include "tools/datasets/european_implied_volatility.hpp"
 #include "model/equity/rough/rough_stein_stein/product/european_option.cuh"
 #include "model/equity/rough/rough_stein_stein/dataset.hpp"
 #include "model/equity/rough/rough_stein_stein/volterra_fft_workspace.cuh"
@@ -9,7 +8,6 @@
 #include <cstddef>
 
 int main() {
-    ai_factory::workbench::datasets::include_european_iv_in_output = false;
     using namespace ai_factory::workbench;
     namespace model_binding = model::equity::rough_stein_stein;
     namespace pricing = offline::pricing;

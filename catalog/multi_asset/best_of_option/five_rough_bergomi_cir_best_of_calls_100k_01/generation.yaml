@@ -27,7 +27,7 @@ inputs:
     sha256: ac7358175a9093c2c184447eabd27195f4171ded40ac6c71c545d66d3a560118
 output:
   path: datasets/multi_asset/best_of_option/five_rough_bergomi_cir_best_of_calls_100k_01.json
-  sha256: a24797d2f0caf89b05aacf21e815997917c04e864ed012b4a5032fd9500d4b90
+  sha256: 72c635d8203ba4f5c5ff6b77bfcf3d6d8b991ef6e986187b36e5dc23ce91d1b7
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

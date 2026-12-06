@@ -27,7 +27,7 @@ inputs:
     sha256: e59c2a427b7fbe2162e7f5e3b6401ae72ae211dbe203488d2f7f1e2f07d62166
 output:
   path: datasets/multi_asset/basket_down_and_out_call/five_heston_cir_basket_down_and_out_calls_100k_01.json
-  sha256: 08f0f74368b1066da2283c221e73ab1bc7e9dda4d81d27970bb45d608cf881bc
+  sha256: 7b2c4ced79422da2167b31a8ad435fc844a2260d6452721d61b8046afcaa3bd5
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

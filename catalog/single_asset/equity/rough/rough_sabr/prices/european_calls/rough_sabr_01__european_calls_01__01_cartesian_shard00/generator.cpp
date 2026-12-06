@@ -1,5 +1,4 @@
 // Generated Rough-SABR european-calls Volterra-FFT price recipe.
-#include "tools/datasets/european_implied_volatility.hpp"
 #include "model/equity/rough/rough_sabr/product/european_option.cuh"
 #include "model/equity/rough/rough_sabr/dataset.hpp"
 #include "model/equity/rough/rough_sabr/volterra_fft_workspace.cuh"
@@ -9,7 +8,6 @@
 #include <cstddef>
 
 int main() {
-    ai_factory::workbench::datasets::include_european_iv_in_output = false;
     using namespace ai_factory::workbench;
     namespace model_binding = model::equity::rough_sabr;
     namespace pricing = offline::pricing;
