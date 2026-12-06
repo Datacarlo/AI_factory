@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/normal_inverse_gaussian/prices/range_accruals/normal_inverse_gaussian_01__range_accruals_01__01_cartesian_shard00/large/price/model.pt
-    sha256: e9289a5b0dd37a6c940b985b7b5f9b3fcb80fb0a1ed14354814751c93a207868
+    sha256: 3e1af915db7d7d9c693baede96e022693511bedbd4d138ec387b50930325aaca
   metrics:
     path: fast_pricers/single_asset/equity/markovian/normal_inverse_gaussian/prices/range_accruals/normal_inverse_gaussian_01__range_accruals_01__01_cartesian_shard00/large/price/metrics.json
     sha256: 45636ced1becf8bd9938a41aa20818f6be2263c0371dcf5143bd25ba61090001

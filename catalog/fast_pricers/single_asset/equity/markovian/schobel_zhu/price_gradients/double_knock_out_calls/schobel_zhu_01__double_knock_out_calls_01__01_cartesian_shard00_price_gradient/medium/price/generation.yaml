@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/price_gradients/double_knock_out_calls/schobel_zhu_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/medium/price/model.pt
-    sha256: bde2cb3360e9b71e47857d30fe6cffe0ca59ecda4e501f7fa6bd881103800b25
+    sha256: 5edb3ccdae5f6b6a5f5e4ce21c9e38518e29a3ed040ef3058615cb7617bc4470
   metrics:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/price_gradients/double_knock_out_calls/schobel_zhu_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/medium/price/metrics.json
     sha256: f421f6443aa3950a99abf9bf428fe692120b91bf5a8e7536147a0c0ceef77a98

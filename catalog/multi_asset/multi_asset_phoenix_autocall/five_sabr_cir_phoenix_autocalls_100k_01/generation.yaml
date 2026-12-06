@@ -27,7 +27,7 @@ inputs:
     sha256: f955d21aaa438ffc44349e678c21912eb9d7589b9090583dcbc7b68cb460f092
 output:
   path: datasets/multi_asset/multi_asset_phoenix_autocall/five_sabr_cir_phoenix_autocalls_100k_01.json
-  sha256: 5ccf279e9e64f502f8f65828376275c9692ba7bc84bdca164703091974f3e67c
+  sha256: 4ccb8dd1af8688ed0edc14e06d8e41afdb9a8295eb8ccf533f4f042d2970bfa2
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

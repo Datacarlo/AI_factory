@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/black_scholes/price_gradients/asian_puts/black_scholes_01__asian_puts_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_1/model.pt
-    sha256: ed2360735c479659c0c317d9537fd966b0a27015cbdcec6f8931dcce45d3f575
+    sha256: e9fe4d219792b49891ba0d7cc718a0d9884ccc234a13b96aeb98e7a3a547197a
   metrics:
     path: fast_pricers/single_asset/equity/markovian/black_scholes/price_gradients/asian_puts/black_scholes_01__asian_puts_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_1/metrics.json
     sha256: 17cccbab1340c94205da5f16d4296a672cc9e9e67ce6d02619294b8a0954341e

@@ -27,7 +27,7 @@ inputs:
     sha256: e59c2a427b7fbe2162e7f5e3b6401ae72ae211dbe203488d2f7f1e2f07d62166
 output:
   path: datasets/multi_asset/basket_option/five_heston_cir_basket_puts_100k_01.json
-  sha256: 965962af477335c7419d677d4fc27b09073277b73b131c10bdc51b8211a0612e
+  sha256: 2bd0e2011c65b3cc57c0920251a9e0d93dab9c8e58b2839f8fb5917d7e2e6ab9
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

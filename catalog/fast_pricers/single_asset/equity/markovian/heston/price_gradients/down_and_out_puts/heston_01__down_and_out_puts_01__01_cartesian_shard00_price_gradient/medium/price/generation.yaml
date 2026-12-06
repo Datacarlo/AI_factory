@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/heston/price_gradients/down_and_out_puts/heston_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/medium/price/model.pt
-    sha256: 3f27c419dd3575bb513f1ed77d8025a01f2f5db0f90150adaa9360d483a998aa
+    sha256: 4a2d0dcc04a19df46b1920aeb04557456433633bafffadc92aa6ea7f2e878693
   metrics:
     path: fast_pricers/single_asset/equity/markovian/heston/price_gradients/down_and_out_puts/heston_01__down_and_out_puts_01__01_cartesian_shard00_price_gradient/medium/price/metrics.json
     sha256: be0d6462c9d13fc7bcff8fd4f07ad69f14b6a7cd59d9bf754699d241e6e902c4

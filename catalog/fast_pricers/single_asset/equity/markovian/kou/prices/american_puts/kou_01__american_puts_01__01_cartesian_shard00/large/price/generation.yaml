@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/kou/prices/american_puts/kou_01__american_puts_01__01_cartesian_shard00/large/price/model.pt
-    sha256: 48a068257f9f42d6fe0a004e58bc84f70c956206a14fbe3220c3cdb071d46178
+    sha256: 70797a0e91061c6353c51f83084c1d0074c5e5e6bc2b690962c97d5c060a3c8e
   metrics:
     path: fast_pricers/single_asset/equity/markovian/kou/prices/american_puts/kou_01__american_puts_01__01_cartesian_shard00/large/price/metrics.json
     sha256: 28187216790dfb80f36c15b3bb88c69b2d0a0fe2def120ae68b50b74528130bb

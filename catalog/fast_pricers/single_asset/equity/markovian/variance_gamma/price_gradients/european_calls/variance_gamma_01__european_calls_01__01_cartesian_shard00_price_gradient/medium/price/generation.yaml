@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/european_calls/variance_gamma_01__european_calls_01__01_cartesian_shard00_price_gradient/medium/price/model.pt
-    sha256: d615d1d4ea9034caa260497db38422d4a5c1c4bbd02f7a1b36e36ee9767a9d05
+    sha256: 379481dad12d1451163546825ed999feeaee9a0ed475612ec30f725998b2dd88
   metrics:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/european_calls/variance_gamma_01__european_calls_01__01_cartesian_shard00_price_gradient/medium/price/metrics.json
     sha256: 53004ccb9a58df594cb9f3118434d58cdec8abc003ee24be0036b58b9f4c8cb4

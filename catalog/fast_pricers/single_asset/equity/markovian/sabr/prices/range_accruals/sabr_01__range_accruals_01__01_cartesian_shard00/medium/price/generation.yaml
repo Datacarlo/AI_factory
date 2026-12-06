@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/sabr/prices/range_accruals/sabr_01__range_accruals_01__01_cartesian_shard00/medium/price/model.pt
-    sha256: d7e69e461739a4dcbed7a5d161c3d5d2bd2996132beb4ba5a2e540f484b8a608
+    sha256: 0ceb93e4cb3f438b7727bf69745b46def2ce61c5eea8fbe594e8f6cdd8c148be
   metrics:
     path: fast_pricers/single_asset/equity/markovian/sabr/prices/range_accruals/sabr_01__range_accruals_01__01_cartesian_shard00/medium/price/metrics.json
     sha256: cd8f7e5172c1ff6416555f797d3e26adf5ad4f777b1f4ea226fd8f5f8fb0e1bd

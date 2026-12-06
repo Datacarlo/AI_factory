@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/black_scholes/price_gradients/cliquets/black_scholes_01__cliquets_01__01_cartesian_shard00_price_gradient/medium/price/model.pt
-    sha256: 72e736717d6a91d391c6556d94a9b7e4d662afd3245c27a51bd8a837ba5f0a29
+    sha256: cf700e77d26bf3ea2153e492ca758cc82c80cb0af8fd28d38ffa780617ed299c
   metrics:
     path: fast_pricers/single_asset/equity/markovian/black_scholes/price_gradients/cliquets/black_scholes_01__cliquets_01__01_cartesian_shard00_price_gradient/medium/price/metrics.json
     sha256: a6a152c19ccc914f1ee2984b77372daee0fbab87469f0aa2aa2862c9ed36c2a0

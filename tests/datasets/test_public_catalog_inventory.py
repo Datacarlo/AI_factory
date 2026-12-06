@@ -31,12 +31,15 @@ class PublicCatalogInventoryTest(unittest.TestCase):
         manifest = json.loads((ROOT / "catalog/manifest.json").read_text())
         samples = [row for row in manifest['datasets'] if row['kind'] == 'samples']
         self.assertTrue(samples)
+        self.assertEqual(len(samples), len({row["id"] for row in samples}))
         for row in samples:
             recipe = yaml.safe_load((ROOT / row['catalogPath'] / 'recipe.yaml').read_text())
             self.assertEqual(recipe['shape']['paths_per_parameter'], 1)
             self.assertEqual(recipe['shape']['parameter_count'], 3_000_000)
-            self.assertEqual(row['id'], 'samples_02')
-        self.assertFalse(list((ROOT / 'catalog/samples').rglob('samples_01')))
+            expected = recipe['model'] + '_samples_01'
+            self.assertEqual(row['id'], expected)
+            self.assertEqual(recipe['dataset_id'], expected)
+            self.assertEqual(Path(row['output']).stem, expected)
 
     def test_bermudan_gradients_declare_their_replay_variant(self):
         manifest = json.loads((ROOT / "catalog/manifest.json").read_text())

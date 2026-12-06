@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/heston_3_2/prices/range_accruals/heston_3_2_01__range_accruals_01__01_cartesian_shard00/large/price/model.pt
-    sha256: f45226674b4543bda31c639606576f56d367856877dc639401637917d4c75e97
+    sha256: cac2cbf781ab8f8791825c99b524a2320efe0035f07fb8cdc930910087ecb608
   metrics:
     path: fast_pricers/single_asset/equity/markovian/heston_3_2/prices/range_accruals/heston_3_2_01__range_accruals_01__01_cartesian_shard00/large/price/metrics.json
     sha256: c3345e9329f59e46734e03686a09741443b45c8cba19c5e7fd960bbe0d54b5fa

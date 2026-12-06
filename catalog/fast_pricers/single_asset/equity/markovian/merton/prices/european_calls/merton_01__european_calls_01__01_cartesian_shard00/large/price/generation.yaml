@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/merton/prices/european_calls/merton_01__european_calls_01__01_cartesian_shard00/large/price/model.pt
-    sha256: bd5a4ee37ad2315fb6bbeb254480d83c41889df326f37a1a70fda6bc22548db1
+    sha256: ea7a1ef6dcfae52a7f8dec27755a144e55bb006a8b192304781d99a0d637dc04
   metrics:
     path: fast_pricers/single_asset/equity/markovian/merton/prices/european_calls/merton_01__european_calls_01__01_cartesian_shard00/large/price/metrics.json
     sha256: ce4ed9fa398554994cfefee56e81cdc39ce54a316f6e788bf7d580f72652f318

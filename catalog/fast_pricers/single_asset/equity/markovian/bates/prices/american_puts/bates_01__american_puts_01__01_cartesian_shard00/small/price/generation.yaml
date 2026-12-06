@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/bates/prices/american_puts/bates_01__american_puts_01__01_cartesian_shard00/small/price/model.pt
-    sha256: b94d62512bd40cb2615afb841a18b2bdadebf63bfa8af38ae2e4f884c5b7050b
+    sha256: 3d6563465aa5cc3e6b1d7278015968b2b80078c1f687c394fc3fadaebcf81a42
   metrics:
     path: fast_pricers/single_asset/equity/markovian/bates/prices/american_puts/bates_01__american_puts_01__01_cartesian_shard00/small/price/metrics.json
     sha256: ef27bff89ada2118edec2897790bc849568d9337c7705f2ea2213a7110452ef4

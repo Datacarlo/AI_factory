@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/sabr/price_gradients/asset_or_nothing_calls/sabr_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/large/price/model.pt
-    sha256: ed18d64fcc8990428e7bdfa8d36d76d68e912c15ced0ec184ea5276fe08ac428
+    sha256: 3d0ce9d68768f9af787eca75ab263f8d80e309b34298ed2917f09e5d53fc8786
   metrics:
     path: fast_pricers/single_asset/equity/markovian/sabr/price_gradients/asset_or_nothing_calls/sabr_01__asset_or_nothing_calls_01__01_cartesian_shard00_price_gradient/large/price/metrics.json
     sha256: 7f58758f55e9c7c98c883263492583f03b6a54e945b4cd97ec7d07013e185ddb

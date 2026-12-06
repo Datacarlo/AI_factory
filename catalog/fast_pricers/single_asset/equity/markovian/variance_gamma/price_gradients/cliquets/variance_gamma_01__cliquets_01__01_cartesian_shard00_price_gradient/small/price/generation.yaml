@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/cliquets/variance_gamma_01__cliquets_01__01_cartesian_shard00_price_gradient/small/price/model.pt
-    sha256: 4372519aecb1842c9657214a43d3904288a18a041527013ca2ec5f71d1a85686
+    sha256: a41b8d0cb0eb2eb78a06a3ba8d15789b2ca51881c0e77847de49269dbeaa47cc
   metrics:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/cliquets/variance_gamma_01__cliquets_01__01_cartesian_shard00_price_gradient/small/price/metrics.json
     sha256: 7101a1e72b8c258c63f71654211e3ed15ea5484532ce1f109457c842f94e4ee3

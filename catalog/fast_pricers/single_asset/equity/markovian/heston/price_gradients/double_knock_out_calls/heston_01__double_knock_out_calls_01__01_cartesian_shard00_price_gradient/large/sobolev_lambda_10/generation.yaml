@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/heston/price_gradients/double_knock_out_calls/heston_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/large/sobolev_lambda_10/model.pt
-    sha256: 328f76384465d062aaae15f3c5947fea7a1dc35a8f4aa1cdcaafd4af7ae175e4
+    sha256: ec2d316bbbd32c8b038255ad67654d8d941212ca2e0ad8ad336143837437a369
   metrics:
     path: fast_pricers/single_asset/equity/markovian/heston/price_gradients/double_knock_out_calls/heston_01__double_knock_out_calls_01__01_cartesian_shard00_price_gradient/large/sobolev_lambda_10/metrics.json
     sha256: 9fbf7d33f39a2b6e965425c338170b73962bb59a9a023151757189065693e096

@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/heston/prices/european_calls/heston_01__european_calls_01__01_cartesian_shard00/large/price/model.pt
-    sha256: 3045fcecab8b2a52ae3c5616fb3e42e04635a36e91352fce78c8059b5ee09369
+    sha256: 3ab8a26d269b07bed5bfe93ca20709ffe89a1c0480c508574c2e7fb8be8266a1
   metrics:
     path: fast_pricers/single_asset/equity/markovian/heston/prices/european_calls/heston_01__european_calls_01__01_cartesian_shard00/large/price/metrics.json
     sha256: 32f22fbfc950d2ebe1414ffa38a567a725af2b3f3e8e6c4740debc29a93b5e60

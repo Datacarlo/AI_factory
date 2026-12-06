@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/black_scholes/price_gradients/gap_puts/black_scholes_01__gap_puts_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_10/model.pt
-    sha256: 3b1d2dde12a56e8bacc597edc9e5b5c7f2c4fbf395fd32630da4da59da0da1db
+    sha256: 0a035f254a1310910665ceb9ea99a8a52d90a69ccd52d68dde86bd8a8a887265
   metrics:
     path: fast_pricers/single_asset/equity/markovian/black_scholes/price_gradients/gap_puts/black_scholes_01__gap_puts_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_10/metrics.json
     sha256: 34924e864a76eb1131c637e1a66656075bbdf99051d999bb49cd5cf8fe7f7fee

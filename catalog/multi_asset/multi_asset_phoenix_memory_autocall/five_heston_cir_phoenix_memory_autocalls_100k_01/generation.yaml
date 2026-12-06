@@ -27,7 +27,7 @@ inputs:
     sha256: e59c2a427b7fbe2162e7f5e3b6401ae72ae211dbe203488d2f7f1e2f07d62166
 output:
   path: datasets/multi_asset/multi_asset_phoenix_memory_autocall/five_heston_cir_phoenix_memory_autocalls_100k_01.json
-  sha256: 41b1274896bdd2a380785df48c57043a43ab4a7840e00b36c8a5731529e5a953
+  sha256: ad43a46c086d78e95f45e9d5bbbed498c5b3037c9cf447727502d799faacdea2
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

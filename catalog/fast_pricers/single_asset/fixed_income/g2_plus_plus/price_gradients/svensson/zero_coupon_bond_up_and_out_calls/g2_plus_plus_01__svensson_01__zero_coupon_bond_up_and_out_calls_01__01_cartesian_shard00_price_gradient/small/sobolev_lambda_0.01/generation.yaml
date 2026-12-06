@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json
+    sha256: 25ec027c8c8be6550292591f23c0ce19802c49533060f62d67640abd92ab7df6
+  model:
+    path: datasets/parameters/model/fixed_income/g2_plus_plus/parameters/g2_plus_plus_01.json
+    sha256: b42de4237ad138de56bd90bb24147cbb4c89c9eee08b1adcf48eec23a5268c4c
+  product:
+    path: datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01_shard00.json
+    sha256: fbeeea92599e8caff689818fe8770e9b496fd6d2fc6d32bc670956dabe3f3b84
+  curve:
+    path: datasets/parameters/curve/svensson/svensson_01.json
+    sha256: c21299e6ea6e15703d33d2dbc1fe803b359043ff8a2590f69772af796646ce77
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.01/model.pt
+    sha256: 2d31fbad88de20e56fa5a3b84e5e2eb2395e18166d21af5cda6dea6649be8853
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/g2_plus_plus/price_gradients/svensson/zero_coupon_bond_up_and_out_calls/g2_plus_plus_01__svensson_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.01/metrics.json
+    sha256: 1c0585813b84e38671446ef05606f866dc55efa9ff333bb3f143c7c769f4c28f
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

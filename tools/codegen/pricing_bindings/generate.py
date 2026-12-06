@@ -450,31 +450,18 @@ def _render_sample_generation_header(model: SampleModelSpec) -> str:
     )
 
 
-def _render_sample_recipe_source(
-    model: SampleModelSpec,
-    recipe_index: int,
-) -> str:
-    # Keep the existing IID identity and RNG domains; grouped sampling remains
-    # available through the common launchers but is not a public dataset recipe.
-    if recipe_index != 2:
-        raise ValueError("The public sample catalogue contains only the IID recipe")
-    parameter_count, paths_per_parameter = "3'000'000U", "1U"
-    sample_kind = "unconditional"
-    recipe_path = (
-        f"catalog/samples/{model.source_folder}/"
-        f"samples_{recipe_index:02d}/generator.cpp"
-    )
-    domain = resolve_rng_domain(recipe_path)
+def _render_sample_recipe_source(model: SampleModelSpec, dataset) -> str:
+    domain = resolve_rng_domain(dataset)
     return _render_dollar_template(
         "sampling/catalog/generator.cpp.tpl",
         {
             "display": model.display,
-            "sample_kind": sample_kind,
+            "sample_kind": "unconditional",
             "source_folder": model.source_folder,
             "model_name": model.name,
-            "database_id": f"samples_{recipe_index:02d}",
-            "parameter_count": parameter_count,
-            "paths_per_parameter": paths_per_parameter,
+            "database_id": dataset.dataset_id,
+            "parameter_count": "3'000'000U",
+            "paths_per_parameter": "1U",
             "parameter_seed": str(domain.seed("parameters")),
             "schedule_seed": str(domain.seed("schedule")),
             "dynamics_seed": str(domain.seed("dynamics")),
@@ -484,7 +471,6 @@ def _render_sample_recipe_source(
 
 def _sample_recipe_metadata(
     model: SampleModelSpec,
-    recipe_index: int,
     dataset,
 ) -> dict:
     parameter_count, paths_per_parameter = 3_000_000, 1
@@ -597,31 +583,15 @@ def generate_samples(output_root: Path) -> list[Path]:
         generated.append(helper)
         if model.name in RETIRED_CATALOG_MODELS:
             continue
-        for recipe_index in (2,):
-            recipe = (
-                output_root / layout_relative(
-                    f"catalog/samples/{model.source_folder}/"
-                    f"samples_{recipe_index:02d}/generator.cpp"
-                )
-            )
-            recipe.parent.mkdir(parents=True, exist_ok=True)
-            _write_generated(recipe, _render_sample_recipe_source(model, recipe_index))
-            generated.append(recipe)
-            dataset = next(
-                item for item in AVAILABLE_DATASET_SPECS
-                if item.dataset_kind == "samples"
-                and item.model == model.name
-                and item.dataset_id == f"samples_{recipe_index:02d}"
-            )
-            metadata_path = recipe.with_name("recipe.yaml")
-            _write_generated(
-                metadata_path,
-                yaml.safe_dump(
-                    _sample_recipe_metadata(model, recipe_index, dataset),
-                    sort_keys=False, allow_unicode=True,
-                ),
-            )
-            generated.append(metadata_path)
+        dataset = next(item for item in AVAILABLE_DATASET_SPECS
+                       if item.dataset_kind == "samples" and item.model == model.name)
+        recipe = output_root / layout_relative(dataset.generator_path)
+        recipe.parent.mkdir(parents=True, exist_ok=True)
+        _write_generated(recipe, _render_sample_recipe_source(model, dataset))
+        metadata_path = recipe.with_name("recipe.yaml")
+        _write_generated(metadata_path, yaml.safe_dump(
+            _sample_recipe_metadata(model, dataset), sort_keys=False, allow_unicode=True))
+        generated.extend((recipe, metadata_path))
     return generated
 
 

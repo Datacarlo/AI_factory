@@ -18,7 +18,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.fixture
 def tiny(tmp_path):
-    recipe=make_recipe('cir','samples_02')
+    recipe=make_recipe('cir','cir_samples_01')
     recipe['reference'].update(groups_per_split=2,paths_per_condition=16)
     recipe['network'].update(hidden_sizes=[8],embedding_size=4,latent_dimension=2)
     recipe['training_options'].update(epochs=1,minimum_epochs=0,batch_size=4,critic_steps=1,device='cpu')
@@ -28,7 +28,7 @@ def tiny(tmp_path):
     dataset.parent.mkdir(parents=True)
     rows=[dict(id=i,parameters=dict(mean_reversion=0.5+i/10,long_term_mean=.04,
           volatility=.1,initial_state=.03),maturity_days=126,values={'state':.02+i*.001}) for i in range(8)]
-    header={'database_id':'samples_02','model_family':'CIR','row_count':8,'time_convention':{'days_per_year':252}}
+    header={'database_id':'cir_samples_01','model_family':'CIR','row_count':8,'time_convention':{'days_per_year':252}}
     prefix=json.dumps(header,indent=2)[:-2]
     dataset.write_text(prefix+',\n  "results": [\n'+',\n'.join(json.dumps(r) for r in rows)+'\n]\n}\n')
     write_yaml(dataset.with_suffix('.recipe.yaml'),{'shape':{'parameter_count':8,'paths_per_parameter':1,'row_order':'parameter-major, then path-major'}})
@@ -98,7 +98,7 @@ def test_catalogue_entrypoints_and_dataset_scanner(tmp_path):
         assert path.with_name('training.py').read_text()==ENTRYPOINT
         assert ROOT/recipe['training']==path.with_name('training.py')
         assert 'work/' not in path.read_text()
-        assert recipe['dataset']['id']=='samples_02'
+        assert recipe['dataset']['id']==recipe['model']+'_samples_01'
         assert recipe['data']['training_rows']=='all'
         assert recipe['reference']['selection']=='stored_in_archive'
         assert 'conditions_dataset' not in recipe['reference']
@@ -118,7 +118,7 @@ def test_collection_rejects_invalid_output_paths(tmp_path,bad):
 @pytest.mark.parametrize('model',['vasicek','g2'])
 def test_signed_and_joint_observables_use_same_training_engine(tmp_path,model):
     spec=MODELS[model]
-    recipe=make_recipe(model,'samples_02')
+    recipe=make_recipe(model,model+'_samples_01')
     assert recipe['observable']['transform']=={'name':'identity'}
     recipe['reference'].update(groups_per_split=2,paths_per_condition=16)
     recipe['network'].update(hidden_sizes=[8],embedding_size=4,latent_dimension=2)
@@ -128,7 +128,7 @@ def test_signed_and_joint_observables_use_same_training_engine(tmp_path,model):
     dataset.parent.mkdir(parents=True)
     rows=[dict(id=i,parameters={name:(i+1)*.1 for name in spec.conditions[:-1]},
                maturity_days=126,values={name:(i-4)*.01 for name in spec.observables}) for i in range(8)]
-    header=dict(database_id='samples_02',model_family=model,row_count=8,time_convention={'days_per_year':252})
+    header=dict(database_id=model+'_samples_01',model_family=model,row_count=8,time_convention={'days_per_year':252})
     dataset.write_text(json.dumps(header,indent=2)[:-2]+',\n  "results": [\n'+',\n'.join(json.dumps(r) for r in rows)+'\n]\n}\n')
     write_yaml(dataset.with_suffix('.recipe.yaml'),{'shape':{'parameter_count':8,'paths_per_parameter':1,'row_order':'parameter-major, then path-major'}})
     c=np.array([[10+i]* (len(spec.conditions)-1)+[.5] for i in range(4)],np.float32)
@@ -152,7 +152,7 @@ def test_signed_and_joint_observables_use_same_training_engine(tmp_path,model):
 
 def test_varying_spot_is_an_input_and_curve_models_are_excluded():
     for name in ('cev','sabr','rough_sabr'):
-        recipe=make_recipe(name,'samples_02')
+        recipe=make_recipe(name,name+'_samples_01')
         assert 'spot' in recipe['inputs']['conditions']
         assert 'spot' not in recipe['inputs']['fixed']
     assert not {'hull_white','cir_plus_plus','g2_plus_plus'} & MODELS.keys()

@@ -27,7 +27,7 @@ inputs:
     sha256: f4f0b68dfd1a8d14d96ee58d3ec092e747b8bdb3083c9dab9ba1384ee2727065
 output:
   path: datasets/multi_asset/multi_asset_phoenix_autocall/five_black_scholes_cir_phoenix_autocalls_100k_01.json
-  sha256: df935be5a609f79f0cf73086aea15c87d682103e545dfb79127e3eb9b30a4788
+  sha256: f3e5130d07b9ed226ef6efa1ea89aa46ca960b7c6348c26888b58f42e1325f28
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

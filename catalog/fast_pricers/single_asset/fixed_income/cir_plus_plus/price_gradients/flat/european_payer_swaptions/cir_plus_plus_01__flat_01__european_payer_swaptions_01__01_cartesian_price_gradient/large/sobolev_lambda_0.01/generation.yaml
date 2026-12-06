@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/european_payer_swaptions/cir_plus_plus_01__flat_01__european_payer_swaptions_01__01_cartesian_price_gradient.json
+    sha256: 4396b2ef7067feb3b61355091039db8d982a7cc0a344be8ca702522daec4df84
+  model:
+    path: datasets/parameters/model/fixed_income/cir_plus_plus/parameters/cir_plus_plus_01.json
+    sha256: 8e2ada31859181a84aeb5110c7ac5c2b1c3372fccfa2f1d95c0b8ac27893fea1
+  product:
+    path: datasets/parameters/product/european_swaption/european_swaptions_01.json
+    sha256: 0de50c9917de3dda6dc48a8f173e6b3ad815cbc2fc3450e929262d1cc405fab5
+  curve:
+    path: datasets/parameters/curve/flat/flat_01.json
+    sha256: c4c27cbf9a57ef2b1bfcb9ccabbdd1b22d95946a4ca1413e40e31b04de237d7c
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/european_payer_swaptions/cir_plus_plus_01__flat_01__european_payer_swaptions_01__01_cartesian_price_gradient/large/sobolev_lambda_0.01/model.pt
+    sha256: 14834a937d27acde254f194ed75b2260b72df2279da734b7559d1dd757eac371
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/cir_plus_plus/price_gradients/flat/european_payer_swaptions/cir_plus_plus_01__flat_01__european_payer_swaptions_01__01_cartesian_price_gradient/large/sobolev_lambda_0.01/metrics.json
+    sha256: 0cc3c2d1d97733ba9078457e8427d0a8f7f3a49f2e8de7ef3862d04288871692
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

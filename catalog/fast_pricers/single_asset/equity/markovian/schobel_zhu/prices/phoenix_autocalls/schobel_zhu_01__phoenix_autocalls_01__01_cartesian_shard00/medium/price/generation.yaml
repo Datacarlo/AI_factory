@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/prices/phoenix_autocalls/schobel_zhu_01__phoenix_autocalls_01__01_cartesian_shard00/medium/price/model.pt
-    sha256: 06cc50c412f9ce2ec9fd58fa540833954c643593929b1bc62448ff2d7f2022ee
+    sha256: cf001592dd9523aee83ac614073dbbd328cf7c28fe398227c2f7b31803fa863d
   metrics:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/prices/phoenix_autocalls/schobel_zhu_01__phoenix_autocalls_01__01_cartesian_shard00/medium/price/metrics.json
     sha256: 0b26f70f28e2bd83f7c3e72bafa510fdfe19462c90f081fbcb7e7b3caa7131f0

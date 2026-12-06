@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/heston/price_gradients/geometric_asian_puts/heston_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.1/model.pt
-    sha256: ec96588bdb8b367d61518735412cdf8bf57baee6bfa6b5bc0af575408c5fd728
+    sha256: 12f5d7872f4cd1d37b68ae6d36238e647d345818267941995a9c0a9b0174b1bb
   metrics:
     path: fast_pricers/single_asset/equity/markovian/heston/price_gradients/geometric_asian_puts/heston_01__geometric_asian_puts_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.1/metrics.json
     sha256: 16214280c7b8c42d8210ecf990e142f0f9baa6bf79085be480ba7d0c1afb1ece

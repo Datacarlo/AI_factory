@@ -27,7 +27,7 @@ inputs:
     sha256: ac7358175a9093c2c184447eabd27195f4171ded40ac6c71c545d66d3a560118
 output:
   path: datasets/multi_asset/basket_down_and_out_call/five_rough_bergomi_cir_basket_down_and_out_calls_100k_01.json
-  sha256: 0cbf2b61062a9f160f19949df74c0a5925c89cdc12be083b4f8601b5f603828f
+  sha256: cb5536d545beeb95a45d48542494444da892c0e5ff264fb1517e89740e210a04
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/g2/price_gradients/european_payer_swaptions/g2_01__european_payer_swaptions_01__01_cartesian_shard00_price_gradient.json
+    sha256: 276114db0c5cac47f3243617d233126d9670ea3d3e7fb37e0586393ef396f55a
+  model:
+    path: datasets/parameters/model/fixed_income/g2/parameters/g2_01.json
+    sha256: 29f92b1b939b4119934602c3b1c5e0ac6d3554bbd2435cab41b33c037a04d195
+  product:
+    path: datasets/parameters/product/european_swaption/european_swaptions_01_shard00.json
+    sha256: e38cf96aa5b6f3da9fe7b3cf87b2ae66bac59e510d50d3dbbd915bfdb3c033d2
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/g2/price_gradients/european_payer_swaptions/g2_01__european_payer_swaptions_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.01/model.pt
+    sha256: 32a82eefae16166e1723f4dddcbba22985fbc52b89cff6bd567e76c311cb0820
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/g2/price_gradients/european_payer_swaptions/g2_01__european_payer_swaptions_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.01/metrics.json
+    sha256: d180093f33f9e5aeb4f4f07243f574a2b54ea40de7c951bd632748893b0db5e1
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

@@ -33,12 +33,13 @@ if __name__ == "__main__":
 '''
 
 
-def make_recipe(model, dataset_id, *, dataset_name='samples_02', paths_per_parameter=1):
+def make_recipe(model, dataset_id, *, dataset_name=None, paths_per_parameter=1):
     spec = MODELS[model]
+    dataset_name = dataset_name or dataset_id
     relative = Path(spec.path)/dataset_name
     leaf = Path('catalog/gan')/relative
     output = Path('gan')/relative
-    return dict(schema_version=1, kind='terminal_gan', id=model+'__'+dataset_id+'__gan_256',model=model,
+    return dict(schema_version=1, kind='terminal_gan', id=(dataset_id if dataset_id.startswith(model+'_') else model+'__'+dataset_id)+'__gan_256',model=model,
         training=str(leaf/'training.py'),
         dataset=dict(id=dataset_id,path=f'datasets/samples/{spec.path}/{dataset_name}.json'),
         inputs=dict(conditions=list(spec.conditions),fixed=spec.fixed,

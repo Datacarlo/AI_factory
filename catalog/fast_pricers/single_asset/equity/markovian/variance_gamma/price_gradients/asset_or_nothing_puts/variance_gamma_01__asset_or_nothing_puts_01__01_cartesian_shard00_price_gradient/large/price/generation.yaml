@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/asset_or_nothing_puts/variance_gamma_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/large/price/model.pt
-    sha256: c242f7ef8b5a177f481ea48d67ff6b7a0f1be635f790cf0485ce59dda4f4f564
+    sha256: 4f75ff45b0851650de02db1f9c489c121693b95f4cfaffba666d9ee9889f93cd
   metrics:
     path: fast_pricers/single_asset/equity/markovian/variance_gamma/price_gradients/asset_or_nothing_puts/variance_gamma_01__asset_or_nothing_puts_01__01_cartesian_shard00_price_gradient/large/price/metrics.json
     sha256: 582f0d4558a186638a0d45caebd70a0e74e53638af401b56b719209387d7db3e

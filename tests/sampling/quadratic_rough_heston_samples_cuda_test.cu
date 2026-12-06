@@ -1,4 +1,4 @@
-// Regression for the published quadratic rough-Heston samples_02 path 77.
+// Regression for the quadratic_rough_heston_samples_01 path 77.
 #include "cuda/check_cuda.cuh"
 #include <sample.cuh>
 #include "model/equity/rough/quadratic_rough_heston/dynamics_impl.cuh"

@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/g2/price_gradients/bermudan_receiver_swaptions/g2_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise.json
+    sha256: 5462679bfbaee317b876169e4645f20533614a482a32de9575e987803aa66780
+  model:
+    path: datasets/parameters/model/fixed_income/g2/parameters/g2_01.json
+    sha256: 29f92b1b939b4119934602c3b1c5e0ac6d3554bbd2435cab41b33c037a04d195
+  product:
+    path: datasets/parameters/product/bermudan_swaption/bermudan_swaptions_01_shard00.json
+    sha256: 8e11f6643ea1e6522a4c803c1fdfc437264a6611b11c8211c96571d802009a3c
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/g2/price_gradients/bermudan_receiver_swaptions/g2_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/medium/price/model.pt
+    sha256: 04d0f1f02170e13c46ee839b751984c3520e9ab0dda4c28fc3b8d8084816f077
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/g2/price_gradients/bermudan_receiver_swaptions/g2_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/medium/price/metrics.json
+    sha256: 5134bed3270c55e9cc1594b2469cdc1640abf5e224b9ea086f3396e18ab1056f
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/sabr/prices/phoenix_autocalls/sabr_01__phoenix_autocalls_01__01_cartesian_shard00/small/price/model.pt
-    sha256: 87802e5f29661c01c3fbea6123025e5ff7d3e0c99d0f079af497f0bfea842b58
+    sha256: 9991ed52d92a59c17e1b411c4ba98528071ef940a92ba5231d30a038c7c703ef
   metrics:
     path: fast_pricers/single_asset/equity/markovian/sabr/prices/phoenix_autocalls/sabr_01__phoenix_autocalls_01__01_cartesian_shard00/small/price/metrics.json
     sha256: 60821005550d6ee04c8b7933fcc4598051f6cf6f232630f54a4f1ab64ba396ce

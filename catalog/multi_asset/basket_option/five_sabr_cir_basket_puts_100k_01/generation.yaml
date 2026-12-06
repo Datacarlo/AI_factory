@@ -27,7 +27,7 @@ inputs:
     sha256: f955d21aaa438ffc44349e678c21912eb9d7589b9090583dcbc7b68cb460f092
 output:
   path: datasets/multi_asset/basket_option/five_sabr_cir_basket_puts_100k_01.json
-  sha256: 7534307b174bc0f7f88bcba79c85df3ecca859908fe155e4d881ddac80e360d7
+  sha256: 73adab29a4f5e9115f90e308e59cd20967addcb06b25492f1ef1c591fd943e59
 hardware:
   device: gpu
   cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz

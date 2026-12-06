@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/prices/american_puts/schobel_zhu_01__american_puts_01__01_cartesian_shard00/large/price/model.pt
-    sha256: f7d1b94587ca946cb3e029e07aebf1faa810a9135b25ab711e1ddad81dd0f35b
+    sha256: b072a1bd7d3e4c42dea3c755353b44b2af962b127b6912077649f15d433aab25
   metrics:
     path: fast_pricers/single_asset/equity/markovian/schobel_zhu/prices/american_puts/schobel_zhu_01__american_puts_01__01_cartesian_shard00/large/price/metrics.json
     sha256: 31d6fddf28dd66cc0a79ab2a306db43dfb48bb422d884d47e7005255482843d9

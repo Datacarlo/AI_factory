@@ -13,7 +13,7 @@ inputs:
 output:
   model:
     path: fast_pricers/single_asset/equity/markovian/bates/price_gradients/geometric_asian_calls/bates_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/medium/price/model.pt
-    sha256: f24410e8cf5d2904c3f7559e0eaa37febdc4061c988014b87696666079bc1190
+    sha256: 02160b020f21468b55f14aeb80d906b15485c7a7cc5106a55e1e46fefbd02670
   metrics:
     path: fast_pricers/single_asset/equity/markovian/bates/price_gradients/geometric_asian_calls/bates_01__geometric_asian_calls_01__01_cartesian_shard00_price_gradient/medium/price/metrics.json
     sha256: 8a26e955bd3622dd2ac9aa20d77c3b67e9a04d0f173ef5615ab647ebc58f786f
