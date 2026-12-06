@@ -9,7 +9,7 @@ inputs:
     sha256: 9beb536de168e694afba3977a11585df338a1a94faf7341560f8d424113630c8
 output:
   model:
-    path: gan/equity/markovian/bates/bates_samples_01/model.pt
+    path: gan/equity/markovian/bates/bates_samples_01/gan-bates_samples_01__gan_256.pt
     sha256: 794218e38ef912f0145e6fac78c08a0ce60e68a389f9bcc0c87911e2c7813080
   metrics:
     path: gan/equity/markovian/bates/bates_samples_01/metrics.json

@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/cir/european_receiver_swaptions/cir_01__european_receiver_swaptions_01__01_cartesian_price_gradient.json
+    sha256: b91424ec8c9dbd9de335cdd0537d600297da25d68ef9399cd49648bd7e7ac5e8
+  model:
+    path: datasets/parameters/model/fixed_income/cir/parameters/cir_01.json
+    sha256: fed757eaebe17e53f542816e9b65dffed06c2dacfd9d692d6461879b70710afa
+  product:
+    path: datasets/parameters/product/european_swaption/european_swaptions_01.json
+    sha256: 0de50c9917de3dda6dc48a8f173e6b3ad815cbc2fc3450e929262d1cc405fab5
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/cir/european_receiver_swaptions/cir_01__european_receiver_swaptions_01__01_cartesian_price_gradient/medium/price/fast-pricer-cir_01__european_receiver_swaptions_01__01_cartesian_price_gradient__medium__price.pt
+    sha256: a54e8e1d80a886388e419e8a3d63e7070af0308652fc09afc3329d78cb209813
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/cir/european_receiver_swaptions/cir_01__european_receiver_swaptions_01__01_cartesian_price_gradient/medium/price/metrics.json
+    sha256: d198860c6adafae0b6720412d7748f04a2f5c461e9659c089658a744b1da8f9f
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

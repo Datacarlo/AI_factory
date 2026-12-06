@@ -9,7 +9,7 @@ inputs:
     sha256: 4f57ab749da8e93663f29a77881157ad665a088fb1fea5c5bb18e2d8aa716bba
 output:
   model:
-    path: gan/fixed_income/vasicek/vasicek_samples_01/model.pt
+    path: gan/fixed_income/vasicek/vasicek_samples_01/gan-vasicek_samples_01__gan_256.pt
     sha256: a8f198ab4e1c84ce446870de14bedb36a6159f7dc5897a0b869b95d12e5a1c61
   metrics:
     path: gan/fixed_income/vasicek/vasicek_samples_01/metrics.json

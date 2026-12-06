@@ -93,19 +93,19 @@ endfunction()
 
 # Register one CUDA price generator with shared build settings.
 function(add_price_generator target source)
-    if(source MATCHES
-        "(catalog|work/catalog)/single_asset/equity/rough/(rough_heston|quadratic_rough_heston)/prices/"
-        OR source MATCHES
-        "(catalog|work/catalog)/single_asset/equity/rough/[^/]+/price_gradients/")
+    set(is_gradient FALSE)
+    if(source MATCHES "/single_asset/" AND NOT source MATCHES "/prices/")
+        set(is_gradient TRUE)
+    endif()
+    if(source MATCHES "/single_asset/equity/rough/" AND
+       (is_gradient OR source MATCHES "/(rough_heston|quadratic_rough_heston)/prices/"))
         # Rough preparation and schedule policies include device definitions.
         # Their generated entry points keep .cpp names but need nvcc.
         set_source_files_properties(${source} PROPERTIES LANGUAGE CUDA)
     endif()
     add_executable(${target} EXCLUDE_FROM_ALL ${source})
     target_include_directories(${target} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-    if(source MATCHES
-        "(catalog|work/catalog)/single_asset/equity/rough/[^/]+/price_gradients/"
-        AND AI_FACTORY_MATHDX_ROOT)
+    if(is_gradient AND source MATCHES "/single_asset/equity/rough/" AND AI_FACTORY_MATHDX_ROOT)
         if(TARGET ai_factory_cufftdx)
             target_link_libraries(${target} PRIVATE ai_factory_cufftdx)
         endif()
@@ -126,11 +126,11 @@ function(add_price_generator target source)
         CUDA_STANDARD_REQUIRED YES
     )
     file(READ "${CMAKE_CURRENT_SOURCE_DIR}/${source}" generator_source_text)
-    if(source MATCHES "/price_gradients/"
+    if(is_gradient
         OR generator_source_text MATCHES "tools/pricing/price_gradients/generation.cuh")
         target_link_libraries(${target} PRIVATE ai_factory_price_gradient_dataset)
     endif()
-    if(source MATCHES "/price_gradients/")
+    if(is_gradient)
         if(NOT AI_FACTORY_REGISTERING_LOCAL_EXPERIMENTS)
             add_dependencies(price_gradient_generators ${target})
         endif()
@@ -175,7 +175,7 @@ endfunction()
 function(ai_factory_catalog_generator_target output source)
     get_filename_component(recipe_directory "${source}" DIRECTORY)
     get_filename_component(recipe_id "${recipe_directory}" NAME)
-    if(source MATCHES "/(prices|price_gradients)/")
+    if(source MATCHES "/single_asset/")
         string(REPLACE "__" ";" components "${recipe_id}")
         list(POP_BACK components version)
         set(target generate)

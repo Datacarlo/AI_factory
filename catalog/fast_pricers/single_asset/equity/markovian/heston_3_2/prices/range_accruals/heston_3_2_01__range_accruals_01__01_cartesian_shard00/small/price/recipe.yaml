@@ -66,5 +66,5 @@ training_options:
   device: cuda
   evaluate_test: true
 output:
-  model: fast_pricers/single_asset/equity/markovian/heston_3_2/prices/range_accruals/heston_3_2_01__range_accruals_01__01_cartesian_shard00/small/price/model.pt
+  model: fast_pricers/single_asset/equity/markovian/heston_3_2/prices/range_accruals/heston_3_2_01__range_accruals_01__01_cartesian_shard00/small/price/fast-pricer-heston_3_2_01__range_accruals_01__01_cartesian_shard00__small__price.pt
   metrics: fast_pricers/single_asset/equity/markovian/heston_3_2/prices/range_accruals/heston_3_2_01__range_accruals_01__01_cartesian_shard00/small/price/metrics.json

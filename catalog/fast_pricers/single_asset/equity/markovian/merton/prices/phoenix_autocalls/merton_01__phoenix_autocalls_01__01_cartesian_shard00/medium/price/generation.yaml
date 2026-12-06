@@ -12,7 +12,7 @@ inputs:
     sha256: a8c37d370c1eef4cd4b931bee8eb0cac71479995b8e001eaf032b91193752297
 output:
   model:
-    path: fast_pricers/single_asset/equity/markovian/merton/prices/phoenix_autocalls/merton_01__phoenix_autocalls_01__01_cartesian_shard00/medium/price/model.pt
+    path: fast_pricers/single_asset/equity/markovian/merton/prices/phoenix_autocalls/merton_01__phoenix_autocalls_01__01_cartesian_shard00/medium/price/fast-pricer-merton_01__phoenix_autocalls_01__01_cartesian_shard00__medium__price.pt
     sha256: 79ab17a2caa9e3930d86d7e9cd4b62022b7bc597a25ffb252f108297ec5a4e9a
   metrics:
     path: fast_pricers/single_asset/equity/markovian/merton/prices/phoenix_autocalls/merton_01__phoenix_autocalls_01__01_cartesian_shard00/medium/price/metrics.json

@@ -12,7 +12,7 @@ inputs:
     sha256: 44a06d021eba31d46753a81617b9d6f28da6f5ef85b00ca6f9be4f67d7eefd0b
 output:
   model:
-    path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00/large/price/model.pt
+    path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00/large/price/fast-pricer-log_modulated_rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00__large__price.pt
     sha256: fcd7a25fa88f69808c130307ee4a7e831b9ff4c2f97abf9ec070af2559465c12
   metrics:
     path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/athena_autocalls/log_modulated_rough_bergomi_01__athena_autocalls_01__01_cartesian_shard00/large/price/metrics.json

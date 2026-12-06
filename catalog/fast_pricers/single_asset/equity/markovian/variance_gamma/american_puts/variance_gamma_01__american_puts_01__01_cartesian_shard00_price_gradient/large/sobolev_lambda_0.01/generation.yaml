@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/markovian/variance_gamma/american_puts/variance_gamma_01__american_puts_01__01_cartesian_shard00_price_gradient.json
+    sha256: c8078b6c25880fd1d4557beabf939c9118dd7bdf7d09d19565a00c23c9a8081d
+  model:
+    path: datasets/parameters/model/equity/markovian/variance_gamma/parameters/variance_gamma_01.json
+    sha256: ac15d0efe70e1d173a0ec7dcbc2d7390a4dd419715a675804e76ed5de4a5a92f
+  product:
+    path: datasets/parameters/product/american_option/american_options_01_shard00.json
+    sha256: 960008a1a9f4eb3d6f016f8661382aec2cb73cc2b75d4ac7ed3df89a59d8af03
+output:
+  model:
+    path: fast_pricers/single_asset/equity/markovian/variance_gamma/american_puts/variance_gamma_01__american_puts_01__01_cartesian_shard00_price_gradient/large/sobolev_lambda_0.01/fast-pricer-variance_gamma_01__american_puts_01__01_cartesian_shard00_price_gradient__large__sobolev_lambda_0.01.pt
+    sha256: cb12f92a5b0905e4f829fc0bcf0cdca7ace1e74c3b07ec58e4906a88fac67101
+  metrics:
+    path: fast_pricers/single_asset/equity/markovian/variance_gamma/american_puts/variance_gamma_01__american_puts_01__01_cartesian_shard00_price_gradient/large/sobolev_lambda_0.01/metrics.json
+    sha256: 7f9eb16e0f46344392c590812a8f042f976f963330f77229a7ab63e8cdc70457
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

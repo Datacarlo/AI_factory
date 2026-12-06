@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/quadratic_rough_heston/digital_puts/quadratic_rough_heston_01__digital_puts_01__01_cartesian_shard00_price_gradient.json
+    sha256: 9d37f5228c0cd5f1e12ce6241f4076a4131706505083bff69a995ddea627686a
+  model:
+    path: datasets/parameters/model/equity/rough/quadratic_rough_heston/parameters/quadratic_rough_heston_01.json
+    sha256: 4e24a1b3890b9d492b66ba347b1f7276298a8e61a86ad7ce5ac1e7db0500a539
+  product:
+    path: datasets/parameters/product/digital_option/digital_options_01_shard00.json
+    sha256: c627548acf44681c61e8bf91a1cca8b662e8b4597fae1139dce8cf40647fcb41
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/quadratic_rough_heston/digital_puts/quadratic_rough_heston_01__digital_puts_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_0.1/fast-pricer-quadratic_rough_heston_01__digital_puts_01__01_cartesian_shard00_price_gradient__medium__sobolev_lambda_0.1.pt
+    sha256: 8ed437f3bf6f20ce854cc3bd5ce39aa3cb73824147a30d73efad3d2905307710
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/quadratic_rough_heston/digital_puts/quadratic_rough_heston_01__digital_puts_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_0.1/metrics.json
+    sha256: c067a1b26d0ba1151dd9627adab5056fdc9e33b20e4b313bbfa9600a9f53002e
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

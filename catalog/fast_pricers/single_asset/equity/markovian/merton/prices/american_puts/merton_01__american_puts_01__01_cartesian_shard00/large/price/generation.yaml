@@ -12,7 +12,7 @@ inputs:
     sha256: 960008a1a9f4eb3d6f016f8661382aec2cb73cc2b75d4ac7ed3df89a59d8af03
 output:
   model:
-    path: fast_pricers/single_asset/equity/markovian/merton/prices/american_puts/merton_01__american_puts_01__01_cartesian_shard00/large/price/model.pt
+    path: fast_pricers/single_asset/equity/markovian/merton/prices/american_puts/merton_01__american_puts_01__01_cartesian_shard00/large/price/fast-pricer-merton_01__american_puts_01__01_cartesian_shard00__large__price.pt
     sha256: 80a1f6ee8936485c691a8a019e46a3061a16a440f81af444fd5ba3e2e377f6d6
   metrics:
     path: fast_pricers/single_asset/equity/markovian/merton/prices/american_puts/merton_01__american_puts_01__01_cartesian_shard00/large/price/metrics.json

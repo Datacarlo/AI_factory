@@ -12,7 +12,7 @@ inputs:
     sha256: 0c4160b6db1799a7e4c704ee84224e2e0f33f31918be2d9f645b38bf46695329
 output:
   model:
-    path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01_cartesian_shard00/large/price/model.pt
+    path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01_cartesian_shard00/large/price/fast-pricer-log_modulated_rough_bergomi_01__european_calls_01__01_cartesian_shard00__large__price.pt
     sha256: e80456e66f5ee676c4279b456542e8b96f68c7d0a7050afcf81a6383339dd423
   metrics:
     path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/european_calls/log_modulated_rough_bergomi_01__european_calls_01__01_cartesian_shard00/large/price/metrics.json

@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/markovian/variance_gamma/european_puts/variance_gamma_01__european_puts_01__01_cartesian_shard00_price_gradient.json
+    sha256: 5ba546deb5cedf4246d591d848fa7b8f77a28e843adfd7161b08fefa29bb1707
+  model:
+    path: datasets/parameters/model/equity/markovian/variance_gamma/parameters/variance_gamma_01.json
+    sha256: ac15d0efe70e1d173a0ec7dcbc2d7390a4dd419715a675804e76ed5de4a5a92f
+  product:
+    path: datasets/parameters/product/european_option/european_options_01_shard00.json
+    sha256: 0c4160b6db1799a7e4c704ee84224e2e0f33f31918be2d9f645b38bf46695329
+output:
+  model:
+    path: fast_pricers/single_asset/equity/markovian/variance_gamma/european_puts/variance_gamma_01__european_puts_01__01_cartesian_shard00_price_gradient/medium/price/fast-pricer-variance_gamma_01__european_puts_01__01_cartesian_shard00_price_gradient__medium__price.pt
+    sha256: 77c3d823d084bd2a4dd648a82b383b1b177b7303e7964202f03cba57c6c4e40a
+  metrics:
+    path: fast_pricers/single_asset/equity/markovian/variance_gamma/european_puts/variance_gamma_01__european_puts_01__01_cartesian_shard00_price_gradient/medium/price/metrics.json
+    sha256: 06f7a0c23dbe6ded4def446f783d4f35ec277fd45105fde1b5249a2cfd438a11
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

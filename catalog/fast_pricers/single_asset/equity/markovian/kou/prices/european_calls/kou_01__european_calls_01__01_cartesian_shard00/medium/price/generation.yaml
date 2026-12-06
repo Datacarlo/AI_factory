@@ -12,7 +12,7 @@ inputs:
     sha256: 0c4160b6db1799a7e4c704ee84224e2e0f33f31918be2d9f645b38bf46695329
 output:
   model:
-    path: fast_pricers/single_asset/equity/markovian/kou/prices/european_calls/kou_01__european_calls_01__01_cartesian_shard00/medium/price/model.pt
+    path: fast_pricers/single_asset/equity/markovian/kou/prices/european_calls/kou_01__european_calls_01__01_cartesian_shard00/medium/price/fast-pricer-kou_01__european_calls_01__01_cartesian_shard00__medium__price.pt
     sha256: dae6d18aaf47e5c6a86f61e7dd6a5628e6b4eedc666db143208a100a51d38cbf
   metrics:
     path: fast_pricers/single_asset/equity/markovian/kou/prices/european_calls/kou_01__european_calls_01__01_cartesian_shard00/medium/price/metrics.json

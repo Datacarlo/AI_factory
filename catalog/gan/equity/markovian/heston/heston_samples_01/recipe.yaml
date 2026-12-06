@@ -74,5 +74,5 @@ evaluation:
   select: validation
   score: mean(W1 / reference_std + 0.1 * abs(log(generated_std / reference_std)))
 output:
-  model: gan/equity/markovian/heston/heston_samples_01/model.pt
+  model: gan/equity/markovian/heston/heston_samples_01/gan-heston_samples_01__gan_256.pt
   metrics: gan/equity/markovian/heston/heston_samples_01/metrics.json

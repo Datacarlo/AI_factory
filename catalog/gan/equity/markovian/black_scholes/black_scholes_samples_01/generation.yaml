@@ -9,7 +9,7 @@ inputs:
     sha256: bb6061e781932593d6606f1e5c5e4e62e806ad187299a8174e5b5f2f27ba7acf
 output:
   model:
-    path: gan/equity/markovian/black_scholes/black_scholes_samples_01/model.pt
+    path: gan/equity/markovian/black_scholes/black_scholes_samples_01/gan-black_scholes_samples_01__gan_256.pt
     sha256: 03def051efbcbc16fff3f2e558aad93e9d868a38a7a4f6a04129b6217533b802
   metrics:
     path: gan/equity/markovian/black_scholes/black_scholes_samples_01/metrics.json

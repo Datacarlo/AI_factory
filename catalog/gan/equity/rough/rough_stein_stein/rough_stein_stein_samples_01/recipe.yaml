@@ -76,5 +76,5 @@ evaluation:
   select: validation
   score: mean(W1 / reference_std + 0.1 * abs(log(generated_std / reference_std)))
 output:
-  model: gan/equity/rough/rough_stein_stein/rough_stein_stein_samples_01/model.pt
+  model: gan/equity/rough/rough_stein_stein/rough_stein_stein_samples_01/gan-rough_stein_stein_samples_01__gan_256.pt
   metrics: gan/equity/rough/rough_stein_stein/rough_stein_stein_samples_01/metrics.json

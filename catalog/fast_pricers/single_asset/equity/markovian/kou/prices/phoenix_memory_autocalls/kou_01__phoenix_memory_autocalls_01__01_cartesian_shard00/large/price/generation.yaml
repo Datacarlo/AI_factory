@@ -12,7 +12,7 @@ inputs:
     sha256: 9edcf57db30fdc39263abda60bfe734981cd146002d1fd7dc6b323d69694b500
 output:
   model:
-    path: fast_pricers/single_asset/equity/markovian/kou/prices/phoenix_memory_autocalls/kou_01__phoenix_memory_autocalls_01__01_cartesian_shard00/large/price/model.pt
+    path: fast_pricers/single_asset/equity/markovian/kou/prices/phoenix_memory_autocalls/kou_01__phoenix_memory_autocalls_01__01_cartesian_shard00/large/price/fast-pricer-kou_01__phoenix_memory_autocalls_01__01_cartesian_shard00__large__price.pt
     sha256: 5992c39a9c6ce00c6b6ae86e3bd1c9092e075e9485605c35733d57a78529b680
   metrics:
     path: fast_pricers/single_asset/equity/markovian/kou/prices/phoenix_memory_autocalls/kou_01__phoenix_memory_autocalls_01__01_cartesian_shard00/large/price/metrics.json

@@ -9,7 +9,7 @@ inputs:
     sha256: e08ddd7d5cb5f5fef3412f7f421a6465a9e4b4ba1b2c83637e695f706ac2b24c
 output:
   model:
-    path: gan/equity/rough/rough_stein_stein/rough_stein_stein_samples_01/model.pt
+    path: gan/equity/rough/rough_stein_stein/rough_stein_stein_samples_01/gan-rough_stein_stein_samples_01__gan_256.pt
     sha256: 67fcdb14978896616c712b9be67f418c5072f6e73552ef68327a849ff243e340
   metrics:
     path: gan/equity/rough/rough_stein_stein/rough_stein_stein_samples_01/metrics.json

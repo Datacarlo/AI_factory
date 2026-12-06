@@ -9,7 +9,7 @@ inputs:
     sha256: 68e1920a59b68cd90f5264457e1650ad6870f9a6ed9ea4d9ca82bdeb7cb8f1bf
 output:
   model:
-    path: gan/equity/markovian/normal_inverse_gaussian/normal_inverse_gaussian_samples_01/model.pt
+    path: gan/equity/markovian/normal_inverse_gaussian/normal_inverse_gaussian_samples_01/gan-normal_inverse_gaussian_samples_01__gan_256.pt
     sha256: de80dcbb05b278f18b825c36f666bf6006cd769fc94ddf630455d95ef7e2a2a0
   metrics:
     path: gan/equity/markovian/normal_inverse_gaussian/normal_inverse_gaussian_samples_01/metrics.json

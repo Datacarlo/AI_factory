@@ -9,7 +9,7 @@ inputs:
     sha256: af0e743f56faefb4fd74e4b0b28b5be53dcb3a56a6b0c537d1bf8282059828a2
 output:
   model:
-    path: gan/equity/rough/rough_bergomi/rough_bergomi_samples_01/model.pt
+    path: gan/equity/rough/rough_bergomi/rough_bergomi_samples_01/gan-rough_bergomi_samples_01__gan_256.pt
     sha256: 763452498755b873e06472da6dd2d656a4879a120df34cea3e3e827c3ff56412
   metrics:
     path: gan/equity/rough/rough_bergomi/rough_bergomi_samples_01/metrics.json
