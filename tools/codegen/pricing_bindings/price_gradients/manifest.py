@@ -561,7 +561,7 @@ def compose_datasets(price_datasets, bindings):
         dataset_id=dataset.dataset_id + "_price_gradient",
         dataset_kind="price_gradients",
         generator_path=dataset.generator_path.replace(
-            "/prices/", "/price_gradients/"
+            "/prices/", "/"
         ).replace(
             "/" + dataset.dataset_id + "/",
             "/" + dataset.dataset_id + "_price_gradient/",
@@ -586,7 +586,7 @@ def compose_datasets(price_datasets, bindings):
         dataset_id=dataset.dataset_id + "_price_gradient",
         dataset_kind="price_gradients",
         generator_path=dataset.generator_path.replace(
-            "/prices/", "/price_gradients/"
+            "/prices/", "/"
         ).replace(
             "/" + dataset.dataset_id + "/",
             "/" + dataset.dataset_id + "_price_gradient/",
@@ -617,7 +617,7 @@ def compose_datasets(price_datasets, bindings):
         dataset_id=dataset.dataset_id + "_price_gradient",
         dataset_kind="price_gradients",
         generator_path=dataset.generator_path.replace(
-            "/prices/", "/price_gradients/"
+            "/prices/", "/"
         ).replace(
             "/" + dataset.dataset_id + "/",
             "/" + dataset.dataset_id + "_price_gradient/",

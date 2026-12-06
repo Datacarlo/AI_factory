@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/cir/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient.json
+    sha256: 0414f70288dc23f0aa907aa5a3a58de67efcf3fdea8a7c31ffac353131d94888
+  model:
+    path: datasets/parameters/model/fixed_income/cir/parameters/cir_01.json
+    sha256: fed757eaebe17e53f542816e9b65dffed06c2dacfd9d692d6461879b70710afa
+  product:
+    path: datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01_shard00.json
+    sha256: fbeeea92599e8caff689818fe8770e9b496fd6d2fc6d32bc670956dabe3f3b84
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/cir/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.01/fast-pricer-cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient__small__sobolev_lambda_0.01.pt
+    sha256: 41ca1d49d783551435eab1c3866b7c8f16c413c93c6f63d222cb38d9fa6e1d0b
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/cir/zero_coupon_bond_up_and_out_calls/cir_01__zero_coupon_bond_up_and_out_calls_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_0.01/metrics.json
+    sha256: 732e930a0fc3afe33a69ab8d7e3707ad5cdebf9150416699d6883c9037daf42a
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

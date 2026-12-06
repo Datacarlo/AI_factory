@@ -9,7 +9,7 @@ inputs:
     sha256: 935da0305a8bd9cc272b875132751040155b072a6678beebeaee6ff7be52f481
 output:
   model:
-    path: gan/equity/markovian/kou/kou_samples_01/model.pt
+    path: gan/equity/markovian/kou/kou_samples_01/gan-kou_samples_01__gan_256.pt
     sha256: 58ba4ef4611ea8cc487da0d0b703a5bc641830ac6e7f8b4d95e95c476eca05e6
   metrics:
     path: gan/equity/markovian/kou/kou_samples_01/metrics.json

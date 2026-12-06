@@ -9,7 +9,7 @@ inputs:
     sha256: 0dda06d9774c53aec41adaedd2596e848a9c873c5642cd8e082ee7fb1c305962
 output:
   model:
-    path: gan/equity/markovian/sabr/sabr_samples_01/model.pt
+    path: gan/equity/markovian/sabr/sabr_samples_01/gan-sabr_samples_01__gan_256.pt
     sha256: 6df5396ac84954daf783d0097089651fb71400c628be5530c214f5cf3b2259f5
   metrics:
     path: gan/equity/markovian/sabr/sabr_samples_01/metrics.json

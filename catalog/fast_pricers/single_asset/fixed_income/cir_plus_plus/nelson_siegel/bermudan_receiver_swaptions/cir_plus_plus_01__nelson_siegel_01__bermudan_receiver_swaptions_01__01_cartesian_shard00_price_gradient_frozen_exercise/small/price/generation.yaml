@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/cir_plus_plus/nelson_siegel/bermudan_receiver_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise.json
+    sha256: e149fb72ed50ecaf393e6c58018b24b2d70ffe99879ad126dd0e292137c993e5
+  model:
+    path: datasets/parameters/model/fixed_income/cir_plus_plus/parameters/cir_plus_plus_01.json
+    sha256: 8e2ada31859181a84aeb5110c7ac5c2b1c3372fccfa2f1d95c0b8ac27893fea1
+  product:
+    path: datasets/parameters/product/bermudan_swaption/bermudan_swaptions_01_shard00.json
+    sha256: 8e11f6643ea1e6522a4c803c1fdfc437264a6611b11c8211c96571d802009a3c
+  curve:
+    path: datasets/parameters/curve/nelson_siegel/nelson_siegel_01.json
+    sha256: 0c39fa02d5ad755655cf9f9fedf3d127ac453e4ab7c8ff1027a8e58959f93ca8
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/cir_plus_plus/nelson_siegel/bermudan_receiver_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/small/price/fast-pricer-cir_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise__small__price.pt
+    sha256: 98e3e8b95236c3822f0100eae0fbf82ad8376eecd0e2065e5362b406c5fd4ddf
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/cir_plus_plus/nelson_siegel/bermudan_receiver_swaptions/cir_plus_plus_01__nelson_siegel_01__bermudan_receiver_swaptions_01__01_cartesian_shard00_price_gradient_frozen_exercise/small/price/metrics.json
+    sha256: 0a7abf6e6c61855f1f52d1e3222d5f2908ad3ef8fbac2145ea20ea8ada8aef00
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

@@ -41,7 +41,7 @@ def make_recipe(record, inputs, size, method, lam=0.):
         objective=dict(method=method, **({'lambda': lam, 'gradient_weighting': 'train_rms',
                        'Rj_threshold': 0.04, 'cell_mask': False} if method == 'sobolev' else {})),
         training_options=dict(TRAINING),
-        output={'model': str(output/'model.pt'), 'metrics': str(output/'metrics.json')})
+        output={'model': str(output/f'fast-pricer-{identity}.pt'), 'metrics': str(output/'metrics.json')})
 
 
 ENTRYPOINT = '''"""Train this network using the shared fast-pricing routine."""

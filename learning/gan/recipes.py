@@ -39,7 +39,8 @@ def make_recipe(model, dataset_id, *, dataset_name=None, paths_per_parameter=1):
     relative = Path(spec.path)/dataset_name
     leaf = Path('catalog/gan')/relative
     output = Path('gan')/relative
-    return dict(schema_version=1, kind='terminal_gan', id=(dataset_id if dataset_id.startswith(model+'_') else model+'__'+dataset_id)+'__gan_256',model=model,
+    identity = (dataset_id if dataset_id.startswith(model+'_') else model+'__'+dataset_id)+'__gan_256'
+    return dict(schema_version=1, kind='terminal_gan', id=identity, model=model,
         training=str(leaf/'training.py'),
         dataset=dict(id=dataset_id,path=f'datasets/samples/{spec.path}/{dataset_name}.json'),
         inputs=dict(conditions=list(spec.conditions),fixed=spec.fixed,
@@ -55,7 +56,7 @@ def make_recipe(model, dataset_id, *, dataset_name=None, paths_per_parameter=1):
         objective='logistic',training_options=dict(TRAINING),
         evaluation=dict(validation_seed=941,test_seed=942,select='validation',
                         score='mean(W1 / reference_std + 0.1 * abs(log(generated_std / reference_std)))'),
-        output=dict(model=str(output/'model.pt'),metrics=str(output/'metrics.json')))
+        output=dict(model=str(output/f'gan-{identity}.pt'),metrics=str(output/'metrics.json')))
 
 
 def configuration(recipe, data):

@@ -65,5 +65,5 @@ training_options:
   device: cuda
   evaluate_test: true
 output:
-  model: fast_pricers/single_asset/equity/markovian/merton/prices/athena_autocalls/merton_01__athena_autocalls_01__01_cartesian_shard00/small/price/model.pt
+  model: fast_pricers/single_asset/equity/markovian/merton/prices/athena_autocalls/merton_01__athena_autocalls_01__01_cartesian_shard00/small/price/fast-pricer-merton_01__athena_autocalls_01__01_cartesian_shard00__small__price.pt
   metrics: fast_pricers/single_asset/equity/markovian/merton/prices/athena_autocalls/merton_01__athena_autocalls_01__01_cartesian_shard00/small/price/metrics.json

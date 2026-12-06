@@ -51,7 +51,8 @@ def inspect_dataset(root: Path, logical_path: str) -> dict:
             if all(row[name] == value for row in values):
                 if role != 'product' or name in ('notional', 'cash_payoff'):
                     removed[role + '.' + name] = float(value)
-    model, kind = parts[3:5] if fixed_income else parts[4:6]
+    model = parts[3] if fixed_income else parts[4]
+    kind = recipe['kind']
     product = parts[-2]
     if model in ('sabr', 'rough_sabr', 'cev'):
         removed.pop('model.spot', None)

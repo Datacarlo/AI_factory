@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/rough_stein_stein/digital_puts/rough_stein_stein_01__digital_puts_01__01_cartesian_shard00_price_gradient.json
+    sha256: 5f8a76d3d7842627916d94c0e3cfcf8d62f64ea0ec09171cc2503541c89619de
+  model:
+    path: datasets/parameters/model/equity/rough/rough_stein_stein/parameters/rough_stein_stein_01.json
+    sha256: f825412964e8fca949e0a4cf4cf93a40a3a6105ebfd4c4eff46f9c774d0aeac0
+  product:
+    path: datasets/parameters/product/digital_option/digital_options_01_shard00.json
+    sha256: c627548acf44681c61e8bf91a1cca8b662e8b4597fae1139dce8cf40647fcb41
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/rough_stein_stein/digital_puts/rough_stein_stein_01__digital_puts_01__01_cartesian_shard00_price_gradient/large/sobolev_lambda_10/fast-pricer-rough_stein_stein_01__digital_puts_01__01_cartesian_shard00_price_gradient__large__sobolev_lambda_10.pt
+    sha256: 465def15ad8c91c23c3591e33bfb4a4606684a385be582b7afe2bd51267d857c
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/rough_stein_stein/digital_puts/rough_stein_stein_01__digital_puts_01__01_cartesian_shard00_price_gradient/large/sobolev_lambda_10/metrics.json
+    sha256: 7a46364d290a62de1ee3ed536251856cc2cc6f585b7fbc1c11b92e4bf83de97d
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

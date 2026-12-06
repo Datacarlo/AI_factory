@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/rough_heston/gap_puts/rough_heston_01__gap_puts_01__01_cartesian_shard00_price_gradient.json
+    sha256: 832a99ce8bde4a5e240d83be5cfbf928d897b6829cdf69bc5eac3346da2d608c
+  model:
+    path: datasets/parameters/model/equity/rough/rough_heston/parameters/rough_heston_01.json
+    sha256: afa7eeb075673353fe28b27aa447f917777f4c83bae12d51e59a2bef841d7631
+  product:
+    path: datasets/parameters/product/gap_option/gap_put_options_01_shard00.json
+    sha256: 263090a180c1bf482495c4b50734f80e84cb4492259b271e1e88176c2e643ca8
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/rough_heston/gap_puts/rough_heston_01__gap_puts_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_10/fast-pricer-rough_heston_01__gap_puts_01__01_cartesian_shard00_price_gradient__small__sobolev_lambda_10.pt
+    sha256: 5225ddf1f33e4a0e5920c2e2a1fffe38fc7c1ee10204f07528b1cee79452fe00
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/rough_heston/gap_puts/rough_heston_01__gap_puts_01__01_cartesian_shard00_price_gradient/small/sobolev_lambda_10/metrics.json
+    sha256: cc57175e682ee502098099a0437491856292275255cc20933a29ad4bd2b4ecbb
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3
