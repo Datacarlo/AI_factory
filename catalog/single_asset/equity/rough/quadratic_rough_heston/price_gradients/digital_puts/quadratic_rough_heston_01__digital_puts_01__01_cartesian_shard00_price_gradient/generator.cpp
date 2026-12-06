@@ -31,6 +31,7 @@ int main() {
         };
         recipe.option_side = "put";
         recipe.reconstructible_sensitivities = {{"product.cash_payoff", "price / product.cash_payoff", "standard_error / product.cash_payoff"}};
+        recipe.shortest_json_decimals = true;
         const auto models = binding::load_models(recipe.model_input);
         const auto products = product::load_digital_options(recipe.product_input);
         using Graph = binding::DigitalOptionNodeGraph<

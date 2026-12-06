@@ -89,17 +89,17 @@ def layout_relative(path: str) -> str:
 TEMPLATE_DIR = SCRIPT_DIR / "templates"
 
 
-@lru_cache(maxsize=1)
-def _european_outputs_without_iv() -> set[str]:
+@lru_cache(maxsize=None)
+def _catalog_leaves_with(field: str, value: str | bool) -> set[str]:
     manifest = json.loads((PROJECT_ROOT / "catalog/manifest.json").read_text())
     return {entry["source"] for entry in manifest["datasets"]
-            if entry.get("europeanImpliedVolatility") is False}
+            if entry.get(field) == value}
 
 
 def _write_generated(path: Path, contents: str) -> None:
     """Keep unchanged outputs' timestamps so regeneration does not rebuild CUDA."""
     leaf = path.parent.as_posix().rsplit("catalog/", 1)[-1]
-    legacy_iv = path.name in {"recipe.yaml", "generator.cpp"} and leaf in _european_outputs_without_iv()
+    legacy_iv = path.name in {"recipe.yaml", "generator.cpp"} and leaf in _catalog_leaves_with("europeanImpliedVolatility", False)
     if path.name == "recipe.yaml":
         contents = recipe_yaml(yaml.safe_load(contents))
         if legacy_iv:
@@ -111,6 +111,13 @@ def _write_generated(path: Path, contents: str) -> None:
     elif legacy_iv and "include_european_iv_in_output = false" not in contents:
         contents = contents.replace('#include', '#include "tools/datasets/european_implied_volatility.hpp"\n#include', 1)
         contents = contents.replace("int main() {", "int main() {\n    ai_factory::workbench::datasets::include_european_iv_in_output = false;", 1)
+    if (path.name == "generator.cpp"
+            and leaf in _catalog_leaves_with("jsonRowDecimals", "shortest")
+            and "recipe.shortest_json_decimals = true;" not in contents):
+        marker = "        const auto models ="
+        if contents.count(marker) != 1:
+            raise ValueError(f"Missing model-loading step in {leaf}")
+        contents = contents.replace(marker, "        recipe.shortest_json_decimals = true;\n" + marker, 1)
     if not path.exists() or path.read_text() != contents:
         path.write_text(contents)
 

@@ -8,5 +8,5 @@ int main(int argc,char** argv) {
         argc,argv,wb::model::equity::heston::load_models,wb::product::load_worst_of_options,
         "equity/markovian/heston","heston",{"spot","variance"},
         "datasets/parameters/product/worst_of_option/worst_of_options_multi_02.json","datasets/multi_asset/worst_of_option/five_heston_cir_worst_of_calls_100k_01.json","catalog/multi_asset/worst_of_option/five_heston_cir_worst_of_calls_100k_01/generation.yaml","call",202611040800ULL,
-        wb::offline::pricing::CrossAssetBatchGeometry{128U,0U,256U,1U,1U,1U},8192U);
+        wb::offline::pricing::CrossAssetBatchGeometry{128U,0U,256U,1U,1U,1U},8192U,"01",wb::datasets::ResultIdFormat::LegacyOmitted);
 }

@@ -14,6 +14,7 @@ template<
     typename Dynamics,
     typename ProductPolicy,
     typename Schedule,
+    bool ReplayTerminalInterval = false,
     typename HostPlan,
     typename PriceOnlyLaunch>
 void launch_path_first_sensitivities(
@@ -54,7 +55,8 @@ void launch_path_first_sensitivities(
             variant
         );
     };
-    if (host.has_maturity_sensitivity()) {
+    // Some historical calendar streams simulate the last interval separately.
+    if (ReplayTerminalInterval || host.has_maturity_sensitivity()) {
         launch_policy.template operator()<true>();
     } else {
         launch_policy.template operator()<false>();

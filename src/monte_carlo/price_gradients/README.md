@@ -6,6 +6,8 @@ Coupling the two valuations usually reduces the variance of their difference. Th
 
 The [Philox engine](../../philox/README.md) supplies the draws. The [sensitivity plan](../../price_gradients/README.md) specifies which coordinates move and by how much.
 
+[Milstein and Tretyakov](https://doi.org/10.20347/WIAS.PREPRINT.808) analyse the error of finite differences with shared random draws.
+
 ## In this folder
 
 - [node_graph/](node_graph/) — Group sensitivity scenarios that can share a simulation.

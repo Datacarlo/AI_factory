@@ -111,12 +111,17 @@ class ProvenanceTests(unittest.TestCase):
         self.document.pop("model_dataset")
         self.document["model_datasets"] = [{"id": "model_a"}, {"id": "model_b"}]
         self.document["results"] = [{
-            "model_ids": ["m1", "m2"], "product_id": "p1",
+            "id": 0, "model_ids": ["m1", "m2"], "product_id": "p1",
             "correlation_id": "c1", "price": 1.25, "standard_error": 0.01,
         }]
         self.save_dataset()
         self.generation["output"]["sha256"] = digest(self.dataset)
         self.assertEqual(self.assess()["status"], "compatible")
+        self.document["results"][0]["id"] = 1
+        self.save_dataset()
+        self.generation["output"]["sha256"] = digest(self.dataset)
+        self.assertEqual(self.assess()["status"], "invalid")
+        self.document["results"][0]["id"] = 0
         self.document["results"][0]["standard_error"] = -0.01
         self.save_dataset()
         self.generation["output"]["sha256"] = digest(self.dataset)

@@ -16,6 +16,7 @@ Use the [catalogue controller](generate_catalog.py) to build or run a generator.
 - [artifact_io.hpp](artifact_io.hpp) · [artifact_io.cpp](artifact_io.cpp) — Read and write dataset files and metadata.
 - [artifact_publication.py](artifact_publication.py) — Publish staged files and recover interrupted publications.
 - [json_header.hpp](json_header.hpp) — Order dataset identifiers, source references and conventions in JSON headers.
+- [price_json.hpp](price_json.hpp) — Write the shared price row layout and decimal representation.
 - [single_asset_json.hpp](single_asset_json.hpp) — Format single-asset pricing rows.
 - [parameter_dataset.hpp](parameter_dataset.hpp) · [parameter_dataset.cpp](parameter_dataset.cpp) — Assemble model, curve and product parameter datasets.
 - [product_shard.hpp](product_shard.hpp) — Select the reproducible product subset used by Cartesian pricing recipes.

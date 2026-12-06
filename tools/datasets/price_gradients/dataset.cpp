@@ -698,7 +698,7 @@ void write_dataset(const Recipe& recipe, const Results& result) {
             output_row.erase("mixed_hessian_standard_errors");
         }
         return output_row;
-    });
+    }, recipe.shortest_json_decimals);
 
     nlohmann::ordered_json receipt_execution = result.execution;
     receipt_execution["paths_per_price"] = result.execution.value(

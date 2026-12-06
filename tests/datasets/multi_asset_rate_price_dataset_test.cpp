@@ -84,10 +84,25 @@ int main() {
         throw std::runtime_error("execution metadata leaked into JSON");
     for (std::size_t j=0;j<prices.size();++j) {
         const auto& row=compact_document.at("results").at(j);
-        if (row.contains("outputs") || row.contains("seed") || row.contains("id")
+        if (row.contains("outputs") || row.contains("seed")
+            || row.begin().key() != "id" || !row.at("id").is_number_unsigned()
+            || row.at("id") != j
             || row.at("price").get<float>() != prices[j]
             || row.at("standard_error").get<float>() != errors[j])
             throw std::runtime_error("compact result serialization changed values");
+    }
+    auto legacy_recipe = compact_recipe;
+    legacy_recipe.result_ids = datasets::ResultIdFormat::LegacyOmitted;
+    legacy_recipe.dataset_path = directory/"price_legacy.json";
+    datasets::write_multi_asset_price_dataset(
+        legacy_recipe,plan,prices,errors,128U,42U,
+        {{"engine","cross_asset_mc"}},0.01,0.005);
+    const auto legacy = datasets::read_json_file(legacy_recipe.dataset_path);
+    for (std::size_t j=0; j<prices.size(); ++j) {
+        auto expected = compact_document.at("results").at(j);
+        expected.erase("id");
+        if (legacy.at("results").at(j) != expected)
+            throw std::runtime_error("legacy result changed");
     }
     bool rejected=false;
     try {

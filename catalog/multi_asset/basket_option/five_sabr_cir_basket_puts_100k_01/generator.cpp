@@ -8,5 +8,5 @@ int main(int argc,char** argv) {
         argc,argv,wb::model::equity::sabr::load_models,wb::product::load_basket_options,
         "equity/markovian/sabr","sabr",{"spot","volatility"},
         "datasets/parameters/product/basket_option/basket_options_multi_02.json","datasets/multi_asset/basket_option/five_sabr_cir_basket_puts_100k_01.json","catalog/multi_asset/basket_option/five_sabr_cir_basket_puts_100k_01/generation.yaml","put",202611040900ULL,
-        wb::offline::pricing::CrossAssetBatchGeometry{128U,0U,256U,1U,1U,1U},8192U);
+        wb::offline::pricing::CrossAssetBatchGeometry{128U,0U,256U,1U,1U,1U},8192U,"01",wb::datasets::ResultIdFormat::LegacyOmitted);
 }

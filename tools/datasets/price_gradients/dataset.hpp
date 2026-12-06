@@ -50,6 +50,7 @@ struct Recipe {
     std::vector<ReconstructibleSensitivity> reconstructible_sensitivities;
     // Evaluate the same central path, but publish only price channels.
     bool price_only_output = false;
+    bool shortest_json_decimals = false;
 };
 void require_product_quote_convention(const Recipe&);
 void append_exercise_replay_metadata(

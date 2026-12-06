@@ -347,6 +347,8 @@ def _check_published_json(recipe: dict, generation: dict, document: dict) -> Non
         for index, row in enumerate(results, 1):
             if not isinstance(row, dict) or not expected_keys <= set(row):
                 raise ValueError(f"Invalid compact price row at {index}")
+            if multi_asset and "id" in row and (type(row["id"]) is not int or row["id"] != index - 1):
+                raise ValueError(f"Invalid zero-based result ID at row {index}")
             if multi_asset and (not isinstance(row["model_ids"], list)
                                 or len(row["model_ids"]) != len(document["model_datasets"])):
                 raise ValueError(f"Invalid multi-asset model IDs at row {index}")

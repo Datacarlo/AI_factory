@@ -26,6 +26,7 @@ int main() {
         {"product.maturity_years", {0.001984126984126984, pg::BumpScale::absolute}}
             }}, {1.0f/504.0f, 2U}, false};
         recipe.option_side = "put";
+        recipe.shortest_json_decimals = true;
         const auto models = model::equity::bates::load_models(recipe.model_input);
         const auto products = product::load_geometric_asian_options(recipe.product_input);
         return offline::pricing::price_gradients::execute_dataset<true>(recipe,

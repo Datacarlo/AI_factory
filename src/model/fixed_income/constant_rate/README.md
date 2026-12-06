@@ -6,7 +6,7 @@ This policy discounts a multi-asset cash flow at a constant rate. It adds no Bro
 r_t=r,\qquad D(0,t)=\exp(-rt).
 ```
 
-Time t is in years and r is a continuously compounded annual rate.
+Time t is in years and r is a continuously compounded annual rate. For discounting conventions, see [Brigo and Mercurio, Interest Rate Models](https://doi.org/10.1007/978-3-540-34604-3).
 
 
 ## Parameters

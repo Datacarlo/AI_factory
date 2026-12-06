@@ -79,7 +79,7 @@ void launch_black_scholes_phoenix_autocall_price_gradients_cuda(
     epg::launch_path_first_sensitivities<
         mpg::CoupledDynamics,
         product::PhoenixAutocallPathPolicy,
-        PhoenixAutocallGradientSchedule
+        PhoenixAutocallGradientSchedule, true /* ReplayTerminalInterval */
     >(
         host,
         device,

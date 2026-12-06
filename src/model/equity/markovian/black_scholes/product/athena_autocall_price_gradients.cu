@@ -79,7 +79,7 @@ void launch_black_scholes_athena_autocall_price_gradients_cuda(
     epg::launch_path_first_sensitivities<
         mpg::CoupledDynamics,
         product::AthenaAutocallPathPolicy,
-        AthenaAutocallGradientSchedule
+        AthenaAutocallGradientSchedule, true /* ReplayTerminalInterval */
     >(
         host,
         device,

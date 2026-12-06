@@ -1,45 +1,71 @@
-# Training a conditional generator
+# Conditional generative models
 
-The generator takes financial parameters, maturity and five independent uniform draws. It returns a terminal outcome. Repeat the draw at fixed parameters to estimate a density. For equities the output is the terminal spot. For G2 the two terminal factors are generated jointly.
+The catalogue provides one conditional GAN per financial model specified without an external yield curve. Each GAN learns a terminal distribution from three million independent parameter–outcome pairs. The financial conditions $c$ comprise the model parameters and maturity. At fixed $c$, independent noise draws produce independent generated outcomes. The observable is terminal spot for equity models and the joint terminal factors for G2.
 
-## Training
+## Training pipeline
 
-Each catalogue model uses three million independent parameter–outcome pairs. Both networks have three hidden layers of 256 units with Softplus activations. They optimize the [classical logistic adversarial objective](https://arxiv.org/abs/1406.2661). A batch contains 2,000 observations. Each generator update follows five discriminator updates.
+| Setting | Catalogue configuration |
+| --- | --- |
+| Networks | Generator and discriminator each use three hidden layers of 256 units with Softplus activations ($\beta=10$). The generator takes five independent uniform draws in addition to the conditions. |
+| Optimizer | Adam for both networks, initial learning rate $10^{-4}$, betas $(0.5, 0.9)$. |
+| Batch and updates | 2,000 observations per batch. Five discriminator updates per generator update. |
+| Validation | Evaluate the exponential moving average of the generator every epoch, with decay 0.99. Keep the lowest validation score. |
+| Learning-rate schedule | Halve both learning rates after two validations without significant improvement. Minimum rate $10^{-6}$. |
+| Early stopping | Stop after six validations without significant improvement, from epoch 9 onward. Maximum 53 epochs. |
 
-Both Adam optimizers start at 0.0001. Validate the moving-average generator each epoch. Halve the learning rate after two validations without significant improvement. Stop after six such validations once nine epochs have elapsed, or at epoch 53. Keep the lowest validation score.
+## Training objective
+
+Let $Y$ be a simulator observation and $\widehat Y=G(c,Z)$ a generated observation at the same conditions. The discriminator $D(c,y)$ estimates the probability that $y$ came from the simulator. The conditional GAN uses a logistic discriminator loss and a non-saturating generator loss:
+
+```math
+\begin{aligned}
+\mathcal L_D &= -\mathbb E[\log D(c,Y)]-\mathbb E[\log(1-D(c,\widehat Y))],\\
+\mathcal L_G &= -\mathbb E[\log D(c,\widehat Y)].
+\end{aligned}
+```
+
+[Adversarial objectives](objectives.py) · [Goodfellow et al., GAN](https://arxiv.org/abs/1406.2661) · [Mirza and Osindero, conditional GAN](https://arxiv.org/abs/1411.1784) · [Abbas-Turki and Grenard, financial distributions](https://github.com/AurelienGrenard/GAN-SDE/blob/main/Generative%20Adversarial%20Networks%20for%20Financial%20Distributions.pdf)
 
 ## Validation and test
 
-The reference archive contains 128 validation settings and 128 test settings, with parameter tuples held apart from training. Each setting has two independent sets of 8,192 native simulations. One gives the comparison distribution. The other measures how much two samples from the simulator itself can differ.
+For each of 128 held-out validation conditions, compare 8,192 generated outcomes with 8,192 reference simulations. The checkpoint score averages the following quantity over conditions and output coordinates:
 
-The validation score averages two terms across settings. The first is Wasserstein distance divided by the reference standard deviation. The second is 0.1 times the absolute log ratio of generated to reference standard deviation. Lower is better. The reserved test set is evaluated after checkpoint selection.
+```math
+\frac{W_1(\mathrm{generated},\mathrm{reference})}{s_{\rm ref}}
++ 0.1\left|\log\frac{s_{\rm gen}}{s_{\rm ref}}\right|.
+```
+
+Here $W_1$ is the empirical Wasserstein distance for one output coordinate, and $s$ denotes its sample standard deviation. A second independent reference sample measures simulator-to-simulator variation. Final evaluation uses 128 separate test conditions. [Evaluation metrics](metrics.py)
+
+## Example · Heston terminal spot
+
+For $S_0=1$, the following one-year condition and noise vectors produce one terminal spot. Keeping the conditions fixed and drawing fresh noise samples the same conditional distribution.
+
+```python
+# Kappa, vol of vol, theta, rho, initial variance, maturity in years
+c = torch.tensor([[2.0, 0.30, 0.02, -0.65, 0.02, 1.0]])
+z = torch.tensor([[0.2, 0.4, 0.6, 0.8, 0.5]])
+model(c, z).item()  # 1.033469
+```
+
+Download the PyTorch generator and its companion notebook into the same folder. The notebook loads the generator and draws terminal-spot densities for three variance settings. [Heston generator and notebook](https://mlp.lpma.math.upmc.fr/#/gan/equity/markovian/heston)
 
 ## Run the Heston recipe
+
+From the repository root, with the sample dataset and reference archive specified in the [recipe](../../catalog/gan/equity/markovian/heston/samples_02/recipe.yaml):
 
 ```sh
 python catalog/gan/equity/markovian/heston/samples_02/training.py
 ```
 
-Use the source dataset and the reference archive named by the recipe to reproduce training. Inference only needs the model and its inputs.
-
-The downloadable `model.pt` accepts a condition tensor and independent uniform noise. The standalone notebook reads the input order and noise dimension from the embedded `metadata.json`.
+Each catalogue entry contains the training program (`training.py`), its settings (`recipe.yaml`) and a record of the completed run (`generation.yaml`). [Generative-model catalogue](../../catalog/gan/README.md)
 
 ## In this folder
 
-- [train.py](train.py) — Start training from a recipe or an experiment configuration.
-- [engine.py](engine.py) — Update the generator and discriminator, validate checkpoints and resume training.
-- [recipes.py](recipes.py) — Read a training recipe and export its trained model.
-- [catalogue.py](catalogue.py) — Create a training entry for a sample dataset.
-- [config.py](config.py) — Read and check training settings.
-- [data.py](data.py) — Prepare training observations and hold out evaluation conditions.
-- [models.py](models.py) — Choose the input and output coordinates for each financial model.
-- [networks.py](networks.py) — Build the conditional generator and discriminator.
-- [objectives.py](objectives.py) — Compute their adversarial losses.
-- [noise.py](noise.py) — Draw the generator’s latent inputs.
-- [references.py](references.py) — Prepare reference samples at fixed parameter values.
-- [reference_adapter.py](reference_adapter.py) · [reference_kernel.cu](reference_kernel.cu) — Run the native sampler at those conditions from Python.
-- [metrics.py](metrics.py) — Compare generated and reference distributions.
-- [evaluate.py](evaluate.py) — Evaluate a trained generator on a terminal sample dataset.
-- [sample.py](sample.py) — Draw terminal observations from a trained generator.
-- [watch.py](watch.py) — Display progress for a training run.
-- [`__init__.py`](__init__.py) — Expose the generator and discriminator classes and their constructors.
+- [train.py](train.py), [engine.py](engine.py), [watch.py](watch.py) — Training entry point, optimization, checkpointing and progress.
+- [data.py](data.py), [models.py](models.py) — Training pairs, model-specific conditions and target observables.
+- [networks.py](networks.py), [noise.py](noise.py), [objectives.py](objectives.py) — Network architectures, latent draws and adversarial losses.
+- [references.py](references.py), [reference_adapter.py](reference_adapter.py), [reference_kernel.cu](reference_kernel.cu) — Reference samples from the native simulator.
+- [metrics.py](metrics.py), [evaluate.py](evaluate.py), [sample.py](sample.py) — Distributional scores, held-out evaluation and inference.
+- [catalogue.py](catalogue.py), [recipes.py](recipes.py), [config.py](config.py) — Catalogue entries, training settings and model export.
+- [Package entry point](__init__.py).

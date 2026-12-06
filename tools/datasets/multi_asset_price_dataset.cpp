@@ -1,4 +1,4 @@
-#include "tools/datasets/json_header.hpp"
+#include "tools/datasets/price_json.hpp"
 #include "tools/datasets/multi_asset_price_dataset.hpp"
 
 #include "datasets/validation.hpp"
@@ -7,6 +7,7 @@
 #include <cmath>
 #include <map>
 #include <stdexcept>
+#include <utility>
 
 namespace ai_factory::workbench::datasets {
 namespace {
@@ -74,55 +75,6 @@ void write_dataset(
         model_references.push_back(reference(*model));
         model_families.push_back(model->at("model_family"));
     }
-    nlohmann::ordered_json results=nlohmann::ordered_json::array();
-    std::vector<std::uint32_t> model_indices(asset_count);
-    const auto correlation_slot=product_slot+1U;
-    for(std::size_t i=0U;i<result_count;++i) {
-        const auto row_index=static_cast<std::uint32_t>(i);
-        const auto product_index=
-            row_plan.selectors[product_slot].select(row_index);
-        const auto correlation_index=
-            row_plan.selectors[correlation_slot].select(row_index);
-        const auto curve_index=recipe.curve_dataset_path
-            ?row_plan.selectors[correlation_slot+1U].select(row_index):0U;
-        const auto rate_index=rate_count
-            ?row_plan.selectors[asset_count].select(row_index):0U;
-        for(std::size_t asset=0U;asset<asset_count;++asset)
-            model_indices[asset]=row_plan.selectors[asset].select(row_index);
-        if(product_index>=product.at("products").size()
-            ||correlation_index>=correlation.at("correlations").size()
-            ||(recipe.rate_model_dataset_path
-                &&rate_index>=rates.at("models").size())
-            ||(recipe.curve_dataset_path
-                &&curve_index>=curve.at("curves").size())
-            ||!std::isfinite(prices[i])
-            ||!std::isfinite(standard_errors[i])
-            ||standard_errors[i]<0.0f)
-            throw std::invalid_argument("Invalid multi-asset result row.");
-        nlohmann::ordered_json ids=nlohmann::ordered_json::array();
-        for(std::size_t asset=0U;asset<asset_count;++asset) {
-            if(model_indices[asset]
-                >=models[asset]->at("models").size())
-                throw std::invalid_argument(
-                    "Model index exceeds its mother dataset.");
-            ids.push_back(models[asset]->at("models")
-                .at(model_indices[asset]).at("id"));
-        }
-        nlohmann::ordered_json result{{"model_ids",ids}};
-        if(recipe.rate_model_dataset_path)
-            result["rate_model_id"]=rates.at("models")
-                .at(rate_index).at("id");
-        result["product_id"]=product.at("products")
-            .at(product_index).at("id");
-        result["correlation_id"]=correlation.at("correlations")
-            .at(correlation_index).at("id");
-        if(recipe.curve_dataset_path)
-            result["curve_id"]=curve.at("curves")
-                .at(curve_index).at("id");
-        result["price"]=prices[i];
-        result["standard_error"]=standard_errors[i];
-        results.push_back(std::move(result));
-    }
     nlohmann::ordered_json document{
         {"database_id",recipe.dataset_path.stem().string()},
         {"model_families",model_families},
@@ -145,9 +97,58 @@ void write_dataset(
     document["correlation_dataset"]=reference(correlation);
     if(recipe.curve_dataset_path)
         document["curve_dataset"]=reference(curve);
-    document=ordered_dataset_header(document);
-    document["results"]=std::move(results);
-    write_json_file(recipe.dataset_path,document);
+    write_price_json(recipe.dataset_path, document, [&](std::ostream& stream) {
+        std::vector<std::uint32_t> model_indices(asset_count);
+        const auto correlation_slot=product_slot+1U;
+        for(std::size_t i=0U;i<result_count;++i) {
+            const auto row_index=static_cast<std::uint32_t>(i);
+            const auto product_index=
+                row_plan.selectors[product_slot].select(row_index);
+            const auto correlation_index=
+                row_plan.selectors[correlation_slot].select(row_index);
+            const auto curve_index=recipe.curve_dataset_path
+                ?row_plan.selectors[correlation_slot+1U].select(row_index):0U;
+            const auto rate_index=rate_count
+                ?row_plan.selectors[asset_count].select(row_index):0U;
+            for(std::size_t asset=0U;asset<asset_count;++asset)
+                model_indices[asset]=row_plan.selectors[asset].select(row_index);
+            if(product_index>=product.at("products").size()
+                ||correlation_index>=correlation.at("correlations").size()
+                ||(recipe.rate_model_dataset_path
+                    &&rate_index>=rates.at("models").size())
+                ||(recipe.curve_dataset_path
+                    &&curve_index>=curve.at("curves").size())
+                ||!std::isfinite(prices[i])
+                ||!std::isfinite(standard_errors[i])
+                ||standard_errors[i]<0.0f)
+                throw std::invalid_argument("Invalid multi-asset result row.");
+            nlohmann::ordered_json ids=nlohmann::ordered_json::array();
+            for(std::size_t asset=0U;asset<asset_count;++asset) {
+                if(model_indices[asset]
+                    >=models[asset]->at("models").size())
+                    throw std::invalid_argument(
+                        "Model index exceeds its mother dataset.");
+                ids.push_back(models[asset]->at("models")
+                    .at(model_indices[asset]).at("id"));
+            }
+            auto result = nlohmann::ordered_json::object();
+            if (recipe.result_ids == ResultIdFormat::ZeroBased) result["id"] = i;
+            result["model_ids"] = std::move(ids);
+            if(recipe.rate_model_dataset_path)
+                result["rate_model_id"]=rates.at("models")
+                    .at(rate_index).at("id");
+            result["product_id"]=product.at("products")
+                .at(product_index).at("id");
+            result["correlation_id"]=correlation.at("correlations")
+                .at(correlation_index).at("id");
+            if(recipe.curve_dataset_path)
+                result["curve_id"]=curve.at("curves")
+                    .at(curve_index).at("id");
+            result["price"]=prices[i];
+            result["standard_error"]=standard_errors[i];
+            write_price_row(stream, result, i + 1U == result_count, true);
+        }
+    });
     validate_price_dataset_file(recipe.dataset_path);
     auto receipt=execution;
     if(!receipt.is_object())

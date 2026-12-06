@@ -46,7 +46,8 @@ int generate_homogeneous_equity_cir_prices(
     const std::string& product_path,const std::string& output_path,
     const std::string& generation_path,const std::string& option_side,
     std::uint64_t seed,CrossAssetBatchGeometry geometry={128U,0U,256U,1U,1U,1U},
-    std::size_t path_chunk=8192U, const std::string& slot_revision="01"
+    std::size_t path_chunk=8192U, const std::string& slot_revision="01",
+    datasets::ResultIdFormat result_ids=datasets::ResultIdFormat::ZeroBased
 ) {
     using E=RowIndexExpression;
     constexpr bool use_cir = std::is_same_v<Rate, model::fixed_income::cir::CorrelatedRatePolicy>;
@@ -108,7 +109,7 @@ int generate_homogeneous_equity_cir_prices(
         return 0;
     }
     datasets::MultiAssetPriceDatasetRecipe recipe{
-        models,product_path,corr_path,std::nullopt,output_path,generation_path,"",rate_path,option_side};
+        models,product_path,corr_path,std::nullopt,output_path,generation_path,"",rate_path,option_side,result_ids};
     datasets::write_multi_asset_price_dataset(recipe,plan,run.prices,run.standard_errors,paths,seed,
         {{"engine","homogeneous_five_equity_"+rate_name+"_mc"},{"dt",1.0/504.0},{"steps_per_business_day",2},
          {"team_size",TeamSize},{"rows_per_launch",geometry.rough_rows_per_launch},
