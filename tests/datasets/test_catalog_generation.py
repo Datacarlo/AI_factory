@@ -200,13 +200,18 @@ class GenerationTests(unittest.TestCase):
         self.assertTrue(any("/markovian/" in job["recipe"] for job in stochastic))
         self.assertTrue(any("/rough/" in job["recipe"] for job in stochastic))
         self.assertTrue(any("/fixed_income/" in job["recipe"] for job in stochastic))
-        for kind in ("prices", "price_gradients"):
-            self.assertEqual(
-                sum(job["kind"] == kind
-                    and "zero_coupon_bond_up_and_out_calls" in job["target"]
-                    for job in stochastic),
-                26,
-            )
+        # Publication moves leaves between the public and unpublished catalogues.
+        # Compare with the public barrier recipes present in this checkout.
+        public = campaign.ROOT / "catalog/single_asset/fixed_income"
+        barrier_recipes = {
+            path.relative_to(campaign.ROOT).as_posix()
+            for path in public.glob("**/zero_coupon_bond_up_and_out_calls/*/recipe.yaml")
+        }
+        self.assertEqual(
+            {job["recipe"] for job in stochastic
+             if "zero_coupon_bond_up_and_out_calls" in job["target"]},
+            barrier_recipes,
+        )
 
     def test_price_plan_uses_recipe_path_count(self):
         inputs = self.root / "price-inputs"

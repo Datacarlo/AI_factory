@@ -646,6 +646,12 @@ def render_bindings(output_root, specifications, template_root, write_generated)
                 "closed_form_policy", ""
             ),
             "schedule": product_metadata.get("schedule", ""),
+            "calendar_replay": (
+                ", true /* ReplayTerminalInterval */"
+                if spec.pricing.model == "black_scholes" and spec.pricing.product in {
+                    "athena_autocall", "cliquet", "phoenix_autocall", "phoenix_memory_autocall"
+                } else ""
+            ),
             "path_exact_transition": (
                 "true" if product_metadata.get("exact_transition", False)
                 else "false"

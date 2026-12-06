@@ -12,6 +12,8 @@
 
 namespace ai_factory::workbench::datasets {
 
+enum class ResultIdFormat { ZeroBased, LegacyOmitted };
+
 struct MultiAssetPriceDatasetRecipe {
     std::vector<std::filesystem::path> model_dataset_paths;
     std::filesystem::path product_dataset_path;
@@ -22,6 +24,7 @@ struct MultiAssetPriceDatasetRecipe {
     std::string url;
     std::optional<std::filesystem::path> rate_model_dataset_path;
     std::string option_side = "call";
+    ResultIdFormat result_ids = ResultIdFormat::ZeroBased;
 };
 
 void write_multi_asset_price_dataset(

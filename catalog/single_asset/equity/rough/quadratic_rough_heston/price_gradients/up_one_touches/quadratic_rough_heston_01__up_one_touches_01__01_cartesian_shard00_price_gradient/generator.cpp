@@ -30,6 +30,7 @@ int main() {
             pg::SensitivityStrategy::node_graph
         };
         recipe.reconstructible_sensitivities = {{"product.cash_payoff", "price / product.cash_payoff", "standard_error / product.cash_payoff"}};
+        recipe.shortest_json_decimals = true;
         const auto models = binding::load_models(recipe.model_input);
         const auto products = product::load_up_one_touches(recipe.product_input);
         using Graph = binding::UpOneTouchNodeGraph<

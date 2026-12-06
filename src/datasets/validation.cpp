@@ -419,7 +419,7 @@ void validate_compact_price_dataset(const nlohmann::json& document) {
         if (has_rate_model) require_string(row, "rate_model_id", "Price", id);
         require_string(row, "product_id", "Price", id);
         if (has_curve) require_string(row, "curve_id", "Price", id);
-        if (!multi_asset && row.contains("id")
+        if (row.contains("id")
             && (!row.at("id").is_number_unsigned()
                 || row.at("id").get<std::size_t>() != observation_index))
             reject("Price", id, "observation id must match its zero-based result index.");

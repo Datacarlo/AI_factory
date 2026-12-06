@@ -1,6 +1,6 @@
 # Reading a dataset
 
-**Samples** pair model parameters and maturity with simulated values. **Single-asset pricing rows** give the model parameters, product parameters, optional curve, price and available sensitivities. **Multi-asset rows** refer to supporting datasets by ID.
+**Samples** pair model parameters and maturity with simulated values. **Single-asset pricing rows** give the model parameters, product parameters, optional curve, price and available sensitivities. **Multi-asset rows** start with an integer `id`, the zero-based position in `results`. Earlier releases use the position in `results` implicitly. Each entry of `model_ids` selects a row in its own asset parameter table, in header order. Product, rate, curve and correlation IDs select rows in their respective tables when applicable.
 
 ## Units and uncertainty
 

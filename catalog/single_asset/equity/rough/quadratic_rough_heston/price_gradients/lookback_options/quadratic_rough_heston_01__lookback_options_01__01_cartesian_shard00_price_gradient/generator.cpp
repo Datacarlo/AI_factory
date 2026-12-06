@@ -29,6 +29,7 @@ int main() {
             pg::SensitivityOrders::first, {},
             pg::SensitivityStrategy::node_graph
         };
+        recipe.shortest_json_decimals = true;
         const auto models = binding::load_models(recipe.model_input);
         const auto products = product::load_lookback_options(recipe.product_input);
         using Graph = binding::LookbackOptionNodeGraph<

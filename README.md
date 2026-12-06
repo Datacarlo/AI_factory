@@ -11,6 +11,7 @@ AI Factory provides financial datasets and neural networks for quantitative fina
 | [Catalogue](catalog/README.md) | Find the inputs, settings and script for a particular dataset or network. |
 | [Pricing library](src/README.md) | Read the model equations, payoff definitions and numerical methods. |
 | [Learning](learning/README.md) | Train a fast pricer on prices and gradients, or a generator on simulated samples. |
+| [References](articles/README.md) | Find the papers behind the models, simulation schemes and training methods. |
 | [Tools](tools/README.md) | Generate a dataset and check its contents. |
 | [Build modules](cmake/README.md) | Find the CMake definitions for libraries, generators and tests. |
 | [Tests](tests/README.md) | Check model dynamics, payoffs and training code. |

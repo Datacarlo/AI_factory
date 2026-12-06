@@ -31,6 +31,7 @@ int main() {
             pg::SensitivityStrategy::node_graph
         };
         recipe.option_side = "put";
+        recipe.shortest_json_decimals = true;
         const auto models = binding::load_models(recipe.model_input);
         const auto products = product::load_down_and_in_options(recipe.product_input);
         using Graph = binding::DownAndInOptionNodeGraph<

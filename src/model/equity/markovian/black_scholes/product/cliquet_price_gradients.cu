@@ -79,7 +79,7 @@ void launch_black_scholes_cliquet_price_gradients_cuda(
     epg::launch_path_first_sensitivities<
         mpg::CoupledDynamics,
         product::CliquetPathPolicy,
-        CliquetGradientSchedule
+        CliquetGradientSchedule, true /* ReplayTerminalInterval */
     >(
         host,
         device,

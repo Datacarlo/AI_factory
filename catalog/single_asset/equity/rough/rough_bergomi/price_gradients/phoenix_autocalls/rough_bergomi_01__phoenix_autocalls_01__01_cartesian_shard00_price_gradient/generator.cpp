@@ -28,6 +28,7 @@ int main() {
             pg::SensitivityOrders::first, {},
             pg::SensitivityStrategy::node_graph
         };
+        recipe.shortest_json_decimals = true;
         const auto models = binding::load_models(recipe.model_input);
         const auto products = product::load_phoenix_autocalls(recipe.product_input);
         using Graph = binding::PhoenixAutocallNodeGraph<

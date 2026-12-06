@@ -8,5 +8,5 @@ int main(int argc,char** argv) {
         argc,argv,wb::model::equity::black_scholes::load_models,wb::product::load_basket_down_and_out_calls,
         "equity/markovian/black_scholes","black_scholes",{"spot"},
         "datasets/parameters/product/basket_down_and_out_call/basket_down_and_out_calls_multi_02.json","datasets/multi_asset/basket_down_and_out_call/five_black_scholes_cir_basket_down_and_out_calls_100k_01.json","catalog/multi_asset/basket_down_and_out_call/five_black_scholes_cir_basket_down_and_out_calls_100k_01/generation.yaml","call",202611040700ULL,
-        wb::offline::pricing::CrossAssetBatchGeometry{128U,0U,256U,1U,1U,1U},8192U);
+        wb::offline::pricing::CrossAssetBatchGeometry{128U,0U,256U,1U,1U,1U},8192U,"01",wb::datasets::ResultIdFormat::LegacyOmitted);
 }

@@ -14,7 +14,7 @@ Keep the central regression coefficients. At each allowed date, compare bumped e
 
 Compare prices on the same held-out contracts. When comparing gradient errors, identify the replay used as the target. The catalogue records the convention for both the dataset and its fast pricers.
 
-See [Longstaff and Schwartz](https://doi.org/10.1093/rfs/14.1.113) for the regression method and [Capriotti, Jiang and Macrina](https://doi.org/10.3233/AF-170201) for the role of the exercise boundary in sensitivities.
+See [Longstaff and Schwartz](https://doi.org/10.1093/rfs/14.1.113) for the regression method and [Capriotti, Jiang and Macrina](https://doi.org/10.3233/AF-170201) for the role of the exercise boundary in sensitivities. [Belomestny, Milstein and Schoenmakers](https://doi.org/10.1007/s10203-009-0101-z) study regression-based Bermudan sensitivities. The two replay definitions above specify the estimators used here.
 
 ## In this folder
 

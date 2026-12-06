@@ -9,6 +9,10 @@
 /catalog_unpublished/
 /work/
 
+# Publish the bibliography. Local reading copies stay outside Git.
+!/articles/
+/articles/*.pdf
+
 # Editor and operating-system files.
 .vscode/
 .DS_Store

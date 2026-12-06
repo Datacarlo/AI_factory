@@ -76,7 +76,7 @@ ${price_only_time_arguments}            configuration.threads_per_block,
     epg::launch_path_first_sensitivities<
         mpg::CoupledDynamics,
         ${sensitivity_policy},
-        ${product_type}GradientSchedule
+        ${product_type}GradientSchedule${calendar_replay}
     >(
         host,
         device,
