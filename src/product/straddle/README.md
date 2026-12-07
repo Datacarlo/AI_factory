@@ -1,6 +1,6 @@
 # Straddle
 
-The terminal payment is the absolute distance between spot and strike.
+Pay the absolute distance between the terminal spot and the strike.
 
 ```math
 |S_T-K|.
@@ -12,10 +12,10 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `strike` | Ratio to the issue spot S₀. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $K/S_0$ | `strike` | Strike as a fraction of the issue spot. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
 
 ### Fast-pricer inputs
 

@@ -1,6 +1,6 @@
 # Double knock-out options
 
-Pay the vanilla option at maturity only if every monitored spot stays strictly inside the corridor.
+Pay intrinsic value at maturity only if every observed spot stays strictly inside the corridor. Monitoring includes inception and maturity.
 
 ```math
 \mathbf1_{\{\min_j S_{t_j} \gt L,\ \max_j S_{t_j} \lt U\}}\max\{s(S_T-K),0\}.
@@ -12,12 +12,12 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `strike` | Ratio to the issue spot S₀. |
-| `lower_barrier` | Ratio to the issue spot S₀. |
-| `upper_barrier` | Ratio to the issue spot S₀. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $K/S_0$ | `strike` | Strike as a fraction of the issue spot. |
+| $L/S_0$ | `lower_barrier` | Lower barrier as a fraction of the issue spot. |
+| $U/S_0$ | `upper_barrier` | Upper barrier as a fraction of the issue spot. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
 
 ### Fast-pricer inputs
 

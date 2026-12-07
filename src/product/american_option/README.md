@@ -1,6 +1,6 @@
 # American call and put
 
-The holder can exercise for intrinsic value or continue. The price is the largest expected discounted payoff over admissible exercise times τ.
+Exercise for intrinsic value on the pricing grid, up to and including maturity. $D(0,\tau)$ discounts the exercise payment.
 
 ```math
 V_0=\sup_{\tau\in\mathcal T}\mathbb E[D(0,\tau)\max\{s(S_\tau-K),0\}].
@@ -12,11 +12,11 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `strike` | Ratio to the issue spot S₀. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
-| `exercise_interval` | Business days between exercise dates. |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $K/S_0$ | `strike` | Strike as a fraction of the issue spot. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
+| $\Delta_{\mathrm{ex}}$ | `exercise_interval` | Business days between numerical exercise dates. |
 
 ### Fast-pricer inputs
 

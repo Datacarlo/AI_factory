@@ -1,6 +1,6 @@
 # Asset-or-nothing options
 
-Pay one unit of the asset at maturity if the terminal spot satisfies the strike condition.
+Deliver the terminal asset if the strike condition holds.
 
 ```math
 S_T\,\mathbf 1_{\{s(S_T-K) \gt 0\}}.
@@ -12,10 +12,10 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `strike` | Ratio to the issue spot S₀. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $K/S_0$ | `strike` | Strike as a fraction of the issue spot. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
 
 ### Fast-pricer inputs
 

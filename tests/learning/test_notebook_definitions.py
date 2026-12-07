@@ -27,3 +27,18 @@ def test_curve_and_payoff_are_distinct():
     assert text.index('## Model dynamics') < text.index('## Initial curve') < text.index('## Contract payoff')
     assert '`tau2`' in text and '`strike_spread`' in text and '$e=-1$' in text
     assert '## In this folder' not in text
+
+
+def test_contract_section_contains_formula_and_source_parameter_table():
+    base = 'fast_pricers/single_asset/equity/markovian/'
+    def payoff(model):
+        path = base + model + '/european_calls/european_call.ipynb'
+        return introduction(path).split('## Contract payoff\n\n')[1]
+
+    heston = payoff('heston')
+    assert heston.count('$$') == 2
+    assert '| Symbol | Dataset field | Meaning |' in heston
+    assert '| $K/S_0$ | `strike` |' in heston
+    assert '###' not in heston and 'spot bump' not in heston
+    assert 'absolute spot units' not in heston
+    assert 'Pass `strike` in absolute spot units.' in payoff('sabr')

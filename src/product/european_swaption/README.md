@@ -1,6 +1,6 @@
 # European swaptions
 
-At the single exercise date, value the right to enter a fixed-for-floating swap.
+At $S$, the holder may enter the swap at the fixed rate $K$ agreed at issue. $A$ is the swap annuity and $F$ its forward par rate.
 
 ```math
 A(t)=\sum_{T_i \gt t}\delta_iP(t,T_i),\quad F(t)=\frac{1-P(t,T_n)}{A(t)},\quad E(t)=N\max\{e\,A(t)(F(t)-K),0\}.
@@ -18,14 +18,14 @@ With an initial par rate of 3% and a quoted `strike` of 0.005, the payer has the
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `notional` | Contract notional N. |
-| `strike` | Annualized decimal spread from the initial par swap rate. A spread of 0.005 means +50 bp. |
-| `exercise_time` | Exercise date and underlying swap start T_e in business days. |
-| `payment_interval` | Constant number of business days between fixed-leg payments. |
-| `payment_count` | Number of fixed-leg payments. |
-| `accrual_fraction` | Constant contractual year fraction delta for each coupon. |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $N$ | `notional` | Contract notional. |
+| $s_K$ | `strike` | Spread over the initial par swap rate (network input `strike_spread`). |
+| $S$ | `exercise_time` | Exercise and swap start in business days (`exercise_time_years` in years). |
+| $\Delta$ | `payment_interval` | Payment interval in business days (`payment_interval_years` in years). |
+| $n$ | `payment_count` | Number of payments; `swap_duration_years` is $n\Delta$ in years. |
+| $\delta_i$ | `accrual_fraction` | Contractual year fraction for each coupon. |
 
 ### Fast-pricer inputs
 

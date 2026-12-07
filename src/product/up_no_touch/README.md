@@ -1,6 +1,6 @@
 # Up no-touch
 
-Pay cash at maturity if every monitored spot stays strictly below the upper barrier.
+Pay cash at maturity if the observed spot stays strictly below the upper barrier at every monitoring date. Monitoring includes inception and maturity.
 
 ```math
 C\,\mathbf1_{\{\max_j S_{t_j} \lt B\}}.
@@ -12,11 +12,11 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `barrier` | Ratio to the issue spot S₀. |
-| `cash_payoff` | Cash amount paid at maturity without a touch. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $B/S_0$ | `barrier` | Barrier as a fraction of the issue spot. |
+| $C$ | `cash_payoff` | Cash payment at maturity. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
 
 ### Fast-pricer inputs
 

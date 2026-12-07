@@ -1,6 +1,6 @@
 # Co-terminal Bermudan swaptions
 
-At each exercise date the holder can enter the remaining swap. All exercise opportunities share a final swap maturity.
+At each exercise date, enter the remaining swap for $E(t)$ or continue. $A$ and $F$ are its remaining annuity and par rate. The fixed rate $K$ is set at issue.
 
 ```math
 A(t)=\sum_{T_i \gt t}\delta_iP(t,T_i),\quad F(t)=\frac{1-P(t,T_n)}{A(t)},\quad E(t)=N\max\{e\,A(t)(F(t)-K),0\}.
@@ -18,15 +18,15 @@ Exercise dates start at S, spaced by the payment interval. Later exercise leaves
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `notional` | Contract notional N. |
-| `strike` | Annualized decimal spread from the initial par swap rate. A spread of 0.005 means +50 bp. |
-| `accrual_fraction` | Constant contractual coupon year fraction delta. |
-| `first_exercise_time` | First exercise and initial swap-start date in business days. |
-| `payment_interval` | Business days between payments and exercise opportunities. |
-| `payment_count` | Payments from first exercise to final maturity. |
-| `exercise_count` | Co-terminal exercise opportunities. |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $N$ | `notional` | Contract notional. |
+| $s_K$ | `strike` | Spread over the initial par swap rate (network input `strike_spread`). |
+| $\delta_i$ | `accrual_fraction` | Contractual year fraction for each coupon. |
+| $S$ | `first_exercise_time` | First exercise in business days (`first_exercise_time_years` in years). |
+| $\Delta$ | `payment_interval` | Payment interval in business days (`payment_interval_years` in years). |
+| $n$ | `payment_count` | Number of payments; `swap_duration_years` is $n\Delta$ in years. |
+| $m$ | `exercise_count` | Number of exercise dates; `exercise_horizon_years` is $(m-1)\Delta$ in years. |
 
 ### Fast-pricer inputs
 

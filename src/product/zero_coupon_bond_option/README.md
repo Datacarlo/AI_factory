@@ -1,6 +1,6 @@
 # Zero-coupon bond calls and puts
 
-At option expiry, compare the price of the underlying zero-coupon bond with its fixed strike.
+At expiry $T$, pay intrinsic value on a unit bond maturing at $U$.
 
 ```math
 K=q_K\frac{P(0,U)}{P(0,T)},\qquad N\max\{s(P(T,U)-K),0\}.
@@ -10,12 +10,12 @@ Here s = +1 for a call and −1 for a put. The underlying bond pays one at U. Th
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `notional` | Normalized contract notional. |
-| `strike` | Dimensionless strike ratio to P(0,U)/P(0,T). |
-| `option_expiry` | Option expiry T in business days. |
-| `bond_maturity` | Underlying bond maturity U > T in business days. |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $N$ | `notional` | Contract notional. |
+| $q_K$ | `strike` | Strike ratio: $K=q_K P(0,U)/P(0,T)$. |
+| $T$ | `option_expiry` | Option expiry in business days (`option_expiry_years` in years). |
+| $U$ | `bond_maturity` | Bond maturity in business days (`bond_maturity_years` in years). |
 
 ### Fast-pricer inputs
 

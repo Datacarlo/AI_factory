@@ -1,6 +1,6 @@
 # Cash-or-nothing options
 
-Pay a fixed cash amount at maturity if the terminal spot satisfies the strike condition.
+Pay the fixed cash amount at maturity if the strike condition holds.
 
 ```math
 C\,\mathbf 1_{\{s(S_T-K) \gt 0\}}.
@@ -12,11 +12,11 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `strike` | Ratio to the issue spot S₀. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
-| `cash_payoff` | Cash amount paid when the side-oriented trigger is met. |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $K/S_0$ | `strike` | Strike as a fraction of the issue spot. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
+| $C$ | `cash_payoff` | Cash payment at maturity. |
 
 ### Fast-pricer inputs
 
