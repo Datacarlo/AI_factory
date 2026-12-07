@@ -1,0 +1,28 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/samples/equity/rough/rough_stein_stein/rough_stein_stein_samples_01.json
+    sha256: 81756f73a0612a5f437fa7b84a31a74c46adf4467e652438a06a410cefd7b54a
+  reference:
+    path: gan/equity/rough/rough_stein_stein/reference.npz
+    sha256: 99e6b9d322d378df587c81810b3b41d8af20811516c1d1c29473bf495b508667
+output:
+  model:
+    path: gan/equity/rough/rough_stein_stein/gan_rough_stein_stein.pt
+    sha256: 67fcdb14978896616c712b9be67f418c5072f6e73552ef68327a849ff243e340
+  metrics:
+    path: gan/equity/rough/rough_stein_stein/metrics.json
+    sha256: 66b0c97d228637df47714002a837b49c5518d6b1a2e7ac53de353baa03a3ed04
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

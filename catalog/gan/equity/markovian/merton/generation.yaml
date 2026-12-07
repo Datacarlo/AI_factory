@@ -1,0 +1,28 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/samples/equity/markovian/merton/merton_samples_01.json
+    sha256: 2d328f520f8cfd148b3949ec23f52ed287a9c4fb6ce0c07b585103525bc150be
+  reference:
+    path: gan/equity/markovian/merton/reference.npz
+    sha256: 4dec38da7e47e9bf79e2aca477fa936f97359e6fbe1b44208892a4b780e58ba8
+output:
+  model:
+    path: gan/equity/markovian/merton/gan_merton.pt
+    sha256: fe09b0532c339a424b072af25ea50fd14e8c83f2126e2a435fe320193b9c66b7
+  metrics:
+    path: gan/equity/markovian/merton/metrics.json
+    sha256: 65e82af38cf962c4f5fefcf63e5b417fef5bca7d05beeb8e5df81c9ff7bce72c
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

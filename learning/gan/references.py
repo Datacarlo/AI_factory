@@ -92,15 +92,17 @@ def create_reference(root, recipe, *, nvcc='nvcc', architecture=None):
         raise FileNotFoundError('Download the reference archive supplied with this trained GAN; its original conditions are required to reproduce training')
     dataset = collection_path(root, reference['conditions_dataset']['path'], 'datasets')
     spec = MODELS[recipe['model']]
-    print('Reference: reading grouped conditions', dataset, flush=True)
-    grouped = prepare_terminal_dataset(dataset, cache_root=root/'work/learning/gan/cache',
+    print('Reference: reading independent reference conditions', dataset, flush=True)
+    candidate_source = prepare_terminal_dataset(dataset, cache_root=root/'work/learning/gan/cache',
                                        observables=list(spec.observables))
-    if grouped.schema.database_id != reference['conditions_dataset']['id']:
+    if candidate_source.schema.database_id != reference['conditions_dataset']['id']:
         raise ValueError('Reference source dataset ID mismatch')
+    if candidate_source.schema.paths_per_parameter != 1:
+        raise ValueError('Reference candidates must have one path per parameter')
     groups = reference['groups_per_split']
     rng = np.random.default_rng(reference['selection_seed'])
-    columns = [grouped.schema.conditioning_names.index(n) for n in spec.conditions]
-    candidates = np.asarray(grouped.conditions[::grouped.schema.paths_per_parameter])[:, columns]
+    columns = [candidate_source.schema.conditioning_names.index(n) for n in spec.conditions]
+    candidates = np.asarray(candidate_source.conditions)[:, columns]
     # With few parameters (notably BS), independent float32 draws can coincide.
     # Exclude these model tuples before choosing holdouts, ignoring maturity.
     from .data import parameter_keys
@@ -113,17 +115,15 @@ def create_reference(root, recipe, *, nvcc='nvcc', architecture=None):
     train = prepare_terminal_dataset(train_path, cache_root=root/'work/learning/gan/cache/source',
                                      observables=list(spec.observables))
     train_columns = [train.schema.conditioning_names.index(n) for n in spec.conditions]
-    # Grouped training reserves these model tuples later, including all their paths.
-    if recipe['data']['training_rows'] != 'exclude_reference_parameters':
-        for start in range(0, train.schema.row_count, 65536):
-            batch = np.asarray(train.conditions[start:start+65536])[:,train_columns]
-            eligible &= ~np.isin(keys, parameter_keys(batch))
+    for start in range(0, train.schema.row_count, 65536):
+        batch = np.asarray(train.conditions[start:start+65536])[:,train_columns]
+        eligible &= ~np.isin(keys, parameter_keys(batch))
     print('Reference: eligible parameter groups', int(eligible.sum()), '/', len(eligible), flush=True)
     ids = rng.choice(np.flatnonzero(eligible), 2*groups, replace=False)
     conditions = candidates[ids]
     if 'spot' in spec.fixed:
-        spot = grouped.schema.conditioning_names.index('spot')
-        if not np.all(grouped.conditions[ids*grouped.schema.paths_per_parameter, spot] == 1):
+        spot = candidate_source.schema.conditioning_names.index('spot')
+        if not np.all(candidate_source.conditions[ids, spot] == 1):
             raise ValueError('This reference adapter requires fixed unit spot')
     print('Reference: compiling and simulating', recipe['model'], flush=True)
     values = simulate(root, recipe['model'], conditions,

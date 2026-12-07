@@ -2,9 +2,9 @@
 
 Choose a model under [equity](equity/) or [fixed income](fixed_income/). Each network learns a terminal distribution from simulated samples. To draw several outcomes for the same parameters and maturity, vary the latent noise.
 
-Each entry contains a training script and a recipe identifying its sample dataset. See the [training guide](../../learning/gan/README.md) for the network and its validation, or browse the [recipe inventory](manifest.json).
+Each model folder contains its training script, recipe and generation record. The recipe identifies the IID training dataset. See the [training guide](../../learning/gan/README.md) for the network and its validation, or browse the [recipe inventory](manifest.json).
 
-The exported checkpoint is named `gan-<recipe-id>.pt`. The tutorial opens this file directly.
+The exported checkpoint is named `gan_<model>.pt`. The tutorial opens this file directly.
 
 ## In this folder
 
