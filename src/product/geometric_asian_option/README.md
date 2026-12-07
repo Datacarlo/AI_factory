@@ -1,6 +1,6 @@
 # Geometric Asian options
 
-Apply the call or put payoff to the geometric mean of the observed spots.
+Pay on the geometric mean of the fixings, including inception and maturity.
 
 ```math
 A=\left(\prod_{j=0}^n S_{t_j}\right)^{1/(n+1)},\qquad \max\{s(A-K),0\}.
@@ -12,10 +12,10 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `strike` | Ratio to the issue spot S₀. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $K/S_0$ | `strike` | Strike as a fraction of the issue spot. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
 
 ### Fast-pricer inputs
 

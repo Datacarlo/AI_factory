@@ -72,15 +72,28 @@ def introduction(path):
     else:
         name = parts[-2]
         product = Path('src/product', product_family(name), 'README.md')
-        body = read(product).split('\n', 1)[1].split('## In this folder', 1)[0].strip()
-        body = body.replace('## Dataset parameters', '### Contract parameters').replace('## Monitoring', '### Monitoring')
-        side = ''
-        if name.endswith(('_calls', '_puts')) and product.parent.name != 'zero_coupon_bond_up_and_out':
-            side = 'This notebook prices the call ($s=+1$).' if name.endswith('_calls') else 'This notebook prices the put ($s=-1$).'
+        doc = read(product)
+        definition, parameters = doc.split('## Dataset parameters', 1)
+        summary = definition.split('\n\n')[1].strip()
+        family = product.parent.name
+        if name.endswith(('_calls', '_puts')) and family != 'zero_coupon_bond_up_and_out':
+            side = '+1' if name.endswith('_calls') else '-1'
+            summary += f' Here $s={side}$.'
         elif name.endswith('_swaptions') or name in ('caplets', 'floorlets'):
-            positive = 'payer' in name or name == 'caplets'
-            side = f'This notebook uses $e={"+1" if positive else "-1"}$.'
-        blocks.extend(['## Contract payoff', *([side] if side else []), markdown(body, product)])
+            side = '+1' if 'payer' in name or name == 'caplets' else '-1'
+            summary += f' Here $e={side}$.'
+        equations = re.findall(r'(?ms)^```math\n.*?\n```$', definition)
+        if not equations:
+            raise ValueError(f'Missing payoff formula in {product}')
+        if model.parent.name in ('cev', 'sabr', 'rough_sabr'):
+            # These networks take spot as an input and use absolute spot-linked levels.
+            quoted = re.search(r'When spot is a network input, pass (.*?) in absolute spot units', parameters)
+            if quoted:
+                summary += f' Pass {quoted[1]} in absolute spot units.'
+            if 'autocall' in family:
+                summary += ' Set `reference_spot` to the spot fixed at issue.'
+        blocks.extend(['## Contract payoff', markdown(summary, product),
+                       markdown('\n\n'.join(equations), product), markdown(table(parameters), product)])
     return '\n\n'.join(blocks)
 
 

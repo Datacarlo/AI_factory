@@ -1,6 +1,6 @@
 # Athena autocall
 
-At the first qualifying fixing, return principal and the gain accumulated since issue.
+At the first fixing with spot at or above $A$, repay principal plus accrued coupons. Otherwise apply the maturity redemption below. $S_{\mathrm{ref}}$ is the issue spot.
 
 ```math
 \text{Call at fixing }j:\quad 1+jc.\qquad\text{Surviving redemption at }T:\quad \begin{cases}1+nc&S_T\ge A,\\1&H\le S_T \lt A,\\S_T/S_{\mathrm{ref}}&\text{otherwise}.\end{cases}
@@ -12,13 +12,13 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
-| `observation_interval` | Business days between observation dates. |
-| `autocall_barrier` | Ratio to the issue spot S₀. |
-| `protection_barrier` | Ratio to the issue spot S₀. |
-| `annual_coupon_rate` | Annual gain rate accumulated until redemption. |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
+| $\Delta$ | `observation_interval` | Fixing interval in business days (`observation_interval_years` in years). |
+| $A/S_{\mathrm{ref}}$ | `autocall_barrier` | Early redemption level relative to the issue spot. |
+| $H/S_{\mathrm{ref}}$ | `protection_barrier` | Capital protection level relative to the issue spot. |
+| $c/\Delta$ | `annual_coupon_rate` | Annual coupon rate; $c$ is the coupon per fixing. |
 
 ### Fast-pricer inputs
 

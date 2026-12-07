@@ -1,6 +1,6 @@
 # Up one-touch
 
-Pay cash at maturity if spot reaches the upper barrier on any monitoring date.
+Pay cash at maturity if the observed spot reaches or exceeds the upper barrier at least once. Monitoring includes inception and maturity.
 
 ```math
 C\,\mathbf1_{\{\max_j S_{t_j}\ge B\}}.
@@ -12,11 +12,11 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `barrier` | Ratio to the issue spot S₀. |
-| `cash_payoff` | Cash amount paid at maturity after a touch. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $B/S_0$ | `barrier` | Barrier as a fraction of the issue spot. |
+| $C$ | `cash_payoff` | Cash payment at maturity. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
 
 ### Fast-pricer inputs
 

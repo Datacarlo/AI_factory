@@ -1,6 +1,6 @@
 # Forward-start options
 
-Set the strike from the spot observed at reset. Settle the option at maturity.
+Fix the strike at reset and pay intrinsic value at maturity.
 
 ```math
 K=mS_R,\qquad \max\{s(S_T-K),0\}.
@@ -10,11 +10,11 @@ Here s = +1 for a call and −1 for a put. The strike is fixed at reset R on eac
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `moneyness` | Strike multiplier applied to the reset spot. |
-| `reset_time` | Business day when the floating strike is fixed. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $m$ | `moneyness` | Strike multiplier at reset. |
+| $R$ | `reset_time` | Reset date in business days (`reset_time_years` in years). |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
 
 ### Fast-pricer inputs
 

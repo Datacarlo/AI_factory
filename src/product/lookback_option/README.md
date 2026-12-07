@@ -1,6 +1,6 @@
 # Fixed-strike lookback call
 
-At maturity, compare the largest observed spot with the fixed strike.
+Pay on the highest observed spot, including inception and maturity.
 
 ```math
 \max\left\{\max_{j=0,\dots,n}S_{t_j}-K,0\right\}.
@@ -12,10 +12,10 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `strike` | Ratio to the issue spot S₀. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $K/S_0$ | `strike` | Strike as a fraction of the issue spot. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
 
 ### Fast-pricer inputs
 

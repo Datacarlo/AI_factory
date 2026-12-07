@@ -1,6 +1,6 @@
 # European call and put
 
-Compare the terminal spot with the strike. The holder receives the positive intrinsic value at maturity.
+Pay intrinsic value at maturity.
 
 ```math
 \max\{s(S_T-K),0\}
@@ -12,10 +12,10 @@ With an issue spot of 100, a quoted `strike` of 0.95 fixes K at 95. A spot bump 
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `strike` | Ratio to the issue spot S₀. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $K/S_0$ | `strike` | Strike as a fraction of the issue spot. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
 
 ### Fast-pricer inputs
 

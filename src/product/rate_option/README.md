@@ -1,6 +1,6 @@
 # Caplets and floorlets
 
-The rate observed at fixing determines a single payment at the end of the accrual period.
+Fix the simple forward rate at $F$ and pay at $U$.
 
 ```math
 L=\frac{1/P(F,U)-1}{\delta},\quad K=\frac{P(0,F)/P(0,U)-1}{\delta}+s_K,\quad N\delta\max\{e(L-K),0\}.
@@ -12,13 +12,13 @@ If the initial forward is 3% and the quoted `strike` is 0.005, the caplet pays o
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `notional` | Normalized contract notional. |
-| `strike` | Annualized decimal spread from the initial simple forward rate. A spread of 0.005 means +50 bp. |
-| `fixing_time` | Forward-rate fixing time T1 in business days. |
-| `payment_time` | Cashflow payment time T2 in business days. |
-| `accrual_period` | Business days in the interval [T1, T2]. |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $N$ | `notional` | Contract notional. |
+| $s_K$ | `strike` | Spread over the initial simple forward rate. |
+| $F$ | `fixing_time` | Fixing date in business days (`fixing_time_years` in years). |
+| $U$ | `payment_time` | Payment date in business days (`payment_time_years` in years). |
+| $252\delta$ | `accrual_period` | Business days from fixing to payment; $\delta$ is the year fraction. |
 
 ### Fast-pricer inputs
 

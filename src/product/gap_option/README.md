@@ -1,6 +1,6 @@
 # Gap options
 
-One strike triggers payment. A second strike sets its amount.
+At maturity, test the trigger strike and settle at the payoff strike. The payment can be negative.
 
 ```math
 s(S_T-K_P)\,\mathbf 1_{\{s(S_T-K_H) \gt 0\}}.
@@ -12,11 +12,11 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `trigger_strike` | Ratio to the issue spot S₀. |
-| `payoff_strike` | Ratio to the issue spot S₀. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $K_H/S_0$ | `trigger_strike` | Trigger strike relative to the issue spot. |
+| $K_P/S_0$ | `payoff_strike` | Payment strike relative to the issue spot. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
 
 ### Fast-pricer inputs
 

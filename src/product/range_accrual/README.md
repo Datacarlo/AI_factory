@@ -1,6 +1,6 @@
 # Range accrual
 
-Count the fixing dates on which the spot performance stays inside the contractual range.
+At maturity, repay principal plus the coupons earned at fixings inside the range. The first fixing is one interval after issue.
 
 ```math
 1+c\Delta\sum_{j=1}^{n}\mathbf1_{\{L\le S_{t_j}/S_0\le U\}}.
@@ -10,13 +10,13 @@ The interval Δ is in years. Dates run from Δ through T = nΔ. Both bounds appl
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
-| `observation_interval` | Business days between consecutive spot observations. |
-| `lower_barrier` | Lower normalized spot observation bound. |
-| `upper_barrier` | Upper normalized spot observation bound. |
-| `coupon_rate` | Annualized coupon rate accrued in range. |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
+| $\Delta$ | `observation_interval` | Fixing interval in business days (`observation_interval_years` in years). |
+| $L$ | `lower_barrier` | Lower bound on spot performance. |
+| $U$ | `upper_barrier` | Upper bound on spot performance. |
+| $c$ | `coupon_rate` | Annual coupon rate. |
 
 ### Fast-pricer inputs
 

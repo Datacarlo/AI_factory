@@ -4,4 +4,4 @@ The standalone tutorials use the model dynamics, payoff and parameter names from
 
 ## In this folder
 
-- [definitions.py](definitions.py) builds the opening cell from the relevant model, contract and initial curve. Model READMEs mark the equations with `<!-- model-dynamics -->`; product READMEs also give the units expected by the fast pricer.
+- [definitions.py](definitions.py) builds the opening cell from the relevant model, contract and initial curve. Model READMEs mark the equations with `<!-- model-dynamics -->`; product READMEs supply the opening summary, payoff equations and the Symbol / Dataset field / Meaning table.

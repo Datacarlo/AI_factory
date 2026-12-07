@@ -1,6 +1,6 @@
 # Up and out option
 
-A touch of the upper barrier extinguishes the terminal vanilla payoff.
+A monitored touch extinguishes the terminal payoff. Monitoring includes inception and maturity.
 
 ```math
 H=\{\max_j S_{t_j} \ge B\},\qquad \mathbf1_{H^c}\max\{s(S_T-K),0\}.
@@ -12,11 +12,11 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `strike` | Ratio to the issue spot S₀. |
-| `barrier` | Ratio to the issue spot S₀. |
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $K/S_0$ | `strike` | Strike as a fraction of the issue spot. |
+| $B/S_0$ | `barrier` | Barrier as a fraction of the issue spot. |
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
 
 ### Fast-pricer inputs
 

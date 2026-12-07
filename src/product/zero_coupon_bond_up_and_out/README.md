@@ -1,6 +1,6 @@
 # Up-and-out call on a zero-coupon bond
 
-The underlying bond pays one at U. The option expires at T < U. Let qK be the quoted strike and qB the quoted upper barrier. Resolve their absolute levels at issue.
+Pay at expiry only if the bond stays strictly below the barrier on every monitoring date, including inception and expiry.
 
 - **Strike** K = qK × P(0,U)/P(0,T).
 - **Barrier** B = qB × P(0,U).
@@ -23,13 +23,13 @@ See the [pricing policy](pricing_policy.cuh) and [rate models](../../model/fixed
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `notional` | Units of a zero-coupon bond paying 1 currency unit at U. |
-| `strike` | Dimensionless ratio to P(0,U)/P(0,T). |
-| `barrier` | Dimensionless ratio qB to P(0,U). |
-| `option_expiry` | Payoff date T in business days. |
-| `bond_maturity` | Bond face-value date U > T in business days. |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $N$ | `notional` | Contract notional. |
+| $q_K$ | `strike` | Strike ratio: $K=q_K P(0,U)/P(0,T)$. |
+| $q_B$ | `barrier` | Barrier ratio: $B=q_B P(0,U)$. |
+| $T$ | `option_expiry` | Option expiry in business days (`option_expiry_years` in years). |
+| $U$ | `bond_maturity` | Bond maturity in business days (`bond_maturity_years` in years). |
 
 ### Fast-pricer inputs
 

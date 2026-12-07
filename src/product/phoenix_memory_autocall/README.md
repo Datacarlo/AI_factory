@@ -1,6 +1,6 @@
 # Phoenix memory autocall
 
-Each missed coupon carries forward until the next qualifying fixing.
+An eligible coupon pays all $m_j$ missed periods plus the current one. Before maturity, spot at or above $A$ also returns principal and ends the note. At maturity, add $R_T$ to the last coupon.
 
 ```math
 C_j=(1+m_j)c\,\mathbf1_{\{S_{t_j}\ge B\}},\qquad R_T=\begin{cases}1&S_T\ge H,\\ S_T/S_{\mathrm{ref}}& S_T \lt H.\end{cases}
@@ -16,14 +16,14 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 
 ## Dataset parameters
 
-| Field | Meaning |
-|---|---|
-| `maturity` | Time from issue to maturity, in business days (252 per year). |
-| `observation_interval` | Business days between observation dates. |
-| `autocall_barrier` | Ratio to the issue spot S₀. |
-| `coupon_barrier` | Ratio to the issue spot S₀. |
-| `protection_barrier` | Ratio to the issue spot S₀. |
-| `annual_coupon_rate` | Annual coupon rate prorated over each observation interval. |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $T$ | `maturity` | Maturity in business days (`maturity_years` in years). |
+| $\Delta$ | `observation_interval` | Fixing interval in business days (`observation_interval_years` in years). |
+| $A/S_{\mathrm{ref}}$ | `autocall_barrier` | Early redemption level relative to the issue spot. |
+| $B/S_{\mathrm{ref}}$ | `coupon_barrier` | Coupon level relative to the issue spot. |
+| $H/S_{\mathrm{ref}}$ | `protection_barrier` | Capital protection level relative to the issue spot. |
+| $c/\Delta$ | `annual_coupon_rate` | Annual coupon rate; $c$ is the coupon per fixing. |
 
 ### Fast-pricer inputs
 
