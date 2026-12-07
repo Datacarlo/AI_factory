@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/rough_heston/geometric_asian_calls/rough_heston_geometric_asian_calls_01.json
+    sha256: f73dd1b7eaf6aaf3a66d57c830e6980d9961f1b2ec746cd904759a800d9d9139
+  model:
+    path: datasets/parameters/model/equity/rough/rough_heston/parameters/rough_heston_01.json
+    sha256: afa7eeb075673353fe28b27aa447f917777f4c83bae12d51e59a2bef841d7631
+  product:
+    path: datasets/parameters/product/geometric_asian_option/geometric_asian_options_01_shard00.json
+    sha256: fc3625a9c446eebf0e74954cfcc48adf2e70ac52d79435ebbc137736aa797ff8
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/rough_heston/geometric_asian_calls/rough_heston_geometric_asian_calls_01/large/sobolev_lambda_10/fast_pricer_rough_heston_geometric_asian_calls_01_large_10.pt
+    sha256: 773df7ab7c442d7e08d000a60fc364b88bdac7be1b11c72f11cc16a7e1f0cf37
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/rough_heston/geometric_asian_calls/rough_heston_geometric_asian_calls_01/large/sobolev_lambda_10/metrics.json
+    sha256: 755952fc6da7b95b7e02decb1bee6faa522e6fcb27faaa58b0d475ead8ac8aa5
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

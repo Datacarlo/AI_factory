@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/markovian/heston/forward_start_calls/heston_forward_start_calls_01.json
+    sha256: 57c8afcc5b611ce4dc4cf429ea35ad8cf6947199874d53749ab6fffed3fb796a
+  model:
+    path: datasets/parameters/model/equity/markovian/heston/parameters/heston_01.json
+    sha256: 8255401c973dbf12f75d08788a68ae1aed4a95ac6329bfa313f233e51621e730
+  product:
+    path: datasets/parameters/product/forward_start_option/forward_start_options_01_shard00.json
+    sha256: 9f270b7eee9773154f03af684fedec6654a6f603dbadea42378ae60885763220
+output:
+  model:
+    path: fast_pricers/single_asset/equity/markovian/heston/forward_start_calls/heston_forward_start_calls_01/large/price/fast_pricer_heston_forward_start_calls_01_large_0.pt
+    sha256: 3272842d7a50c7ee62672f733e4b12b9096afd1ed9e86611f8a494fcf702d982
+  metrics:
+    path: fast_pricers/single_asset/equity/markovian/heston/forward_start_calls/heston_forward_start_calls_01/large/price/metrics.json
+    sha256: c8d0a3273df729f80ff206a72c1e579c8b774487b84345218c8a7def1a10d91f
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

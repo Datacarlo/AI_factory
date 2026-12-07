@@ -2,6 +2,8 @@
 
 Choose a collection to find the recipe for a downloadable dataset or trained network. The supporting parameter datasets are available from the pages of the results that use them.
 
+A pricing dataset uses `<model>_<product>_<series>.json`. A fitted curve follows the product name. For example, `hull_white_caplets_nelson_siegel_01.json` is the first Hull–White caplet dataset with a Nelson–Siegel curve. The filename stem is the JSON `database_id`. The header identifies the source datasets.
+
 ## In this folder
 
 | Entry | What it contains |

@@ -1,6 +1,6 @@
 schema_version: 1
 kind: terminal_gan
-id: cir_samples_01__gan_256
+id: cir
 model: cir
 training: catalog/gan/fixed_income/cir/cir_samples_01/training.py
 dataset:
@@ -72,5 +72,5 @@ evaluation:
   select: validation
   score: mean(W1 / reference_std + 0.1 * abs(log(generated_std / reference_std)))
 output:
-  model: gan/fixed_income/cir/cir_samples_01/gan-cir_samples_01__gan_256.pt
+  model: gan/fixed_income/cir/cir_samples_01/gan_cir.pt
   metrics: gan/fixed_income/cir/cir_samples_01/metrics.json

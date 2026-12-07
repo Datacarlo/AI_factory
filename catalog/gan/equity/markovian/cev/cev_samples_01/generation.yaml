@@ -9,7 +9,7 @@ inputs:
     sha256: 96d8cb4dacaa6b81a77c88e47d456b687998038856c6bf46e699fe0e1d7dd613
 output:
   model:
-    path: gan/equity/markovian/cev/cev_samples_01/gan-cev_samples_01__gan_256.pt
+    path: gan/equity/markovian/cev/cev_samples_01/gan_cev.pt
     sha256: 055f8e0926caa628e46137a657ef08bab6d64a4ac517c10635db2dda6cfc5b11
   metrics:
     path: gan/equity/markovian/cev/cev_samples_01/metrics.json

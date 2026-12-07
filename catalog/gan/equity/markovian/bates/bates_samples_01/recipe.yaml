@@ -1,6 +1,6 @@
 schema_version: 1
 kind: terminal_gan
-id: bates_samples_01__gan_256
+id: bates
 model: bates
 training: catalog/gan/equity/markovian/bates/bates_samples_01/training.py
 dataset:
@@ -77,5 +77,5 @@ evaluation:
   select: validation
   score: mean(W1 / reference_std + 0.1 * abs(log(generated_std / reference_std)))
 output:
-  model: gan/equity/markovian/bates/bates_samples_01/gan-bates_samples_01__gan_256.pt
+  model: gan/equity/markovian/bates/bates_samples_01/gan_bates.pt
   metrics: gan/equity/markovian/bates/bates_samples_01/metrics.json

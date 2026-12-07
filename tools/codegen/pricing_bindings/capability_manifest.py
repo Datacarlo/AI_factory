@@ -247,6 +247,10 @@ class DatasetSpec:
     @property
     def cmake_target(self) -> str:
         if self.dataset_kind in {"prices", "price_gradients"}:
+            from tools.datasets.pricing_names import registered_names
+            name = registered_names().get(self.dataset_id)
+            if name:
+                return "generate_" + name
             components = self.dataset_id.split("__")[:-1]
             names = [component.rsplit("_", 1)[0] for component in components]
             version = self.dataset_id.split("__")[-1]

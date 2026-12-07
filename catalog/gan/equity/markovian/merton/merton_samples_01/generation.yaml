@@ -9,7 +9,7 @@ inputs:
     sha256: 268e037571aa211934700add35fedc9c8264f0405d171f3dd13c170c3ae54a5e
 output:
   model:
-    path: gan/equity/markovian/merton/merton_samples_01/gan-merton_samples_01__gan_256.pt
+    path: gan/equity/markovian/merton/merton_samples_01/gan_merton.pt
     sha256: fe09b0532c339a424b072af25ea50fd14e8c83f2126e2a435fe320193b9c66b7
   metrics:
     path: gan/equity/markovian/merton/merton_samples_01/metrics.json

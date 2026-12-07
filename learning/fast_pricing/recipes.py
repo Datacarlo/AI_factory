@@ -25,7 +25,7 @@ TRAINING = dict(seed=4242, epochs=500, min_epochs=50, batch_size=1024,
 
 def make_recipe(record, inputs, size, method, lam=0.):
     suffix = 'price' if method == 'price' else f'sobolev_lambda_{lam:g}'
-    identity = f"{record['id']}__{size}__{suffix}"
+    identity = f"{record['id']}_{size}_{lam:g}"
     logical = record['logical_path']
     dataset_rel = Path(*Path(logical).parts[1:]).with_suffix('')
     leaf = Path('catalog/fast_pricers') / dataset_rel / size / suffix
@@ -41,7 +41,7 @@ def make_recipe(record, inputs, size, method, lam=0.):
         objective=dict(method=method, **({'lambda': lam, 'gradient_weighting': 'train_rms',
                        'Rj_threshold': 0.04, 'cell_mask': False} if method == 'sobolev' else {})),
         training_options=dict(TRAINING),
-        output={'model': str(output/f'fast-pricer-{identity}.pt'), 'metrics': str(output/'metrics.json')})
+        output={'model': str(output/f'fast_pricer_{identity}.pt'), 'metrics': str(output/'metrics.json')})
 
 
 ENTRYPOINT = '''"""Train this network using the shared fast-pricing routine."""

@@ -9,7 +9,7 @@ inputs:
     sha256: c325466e3193009cd23f3805a2a403873ef2ea86b50d305847cf413c0afe8e61
 output:
   model:
-    path: gan/fixed_income/cir/cir_samples_01/gan-cir_samples_01__gan_256.pt
+    path: gan/fixed_income/cir/cir_samples_01/gan_cir.pt
     sha256: a598c6c73b5ab9bfce71e97fa69a71f8249e87ba31e5c02dc5c6a76a3c71f694
   metrics:
     path: gan/fixed_income/cir/cir_samples_01/metrics.json

@@ -1,6 +1,6 @@
 schema_version: 1
 kind: terminal_gan
-id: schobel_zhu_samples_01__gan_256
+id: schobel_zhu
 model: schobel_zhu
 training: catalog/gan/equity/markovian/schobel_zhu/schobel_zhu_samples_01/training.py
 dataset:
@@ -74,5 +74,5 @@ evaluation:
   select: validation
   score: mean(W1 / reference_std + 0.1 * abs(log(generated_std / reference_std)))
 output:
-  model: gan/equity/markovian/schobel_zhu/schobel_zhu_samples_01/gan-schobel_zhu_samples_01__gan_256.pt
+  model: gan/equity/markovian/schobel_zhu/schobel_zhu_samples_01/gan_schobel_zhu.pt
   metrics: gan/equity/markovian/schobel_zhu/schobel_zhu_samples_01/metrics.json

@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/cir_plus_plus/svensson/floorlets/cir_plus_plus_floorlets_svensson_01.json
+    sha256: 94f36fbed7aed34d96f10bedbc158c7f2e7c11d3cf36e107a19041cbe8c00649
+  model:
+    path: datasets/parameters/model/fixed_income/cir_plus_plus/parameters/cir_plus_plus_01.json
+    sha256: 8e2ada31859181a84aeb5110c7ac5c2b1c3372fccfa2f1d95c0b8ac27893fea1
+  product:
+    path: datasets/parameters/product/rate_option/rate_options_01.json
+    sha256: 1a21aec7561aaef37447fe0766eb21a2036346216112207d0bde77985939dba1
+  curve:
+    path: datasets/parameters/curve/svensson/svensson_01.json
+    sha256: c21299e6ea6e15703d33d2dbc1fe803b359043ff8a2590f69772af796646ce77
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/cir_plus_plus/svensson/floorlets/cir_plus_plus_floorlets_svensson_01/small/price/fast_pricer_cir_plus_plus_floorlets_svensson_01_small_0.pt
+    sha256: 47ecd00193941439ac0543b9605b4f14ed52163b34e537ea5f538d882f215916
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/cir_plus_plus/svensson/floorlets/cir_plus_plus_floorlets_svensson_01/small/price/metrics.json
+    sha256: d8351cf1d62fb1b62f3c9768901aa1d379db220271801c7ad0f370f177e174b6
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

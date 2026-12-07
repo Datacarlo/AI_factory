@@ -9,7 +9,7 @@ inputs:
     sha256: 1bb4d8ccb2befc60133aaa388b83b6bee4e69f8cc94d2c5f7e245471ad50730e
 output:
   model:
-    path: gan/equity/markovian/variance_gamma/variance_gamma_samples_01/gan-variance_gamma_samples_01__gan_256.pt
+    path: gan/equity/markovian/variance_gamma/variance_gamma_samples_01/gan_variance_gamma.pt
     sha256: 012589fe50ef4efe75eda077401ad02d1eb8856d49bc4f222594c3aef0d5b64c
   metrics:
     path: gan/equity/markovian/variance_gamma/variance_gamma_samples_01/metrics.json

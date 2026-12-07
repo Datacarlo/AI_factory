@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/markovian/heston_3_2/prices/european_calls/heston_3_2_european_calls_01.json
+    sha256: c5eea0a4dde56c18feaed0801e93703e1ab4db991d6d83efa1968c1f7abced15
+  model:
+    path: datasets/parameters/model/equity/markovian/heston_3_2/parameters/heston_3_2_01.json
+    sha256: ffe02132b1d5515542c5a43d30228c79babea1e41fe771afa2ff0c2568781e9b
+  product:
+    path: datasets/parameters/product/european_option/european_options_01_shard00.json
+    sha256: 0c4160b6db1799a7e4c704ee84224e2e0f33f31918be2d9f645b38bf46695329
+output:
+  model:
+    path: fast_pricers/single_asset/equity/markovian/heston_3_2/prices/european_calls/heston_3_2_european_calls_01/large/price/fast_pricer_heston_3_2_european_calls_01_large_0.pt
+    sha256: fbc831b4442076b6b25cd6c3c871aa4405f7f1310a78680b5d2dce2eeb79da74
+  metrics:
+    path: fast_pricers/single_asset/equity/markovian/heston_3_2/prices/european_calls/heston_3_2_european_calls_01/large/price/metrics.json
+    sha256: cd376a49c38d9c7240cb403444010218b76ef0c0786aa8d9ce19558a031643bb
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

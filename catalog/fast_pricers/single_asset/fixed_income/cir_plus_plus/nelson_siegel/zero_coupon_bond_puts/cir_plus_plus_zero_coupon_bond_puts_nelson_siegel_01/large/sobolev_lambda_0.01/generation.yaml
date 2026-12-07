@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/cir_plus_plus/nelson_siegel/zero_coupon_bond_puts/cir_plus_plus_zero_coupon_bond_puts_nelson_siegel_01.json
+    sha256: 679bac16f1cf2baff1e96188de59f94a824ed3f2b168997cdd052fbf8ccbf907
+  model:
+    path: datasets/parameters/model/fixed_income/cir_plus_plus/parameters/cir_plus_plus_01.json
+    sha256: 8e2ada31859181a84aeb5110c7ac5c2b1c3372fccfa2f1d95c0b8ac27893fea1
+  product:
+    path: datasets/parameters/product/zero_coupon_bond_option/zero_coupon_bond_options_01.json
+    sha256: 3169842802da747b3b77e31136316b6cd7e62866a5c8936f11bcad745c90beff
+  curve:
+    path: datasets/parameters/curve/nelson_siegel/nelson_siegel_01.json
+    sha256: 0c39fa02d5ad755655cf9f9fedf3d127ac453e4ab7c8ff1027a8e58959f93ca8
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/cir_plus_plus/nelson_siegel/zero_coupon_bond_puts/cir_plus_plus_zero_coupon_bond_puts_nelson_siegel_01/large/sobolev_lambda_0.01/fast_pricer_cir_plus_plus_zero_coupon_bond_puts_nelson_siegel_01_large_0.01.pt
+    sha256: df52226c665908abd437f99091a43270d0209f778a7fbe5a503a552c8aa1d393
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/cir_plus_plus/nelson_siegel/zero_coupon_bond_puts/cir_plus_plus_zero_coupon_bond_puts_nelson_siegel_01/large/sobolev_lambda_0.01/metrics.json
+    sha256: 8f224c1d1b2d30fd07e4e00c9884adb7cd4707b7ea883d1ec8c5794739425927
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

@@ -9,7 +9,7 @@ inputs:
     sha256: 336ded4e63a725e16c36f3f2fd788d9fb3c07acd5fa07607b589c6f9f7d40052
 output:
   model:
-    path: gan/equity/rough/rough_heston/rough_heston_samples_01/gan-rough_heston_samples_01__gan_256.pt
+    path: gan/equity/rough/rough_heston/rough_heston_samples_01/gan_rough_heston.pt
     sha256: 599f8316299f7815751ae99816b3eb3a062064ce1fae21122cea5d12e0590d6b
   metrics:
     path: gan/equity/rough/rough_heston/rough_heston_samples_01/metrics.json

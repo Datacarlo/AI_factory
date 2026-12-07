@@ -2,7 +2,7 @@
   "schema_version": 1,
   "networks": [
     {
-      "id": "heston_samples_01__gan_256",
+      "id": "heston",
       "model": "heston",
       "dataset": {
         "id": "heston_samples_01",
@@ -11,7 +11,7 @@
       "recipe": "catalog/gan/equity/markovian/heston/heston_samples_01/recipe.yaml"
     },
     {
-      "id": "bates_samples_01__gan_256",
+      "id": "bates",
       "model": "bates",
       "dataset": {
         "id": "bates_samples_01",
@@ -20,7 +20,7 @@
       "recipe": "catalog/gan/equity/markovian/bates/bates_samples_01/recipe.yaml"
     },
     {
-      "id": "rough_heston_samples_01__gan_256",
+      "id": "rough_heston",
       "model": "rough_heston",
       "dataset": {
         "id": "rough_heston_samples_01",
@@ -29,7 +29,7 @@
       "recipe": "catalog/gan/equity/rough/rough_heston/rough_heston_samples_01/recipe.yaml"
     },
     {
-      "id": "cir_samples_01__gan_256",
+      "id": "cir",
       "model": "cir",
       "dataset": {
         "id": "cir_samples_01",
@@ -38,7 +38,7 @@
       "recipe": "catalog/gan/fixed_income/cir/cir_samples_01/recipe.yaml"
     },
     {
-      "id": "black_scholes_samples_01__gan_256",
+      "id": "black_scholes",
       "model": "black_scholes",
       "dataset": {
         "id": "black_scholes_samples_01",
@@ -47,7 +47,7 @@
       "recipe": "catalog/gan/equity/markovian/black_scholes/black_scholes_samples_01/recipe.yaml"
     },
     {
-      "id": "cev_samples_01__gan_256",
+      "id": "cev",
       "model": "cev",
       "dataset": {
         "id": "cev_samples_01",
@@ -56,7 +56,7 @@
       "recipe": "catalog/gan/equity/markovian/cev/cev_samples_01/recipe.yaml"
     },
     {
-      "id": "heston_3_2_samples_01__gan_256",
+      "id": "heston_3_2",
       "model": "heston_3_2",
       "dataset": {
         "id": "heston_3_2_samples_01",
@@ -65,7 +65,7 @@
       "recipe": "catalog/gan/equity/markovian/heston_3_2/heston_3_2_samples_01/recipe.yaml"
     },
     {
-      "id": "kou_samples_01__gan_256",
+      "id": "kou",
       "model": "kou",
       "dataset": {
         "id": "kou_samples_01",
@@ -74,7 +74,7 @@
       "recipe": "catalog/gan/equity/markovian/kou/kou_samples_01/recipe.yaml"
     },
     {
-      "id": "merton_samples_01__gan_256",
+      "id": "merton",
       "model": "merton",
       "dataset": {
         "id": "merton_samples_01",
@@ -83,7 +83,7 @@
       "recipe": "catalog/gan/equity/markovian/merton/merton_samples_01/recipe.yaml"
     },
     {
-      "id": "normal_inverse_gaussian_samples_01__gan_256",
+      "id": "normal_inverse_gaussian",
       "model": "normal_inverse_gaussian",
       "dataset": {
         "id": "normal_inverse_gaussian_samples_01",
@@ -92,7 +92,7 @@
       "recipe": "catalog/gan/equity/markovian/normal_inverse_gaussian/normal_inverse_gaussian_samples_01/recipe.yaml"
     },
     {
-      "id": "sabr_samples_01__gan_256",
+      "id": "sabr",
       "model": "sabr",
       "dataset": {
         "id": "sabr_samples_01",
@@ -101,7 +101,7 @@
       "recipe": "catalog/gan/equity/markovian/sabr/sabr_samples_01/recipe.yaml"
     },
     {
-      "id": "schobel_zhu_samples_01__gan_256",
+      "id": "schobel_zhu",
       "model": "schobel_zhu",
       "dataset": {
         "id": "schobel_zhu_samples_01",
@@ -110,7 +110,7 @@
       "recipe": "catalog/gan/equity/markovian/schobel_zhu/schobel_zhu_samples_01/recipe.yaml"
     },
     {
-      "id": "variance_gamma_samples_01__gan_256",
+      "id": "variance_gamma",
       "model": "variance_gamma",
       "dataset": {
         "id": "variance_gamma_samples_01",
@@ -119,7 +119,7 @@
       "recipe": "catalog/gan/equity/markovian/variance_gamma/variance_gamma_samples_01/recipe.yaml"
     },
     {
-      "id": "log_modulated_rough_bergomi_samples_01__gan_256",
+      "id": "log_modulated_rough_bergomi",
       "model": "log_modulated_rough_bergomi",
       "dataset": {
         "id": "log_modulated_rough_bergomi_samples_01",
@@ -128,7 +128,7 @@
       "recipe": "catalog/gan/equity/rough/log_modulated_rough_bergomi/log_modulated_rough_bergomi_samples_01/recipe.yaml"
     },
     {
-      "id": "quadratic_rough_heston_samples_01__gan_256",
+      "id": "quadratic_rough_heston",
       "model": "quadratic_rough_heston",
       "dataset": {
         "id": "quadratic_rough_heston_samples_01",
@@ -137,7 +137,7 @@
       "recipe": "catalog/gan/equity/rough/quadratic_rough_heston/quadratic_rough_heston_samples_01/recipe.yaml"
     },
     {
-      "id": "rough_bergomi_samples_01__gan_256",
+      "id": "rough_bergomi",
       "model": "rough_bergomi",
       "dataset": {
         "id": "rough_bergomi_samples_01",
@@ -146,7 +146,7 @@
       "recipe": "catalog/gan/equity/rough/rough_bergomi/rough_bergomi_samples_01/recipe.yaml"
     },
     {
-      "id": "rough_sabr_samples_01__gan_256",
+      "id": "rough_sabr",
       "model": "rough_sabr",
       "dataset": {
         "id": "rough_sabr_samples_01",
@@ -155,7 +155,7 @@
       "recipe": "catalog/gan/equity/rough/rough_sabr/rough_sabr_samples_01/recipe.yaml"
     },
     {
-      "id": "g2_samples_01__gan_256",
+      "id": "g2",
       "model": "g2",
       "dataset": {
         "id": "g2_samples_01",
@@ -164,7 +164,7 @@
       "recipe": "catalog/gan/fixed_income/g2/g2_samples_01/recipe.yaml"
     },
     {
-      "id": "ornstein_uhlenbeck_samples_01__gan_256",
+      "id": "ornstein_uhlenbeck",
       "model": "ornstein_uhlenbeck",
       "dataset": {
         "id": "ornstein_uhlenbeck_samples_01",
@@ -173,7 +173,7 @@
       "recipe": "catalog/gan/fixed_income/ornstein_uhlenbeck/ornstein_uhlenbeck_samples_01/recipe.yaml"
     },
     {
-      "id": "vasicek_samples_01__gan_256",
+      "id": "vasicek",
       "model": "vasicek",
       "dataset": {
         "id": "vasicek_samples_01",
@@ -182,7 +182,7 @@
       "recipe": "catalog/gan/fixed_income/vasicek/vasicek_samples_01/recipe.yaml"
     },
     {
-      "id": "rough_stein_stein_samples_01__gan_256",
+      "id": "rough_stein_stein",
       "model": "rough_stein_stein",
       "dataset": {
         "id": "rough_stein_stein_samples_01",

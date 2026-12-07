@@ -9,7 +9,7 @@ inputs:
     sha256: cc897debff593943ac8a0b9dc18b222f4a16e0c95ee5403cea97dea37ba0e56c
 output:
   model:
-    path: gan/equity/markovian/heston_3_2/heston_3_2_samples_01/gan-heston_3_2_samples_01__gan_256.pt
+    path: gan/equity/markovian/heston_3_2/heston_3_2_samples_01/gan_heston_3_2.pt
     sha256: d8040dbf7de3c5e9bd460d9dd3160e0f1db95cbc55f9d762491a734372d8d4c0
   metrics:
     path: gan/equity/markovian/heston_3_2/heston_3_2_samples_01/metrics.json

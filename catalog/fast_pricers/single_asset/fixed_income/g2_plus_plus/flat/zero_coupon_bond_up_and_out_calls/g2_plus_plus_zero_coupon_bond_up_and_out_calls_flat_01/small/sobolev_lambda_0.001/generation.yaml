@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/g2_plus_plus/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_zero_coupon_bond_up_and_out_calls_flat_01.json
+    sha256: 1250ab40084f59ccfb3fa95ea7f1d7b84b750e2faa5f5a3030552bcfb93fc54d
+  model:
+    path: datasets/parameters/model/fixed_income/g2_plus_plus/parameters/g2_plus_plus_01.json
+    sha256: b42de4237ad138de56bd90bb24147cbb4c89c9eee08b1adcf48eec23a5268c4c
+  product:
+    path: datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01_shard00.json
+    sha256: fbeeea92599e8caff689818fe8770e9b496fd6d2fc6d32bc670956dabe3f3b84
+  curve:
+    path: datasets/parameters/curve/flat/flat_01.json
+    sha256: c4c27cbf9a57ef2b1bfcb9ccabbdd1b22d95946a4ca1413e40e31b04de237d7c
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/g2_plus_plus/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_zero_coupon_bond_up_and_out_calls_flat_01/small/sobolev_lambda_0.001/fast_pricer_g2_plus_plus_zero_coupon_bond_up_and_out_calls_flat_01_small_0.001.pt
+    sha256: d8d3c3dba8e509464d6b74c69f722dcaf4397b836f0a4c98d90f79da48268b58
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/g2_plus_plus/flat/zero_coupon_bond_up_and_out_calls/g2_plus_plus_zero_coupon_bond_up_and_out_calls_flat_01/small/sobolev_lambda_0.001/metrics.json
+    sha256: 63985847e586ab3d256610ad6152ab21a30fabe0bfebc43d9622d9799fbbc65a
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

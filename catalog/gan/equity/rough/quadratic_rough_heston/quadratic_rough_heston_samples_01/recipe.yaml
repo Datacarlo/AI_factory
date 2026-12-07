@@ -1,6 +1,6 @@
 schema_version: 1
 kind: terminal_gan
-id: quadratic_rough_heston_samples_01__gan_256
+id: quadratic_rough_heston
 model: quadratic_rough_heston
 training: catalog/gan/equity/rough/quadratic_rough_heston/quadratic_rough_heston_samples_01/training.py
 dataset:
@@ -76,5 +76,5 @@ evaluation:
   select: validation
   score: mean(W1 / reference_std + 0.1 * abs(log(generated_std / reference_std)))
 output:
-  model: gan/equity/rough/quadratic_rough_heston/quadratic_rough_heston_samples_01/gan-quadratic_rough_heston_samples_01__gan_256.pt
+  model: gan/equity/rough/quadratic_rough_heston/quadratic_rough_heston_samples_01/gan_quadratic_rough_heston.pt
   metrics: gan/equity/rough/quadratic_rough_heston/quadratic_rough_heston_samples_01/metrics.json

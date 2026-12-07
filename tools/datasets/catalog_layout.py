@@ -9,6 +9,8 @@ from functools import lru_cache
 import json
 from pathlib import Path
 
+from tools.datasets.pricing_names import public_name
+
 
 @lru_cache(maxsize=8)
 def _routes(root: Path) -> dict[str, str]:
@@ -24,12 +26,13 @@ def _routes(root: Path) -> dict[str, str]:
                 routes[f"catalog/{source}/{name}"] = f"{row['catalogPath']}/{name}"
             routes[f"catalog/{source}"] = row["catalogPath"]
             routes[row["originalOutput"]] = row["output"]
+            routes[row["output"]] = row["output"]
     return routes
 
 
 def physical_path(root: Path, relative: str, *, publication_state: bool = False) -> Path:
     """Return the physical location of a logical catalog or dataset path."""
-    part = Path(relative)
+    part = Path(public_name(relative) if "single_asset/" in relative or "multi_asset/" in relative else relative)
     if part.is_absolute() or not part.parts or ".." in part.parts:
         raise ValueError(f"Expected a repository-relative path: {relative}")
     base = root.resolve()

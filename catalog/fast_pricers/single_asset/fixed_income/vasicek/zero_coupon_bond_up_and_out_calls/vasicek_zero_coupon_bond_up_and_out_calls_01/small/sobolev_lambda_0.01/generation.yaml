@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/vasicek/zero_coupon_bond_up_and_out_calls/vasicek_zero_coupon_bond_up_and_out_calls_01.json
+    sha256: d55f71ddada74b08b48dcdf49a490d32458f92bab2bc98604de824685da6ab55
+  model:
+    path: datasets/parameters/model/fixed_income/vasicek/parameters/vasicek_01.json
+    sha256: 193a3732c42d36f5fb0fbd2cd3d50ec0b0cc2cdad88175404867dada6e4c4dc8
+  product:
+    path: datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01_shard00.json
+    sha256: fbeeea92599e8caff689818fe8770e9b496fd6d2fc6d32bc670956dabe3f3b84
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/vasicek/zero_coupon_bond_up_and_out_calls/vasicek_zero_coupon_bond_up_and_out_calls_01/small/sobolev_lambda_0.01/fast_pricer_vasicek_zero_coupon_bond_up_and_out_calls_01_small_0.01.pt
+    sha256: 1936cfef4939e6016c8ee5c82daa5898f859089ad969075c99874d07c58273a4
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/vasicek/zero_coupon_bond_up_and_out_calls/vasicek_zero_coupon_bond_up_and_out_calls_01/small/sobolev_lambda_0.01/metrics.json
+    sha256: 883ce444c808e9b328d18ebc2af63aee42d8bf7710724337ab892ab4817d7d64
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

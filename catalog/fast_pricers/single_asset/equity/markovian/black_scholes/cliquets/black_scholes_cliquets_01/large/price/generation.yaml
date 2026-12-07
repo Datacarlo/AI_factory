@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/markovian/black_scholes/cliquets/black_scholes_cliquets_01.json
+    sha256: e9aef71ad7ac255805e54f2685169eca546f0cf1ed8e83ffa0daa52219a726e5
+  model:
+    path: datasets/parameters/model/equity/markovian/black_scholes/parameters/black_scholes_01.json
+    sha256: ee10ae56e0b040ea8215a306d78de38332bf0a091ce6161814620a8b19ce96a3
+  product:
+    path: datasets/parameters/product/cliquet/cliquets_01_shard00.json
+    sha256: 3bb4e2b8acc9783638f27e69874db5c9d9b76c54207ad8e5e8ab82fe9cc194e5
+output:
+  model:
+    path: fast_pricers/single_asset/equity/markovian/black_scholes/cliquets/black_scholes_cliquets_01/large/price/fast_pricer_black_scholes_cliquets_01_large_0.pt
+    sha256: 20220a28fa29064294b2bc86f438256961d31d712775931ad08a63c81478987f
+  metrics:
+    path: fast_pricers/single_asset/equity/markovian/black_scholes/cliquets/black_scholes_cliquets_01/large/price/metrics.json
+    sha256: 3c33389d593a395f1ff46b034c189105f3f51207ddbc631893bf4503779f9820
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

@@ -1,6 +1,6 @@
 schema_version: 1
 kind: terminal_gan
-id: heston_3_2_samples_01__gan_256
+id: heston_3_2
 model: heston_3_2
 training: catalog/gan/equity/markovian/heston_3_2/heston_3_2_samples_01/training.py
 dataset:
@@ -74,5 +74,5 @@ evaluation:
   select: validation
   score: mean(W1 / reference_std + 0.1 * abs(log(generated_std / reference_std)))
 output:
-  model: gan/equity/markovian/heston_3_2/heston_3_2_samples_01/gan-heston_3_2_samples_01__gan_256.pt
+  model: gan/equity/markovian/heston_3_2/heston_3_2_samples_01/gan_heston_3_2.pt
   metrics: gan/equity/markovian/heston_3_2/heston_3_2_samples_01/metrics.json

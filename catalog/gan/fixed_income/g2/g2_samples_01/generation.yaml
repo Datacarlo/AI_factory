@@ -9,7 +9,7 @@ inputs:
     sha256: afc36e05c80df0bff94aff6f38ddd9bba9268da4dd4d4305abef1d01762149de
 output:
   model:
-    path: gan/fixed_income/g2/g2_samples_01/gan-g2_samples_01__gan_256.pt
+    path: gan/fixed_income/g2/g2_samples_01/gan_g2.pt
     sha256: cf24fd454d0681be5dc49ff427b4d2c7cfd4a7a43fe5825d65a7ebfc97162f71
   metrics:
     path: gan/fixed_income/g2/g2_samples_01/metrics.json
