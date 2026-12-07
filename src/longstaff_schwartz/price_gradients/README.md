@@ -4,17 +4,17 @@ For an [American equity option](../../product/american_option/README.md) or a [B
 
 ## Frozen exercise time
 
-Record the exercise time on each central path. On the bumped path, value the contract at that same exercise date. This preserves the original stopping decision path by path.
+**frE.** Record the exercise time on each central path. On the bumped path, value the contract at that same exercise date. Belomestny, Milstein and Schoenmakers use the same stopping time and Brownian draws for the central and two bumped paths when estimating Bermudan deltas. [Finite-difference estimator, §3.2, Eq. (3.5)](https://doi.org/10.1007/s10203-009-0101-z)
 
 ## Frozen regression policy
 
-Keep the central regression coefficients. At each allowed date, compare bumped exercise and continuation values using the bumped state. A path can then exercise at a different date.
+**frP.** Keep the central regression coefficients. At each allowed date, compare bumped exercise and continuation values using the bumped state. A path can then exercise at a different date. Capriotti, Jiang and Macrina discuss holding regression coefficients fixed and compare delta and vega under fixed and flexible exercise boundaries. [Bermudan Greeks, §3.1 and Fig. 4](https://doi.org/10.3233/AF-170201)
 
 ## Comparing the datasets
 
 Compare prices on the same held-out contracts. When comparing gradient errors, identify the replay used as the target. The catalogue records the convention for both the dataset and its fast pricers.
 
-See [Longstaff and Schwartz](https://doi.org/10.1093/rfs/14.1.113) for the regression method and [Capriotti, Jiang and Macrina](https://doi.org/10.3233/AF-170201) for the role of the exercise boundary in sensitivities. [Belomestny, Milstein and Schoenmakers](https://doi.org/10.1007/s10203-009-0101-z) study regression-based Bermudan sensitivities. The two replay definitions above specify the estimators used here.
+The central exercise rule is fitted by [Longstaff–Schwartz regression](https://doi.org/10.1093/rfs/14.1.113).
 
 ## In this folder
 
