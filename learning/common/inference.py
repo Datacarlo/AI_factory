@@ -39,7 +39,7 @@ def price_metadata(recipe):
         description = 'Absolute ' + field.replace('_', ' ') + ' in spot units.' if absolute else field.replace('_', ' ').capitalize() + '.'
         columns.append(dict(key=key, group=role.capitalize(), description=description))
     info = dict(kind='Fast pricer', model=model_label(model), product=product,
-                inputs=columns, features=features, output=product+' price in dataset units.')
+                inputs=columns, features=features, output=product+' price')
     if not equity and path[-3] in CURVES:
         info['curve'] = CURVES[path[-3]]
     if recipe['objective']['method'] == 'sobolev':
