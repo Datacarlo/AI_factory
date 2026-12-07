@@ -17,6 +17,10 @@ With an issue spot of 100, a quoted `strike` of 0.95 fixes K at 95. A spot bump 
 | `strike` | Ratio to the issue spot S₀. |
 | `maturity` | Time from issue to maturity, in business days (252 per year). |
 
+### Fast-pricer inputs
+
+`maturity_years` is expressed in years (business days divided by 252). When spot is a network input, pass `strike` in absolute spot units (dataset quote times issue spot). Otherwise use the quoted ratios at unit issue spot.
+
 ## In this folder
 
 - [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Contract inputs and their admissible values.

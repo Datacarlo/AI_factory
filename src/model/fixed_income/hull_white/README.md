@@ -4,6 +4,8 @@ A deterministic shift fits one Gaussian factor to the initial yield curve. Condi
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 The short rate is a centered Gaussian factor plus a deterministic shift:
 
 ```math
@@ -28,6 +30,8 @@ The fitted shift is
 =f^M(0,t)
 +\frac{\sigma^2}{2a^2}\left(1-e^{-at}\right)^2,
 ```
+
+<!-- /model-dynamics -->
 
 which enforces $`P(0,T)=P^M(0,T)`$. Over an interval of length $`\Delta`$,
 

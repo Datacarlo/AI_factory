@@ -9,6 +9,12 @@ For example, if P(0,U) = 0.90 and P(0,T) = 0.96, quotes qK = 1 and qB = 1.05 giv
 
 ## Monitoring
 
+At expiry the payment on monitoring dates $\mathcal{D}$ is
+
+```math
+N\max\{P(T,U)-K,0\}\,\mathbf{1}_{\{\max_{t\in\mathcal{D}}P(t,U)<B\}}.
+```
+
 If P(t,U) < B at every monitored date, the payment at T is N × max(P(T,U) − K, 0). Equality knocks out the call. Monitoring includes inception and expiry. Each path discounts its payment using the accumulated short rate.
 
 The recipe gives the monitoring grid. A path can cross and return between two observations. For a knock-out, discrete monitoring therefore allows some payoffs that continuous monitoring would extinguish. The reported sampling error covers Monte Carlo variability on the chosen grid.
@@ -24,6 +30,10 @@ See the [pricing policy](pricing_policy.cuh) and [rate models](../../model/fixed
 | `barrier` | Dimensionless ratio qB to P(0,U). |
 | `option_expiry` | Payoff date T in business days. |
 | `bond_maturity` | Bond face-value date U > T in business days. |
+
+### Fast-pricer inputs
+
+`option_expiry_years` and `bond_maturity_years` are expressed in years (business days divided by 252).
 
 ## In this folder
 

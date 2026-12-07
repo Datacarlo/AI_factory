@@ -18,6 +18,10 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 | `maturity` | Time from issue to maturity, in business days (252 per year). |
 | `exercise_interval` | Business days between exercise dates. |
 
+### Fast-pricer inputs
+
+`maturity_years` is expressed in years (business days divided by 252). The exercise interval sets the numerical mesh and is omitted from the network inputs. When spot is a network input, pass `strike` in absolute spot units (dataset quote times issue spot). Otherwise use the quoted ratios at unit issue spot.
+
 ## In this folder
 
 - [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Contract inputs and their admissible values.

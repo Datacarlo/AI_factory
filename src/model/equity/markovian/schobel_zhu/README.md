@@ -4,6 +4,8 @@ Signed volatility reverts to a long-run level. Simulate its Gaussian endpoint an
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 Under the risk-neutral measure,
 
 ```math
@@ -17,6 +19,8 @@ Under the risk-neutral measure,
 \qquad
 \mathrm d\langle W^S,W^v\rangle_t=\rho\,\mathrm dt.
 ```
+
+<!-- /model-dynamics -->
 
 The volatility $`v_t`$ is a signed Gaussian Ornstein–Uhlenbeck state. Its exact
 endpoint over an interval of length $`\Delta`$ is

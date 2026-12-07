@@ -18,6 +18,10 @@ Multiply each quoted spot ratio by the central S₀ to obtain its absolute contr
 | `payoff_strike` | Ratio to the issue spot S₀. |
 | `maturity` | Time from issue to maturity, in business days (252 per year). |
 
+### Fast-pricer inputs
+
+`maturity_years` is expressed in years (business days divided by 252). When spot is a network input, pass `trigger_strike`, `payoff_strike` in absolute spot units (dataset quote times issue spot). Otherwise use the quoted ratios at unit issue spot.
+
 ## In this folder
 
 - [parameters.hpp](parameters.hpp) — Contract inputs passed to the pricing engine.

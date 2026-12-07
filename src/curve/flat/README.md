@@ -8,6 +8,12 @@ z(0,T)=f(0,T)=r,\qquad P(0,T)=\exp(-rT).
 
 A change in the flat rate moves the whole initial yield curve in parallel. A fitted short-rate model has a separate stochastic factor. Negative flat rates are valid.
 
+## Parameters
+
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $r$ | `rate` | Continuously compounded zero rate |
+
 ## In this folder
 
 - [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Define the parameters and their admissible values.

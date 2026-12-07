@@ -2,11 +2,15 @@
 
 The volatility coefficient has an exact lognormal update. The spot uses an absorbing Lamperti step, with a log-spot branch near unit elasticity. Initial relative volatility sets the dimensional coefficient through the initial spot.
 
+<!-- model-dynamics -->
+
 ```math
 dS_t=(r-q)S_t\,dt+\alpha_t S_t^\beta dW^S_t,\qquad d\alpha_t=\nu\alpha_t\,dW_t^\alpha,\quad d\langle W^S,W^\alpha\rangle_t=\rho\,dt.
 ```
 
-Set α₀ = initial relative volatility × S₀^(1−β). The spot diffusion coefficient at time t is α(t) S(t)^β. Thus its initial volatility per unit of spot is exactly the relative volatility in the dataset. Holding that input fixed while bumping spot also changes α₀ when β differs from one.
+Set $\alpha_0=$ `initial_volatility` $\times S_0^{1-\beta}$. The spot diffusion coefficient at time $t$ is $\alpha_t S_t^\beta$. Thus its initial volatility per unit of spot is exactly the relative volatility in the dataset. Holding that input fixed while bumping spot also changes α₀ when β differs from one.
+
+<!-- /model-dynamics -->
 
 The [parameter definition](parameters.hpp) gives the model inputs. The [transition implementation](dynamics_impl.cuh) shows how the state advances.
 
@@ -17,7 +21,7 @@ The [parameter definition](parameters.hpp) gives the model inputs. The [transiti
 | S₀ | `spot` | Initial spot |
 | r | `risk_free_rate` | Continuously compounded risk-free rate |
 | q | `dividend_yield` | Continuous dividend yield |
-| α₀ / S₀^(1−β) | `initial_volatility` | Initial volatility per unit of spot |
+| $\alpha_0/S_0^{1-\beta}$ | `initial_volatility` | Initial volatility per unit of spot |
 | ν | `volatility_of_volatility` | Volatility diffusion scale |
 | ρ | `rho` | Spot and volatility Brownian correlation |
 | β | `beta` | Spot elasticity |

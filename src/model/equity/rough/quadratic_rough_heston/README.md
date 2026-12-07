@@ -2,10 +2,14 @@
 
 Variance is a floor plus a positive multiple of the squared distance of a feedback factor from its shift. The same Brownian shock drives spot and feedback. Single-asset pricing uses a finite-factor lift. Correlated multi-asset pricing uses causal convolution.
 
+<!-- model-dynamics -->
+
 ```math
 K(u)=\frac{u^{H-1/2}}{\Gamma(H+1/2)},\quad Z_t=Z_0+\int_0^t K(t-s)\lambda\left[-Z_s\,ds+\eta\sqrt{V_s}\,dW_s\right],
 \qquad V_t=a(Z_t-b)^2+c,\quad dS_t/S_t=(r-q)dt+\sqrt{V_t}\,dW_t.
 ```
+
+<!-- /model-dynamics -->
 
 On the causal grid the stochastic update uses the square root of the current variance. A bounded adjustment controls large feedback increments. See the [causal step](causal_fft_dynamics.cuh) and [lift preparation](markovian_n_factor_preparation.hpp).
 

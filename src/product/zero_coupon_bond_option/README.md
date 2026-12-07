@@ -17,6 +17,10 @@ Here s = +1 for a call and −1 for a put. The underlying bond pays one at U. Th
 | `option_expiry` | Option expiry T in business days. |
 | `bond_maturity` | Underlying bond maturity U > T in business days. |
 
+### Fast-pricer inputs
+
+`option_expiry_years` and `bond_maturity_years` are expressed in years (business days divided by 252).
+
 ## In this folder
 
 - [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Contract inputs and their admissible values.

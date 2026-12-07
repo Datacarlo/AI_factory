@@ -4,12 +4,16 @@ A Gaussian short rate reverts to zero. The rate and its time integral have an ex
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 The short rate is the centered Gaussian state $`r_t=x_t`$, where
 
 ```math
 \mathrm dx_t=-a x_t\,\mathrm dt+\sigma\,\mathrm dW_t,
 \qquad x_0\in\mathbb R.
 ```
+
+<!-- /model-dynamics -->
 
 Here $`W`$ is a standard Brownian motion, $`a\gt 0`$ is the mean-reversion speed, and
 $`\sigma\gt 0`$ is the volatility. Over an interval of length $`\Delta`$,

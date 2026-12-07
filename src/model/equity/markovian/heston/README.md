@@ -4,6 +4,8 @@ Square-root variance drives the spot. The quadratic-exponential scheme matches c
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 Under the risk-neutral measure,
 
 ```math
@@ -18,6 +20,8 @@ Under the risk-neutral measure,
 \qquad
 \mathrm d\langle W^S,W^v\rangle_t=\rho\,\mathrm dt.
 ```
+
+<!-- /model-dynamics -->
 
 Here $`v_t`$ is the instantaneous variance, $`\kappa`$ its mean-reversion speed,
 $`\theta`$ its long-run level, $`\gamma`$ its volatility, and $`\rho`$ the

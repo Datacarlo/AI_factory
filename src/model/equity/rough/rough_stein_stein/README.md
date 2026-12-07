@@ -2,10 +2,14 @@
 
 A fractional resolvent gives signed Gaussian volatility. Its initial value and long-run level are independent inputs. A hybrid FFT computes the stochastic convolution. The spot uses the previous volatility and a correlated Brownian increment.
 
+<!-- model-dynamics -->
+
 ```math
 K(u)=\sqrt{2H}\,u^{H-1/2},\qquad X_t=X_0+\int_0^t K(t-s)\left[\kappa(\theta-X_s)\,ds+\nu\,dW_s\right],
 \qquad dS_t/S_t=(r-q)dt+X_t\,dZ_t,\quad d\langle W,Z\rangle_t=\rho\,dt.
 ```
+
+<!-- /model-dynamics -->
 
 X can have either sign. At issue its mean is X₀. When X₀ differs from θ, the mean relaxes towards θ through the fractional resolvent. The FFT uses this same resolvent for the Gaussian convolution. [Kernel and mean response](../../../../volterra/fractional_resolvent_hybrid_kernel.cuh).
 

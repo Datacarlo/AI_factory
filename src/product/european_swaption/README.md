@@ -27,6 +27,10 @@ With an initial par rate of 3% and a quoted `strike` of 0.005, the payer has the
 | `payment_count` | Number of fixed-leg payments. |
 | `accrual_fraction` | Constant contractual year fraction delta for each coupon. |
 
+### Fast-pricer inputs
+
+`exercise_time_years` and `payment_interval_years` are expressed in years (business days divided by 252). `swap_duration_years` is the payment count times the payment interval in years. The network takes the annualized strike spread as `strike_spread`.
+
 ## In this folder
 
 - [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Contract inputs and their admissible values.

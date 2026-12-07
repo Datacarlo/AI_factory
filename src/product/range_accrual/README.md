@@ -18,6 +18,10 @@ The interval Δ is in years. Dates run from Δ through T = nΔ. Both bounds appl
 | `upper_barrier` | Upper normalized spot observation bound. |
 | `coupon_rate` | Annualized coupon rate accrued in range. |
 
+### Fast-pricer inputs
+
+`maturity_years` and `observation_interval_years` are expressed in years (business days divided by 252).
+
 ## In this folder
 
 - [parameters.hpp](parameters.hpp) — Contract inputs passed to the pricing engine.

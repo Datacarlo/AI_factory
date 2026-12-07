@@ -4,6 +4,8 @@ Draw a gamma business-time increment, then a normal return conditional on that c
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 Let $`W`$ be a Brownian motion and $`G`$ an independent
 Gamma subordinator. Over an interval of length $`\Delta`$,
 
@@ -33,6 +35,8 @@ with martingale correction
 
 The admissibility condition is
 $`1-\theta\nu-\sigma^2\nu/2\gt 0`$.
+
+<!-- /model-dynamics -->
 
 The state is $`\log S_t`$ and exact independent increments are sampled directly
 between requested dates.

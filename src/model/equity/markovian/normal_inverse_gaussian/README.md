@@ -4,6 +4,8 @@ An inverse-Gaussian clock sets the mean and variance of a conditional normal ret
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 Let $`W`$ be a Brownian motion and $`G`$ an independent
 inverse-Gaussian subordinator. Define
 
@@ -38,6 +40,8 @@ with martingale correction
 ```
 
 The admissibility condition is $`\alpha\gt |\beta+1|`$.
+
+<!-- /model-dynamics -->
 
 The state is $`\log S_t`$ and exact independent increments are sampled directly
 between requested dates.

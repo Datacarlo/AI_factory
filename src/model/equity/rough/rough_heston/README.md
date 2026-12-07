@@ -4,6 +4,8 @@ Single-asset pricing approximates the fractional kernel by a positive sum of exp
 
 ## Numerical model
 
+<!-- model-dynamics -->
+
 The implemented variance convention is
 
 ```math
@@ -18,6 +20,8 @@ The spot satisfies $dS_t/S_t=(r-q)dt+\sqrt{V_t}\,dZ_t$, with $d\langle Z,W\rangl
 
 Consequently `variance_drift` is $`\theta`$ itself; the stationary level of
 the drift is $`\theta/\lambda`$, not `variance_drift`.
+
+<!-- /model-dynamics -->
 
 The kernel is replaced on a caller-selected horizon by a positive sum of
 exponentials,

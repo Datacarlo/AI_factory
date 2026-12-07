@@ -1,0 +1,29 @@
+"""Public tutorials embed the same equations as the source documentation."""
+import json
+from pathlib import Path
+
+import pytest
+
+from tools.notebooks.definitions import ROOT, introduction, update_intro
+
+
+@pytest.mark.parametrize(('public', 'logical'), [
+    ('fast_pricing/european_call_heston.ipynb',
+     'fast_pricers/single_asset/equity/markovian/heston/european_calls/european_call.ipynb'),
+    ('gan/terminal_spot_heston.ipynb', 'GANS/equity/markovian/heston/terminal_spot.ipynb'),
+])
+def test_public_tutorial_matches_readmes(public, logical):
+    cells = json.loads((ROOT / 'learning' / public).read_text())['cells']
+    opening = ''.join(cells[0]['source'])
+    assert opening == update_intro(opening, Path(logical))
+    assert '```math' not in opening and '$`' not in opening
+    describe = ''.join(cells[1]['source'])
+    assert 'Inputs in tensor order:' in describe
+    assert "column['description']" not in describe and 'column.get("group")' not in describe
+
+
+def test_curve_and_payoff_are_distinct():
+    text = introduction('fast_pricers/single_asset/fixed_income/hull_white/svensson/bermudan_receiver_swaptions/bermudan_receiver.ipynb')
+    assert text.index('## Model dynamics') < text.index('## Initial curve') < text.index('## Contract payoff')
+    assert '`tau2`' in text and '`strike_spread`' in text and '$e=-1$' in text
+    assert '## In this folder' not in text

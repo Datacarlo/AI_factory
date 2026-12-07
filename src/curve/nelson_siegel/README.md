@@ -6,25 +6,26 @@ Nelson–Siegel zero curve. See
 
 ## Parameters
 
-| Symbol | Dataset field |
-|---|---|
-| $\beta_0$ | `beta0` |
-| $\beta_1$ | `beta1` |
-| $\beta_2$ | `beta2` |
-| $\tau$ | `tau` |
+| Symbol | Dataset field | Meaning |
+|---|---|---|
+| $\beta_0$ | `beta0` | Long-run zero-rate level |
+| $\beta_1$ | `beta1` | Short-end slope coefficient |
+| $\beta_2$ | `beta2` | First curvature coefficient |
+| $\tau$ | `tau` | Decay time in years |
 
 ## Parameterization
 
-For `x = T/tau`, the continuously compounded zero rate is
+For a maturity $T$ in years, define the loading and discount factor by
 
-```text
-z(0,T) = beta0
-       + beta1 (1-exp(-x))/x
-       + beta2 ((1-exp(-x))/x - exp(-x)).
+```math
+B(x)=\frac{1-e^{-x}}{x},\qquad B(0)=1,\qquad P(0,T)=e^{-Tz(0,T)}.
 ```
 
-The discount factor is `P(0,T) = exp(-T z(0,T))`. The instantaneous forward is
-derived analytically rather than numerically differentiated.
+The continuously compounded zero rate is
+
+```math
+x=T/\tau,\quad z(0,T)=\beta_0+\beta_1 B(x)+\beta_2\big(B(x)-e^{-x}\big).
+```
 
 ## Implementation
 

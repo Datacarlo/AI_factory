@@ -4,12 +4,16 @@ The Gaussian short rate reverts to a free long-run level. Joint simulation of th
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 The short rate follows
 
 ```math
 \mathrm dr_t=a(b-r_t)\,\mathrm dt+\sigma\,\mathrm dW_t,
 \qquad r_0\in\mathbb R,
 ```
+
+<!-- /model-dynamics -->
 
 where $`W`$ is a standard Brownian motion, $`a\gt 0`$ is the mean-reversion speed,
 $`b`$ is the long-run rate, and $`\sigma\gt 0`$ is the volatility. Over an interval
