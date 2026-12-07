@@ -4,11 +4,11 @@ For an [American equity option](../../product/american_option/README.md) or a [B
 
 ## Frozen exercise time
 
-**frE.** Record the exercise time on each central path. On the bumped path, value the contract at that same exercise date. Belomestny, Milstein and Schoenmakers use the same stopping time and Brownian draws for the central and two bumped paths when estimating Bermudan deltas. [Finite-difference estimator, §3.2, Eq. (3.5)](https://doi.org/10.1007/s10203-009-0101-z)
+**frE.** Record the exercise time on each central path. On the bumped path, value the contract at that same exercise date. ([Belomestny, Milstein and Schoenmakers](https://doi.org/10.1007/s10203-009-0101-z))
 
 ## Frozen regression policy
 
-**frP.** Keep the central regression coefficients. At each allowed date, compare bumped exercise and continuation values using the bumped state. A path can then exercise at a different date. Capriotti, Jiang and Macrina discuss holding regression coefficients fixed and compare delta and vega under fixed and flexible exercise boundaries. [Bermudan Greeks, §3.1 and Fig. 4](https://doi.org/10.3233/AF-170201)
+**frP.** Keep the central regression coefficients. At each allowed date, compare bumped exercise and continuation values using the bumped state. A path can then exercise at a different date. ([Capriotti, Jiang and Macrina](https://doi.org/10.3233/AF-170201))
 
 ## Comparing the datasets
 
