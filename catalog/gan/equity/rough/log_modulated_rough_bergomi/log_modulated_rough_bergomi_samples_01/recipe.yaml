@@ -1,6 +1,6 @@
 schema_version: 1
 kind: terminal_gan
-id: log_modulated_rough_bergomi_samples_01__gan_256
+id: log_modulated_rough_bergomi
 model: log_modulated_rough_bergomi
 training: catalog/gan/equity/rough/log_modulated_rough_bergomi/log_modulated_rough_bergomi_samples_01/training.py
 dataset:
@@ -75,5 +75,5 @@ evaluation:
   select: validation
   score: mean(W1 / reference_std + 0.1 * abs(log(generated_std / reference_std)))
 output:
-  model: gan/equity/rough/log_modulated_rough_bergomi/log_modulated_rough_bergomi_samples_01/gan-log_modulated_rough_bergomi_samples_01__gan_256.pt
+  model: gan/equity/rough/log_modulated_rough_bergomi/log_modulated_rough_bergomi_samples_01/gan_log_modulated_rough_bergomi.pt
   metrics: gan/equity/rough/log_modulated_rough_bergomi/log_modulated_rough_bergomi_samples_01/metrics.json

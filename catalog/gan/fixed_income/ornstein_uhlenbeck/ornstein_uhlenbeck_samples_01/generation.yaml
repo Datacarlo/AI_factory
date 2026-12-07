@@ -9,7 +9,7 @@ inputs:
     sha256: b52d257e2ac2e8e0bd6d79c6d59723c2448853e112cd73eb7d82a7746b62a8bd
 output:
   model:
-    path: gan/fixed_income/ornstein_uhlenbeck/ornstein_uhlenbeck_samples_01/gan-ornstein_uhlenbeck_samples_01__gan_256.pt
+    path: gan/fixed_income/ornstein_uhlenbeck/ornstein_uhlenbeck_samples_01/gan_ornstein_uhlenbeck.pt
     sha256: a71f0c6104bfe24e12ecb946e2a6801a59a399579804542b3f4be583b819e7cd
   metrics:
     path: gan/fixed_income/ornstein_uhlenbeck/ornstein_uhlenbeck_samples_01/metrics.json

@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/markovian/heston/geometric_asian_puts/heston_geometric_asian_puts_01.json
+    sha256: 027c78d0b4e545bce0d261d77990537e7cce6800f235d605caa59059444da9f4
+  model:
+    path: datasets/parameters/model/equity/markovian/heston/parameters/heston_01.json
+    sha256: 8255401c973dbf12f75d08788a68ae1aed4a95ac6329bfa313f233e51621e730
+  product:
+    path: datasets/parameters/product/geometric_asian_option/geometric_asian_options_01_shard00.json
+    sha256: fc3625a9c446eebf0e74954cfcc48adf2e70ac52d79435ebbc137736aa797ff8
+output:
+  model:
+    path: fast_pricers/single_asset/equity/markovian/heston/geometric_asian_puts/heston_geometric_asian_puts_01/medium/sobolev_lambda_1/fast_pricer_heston_geometric_asian_puts_01_medium_1.pt
+    sha256: e92bccfb2656910c141b6d2cfad6e25ccc63c4cb6e49f4c7c4a0e08f1371b30e
+  metrics:
+    path: fast_pricers/single_asset/equity/markovian/heston/geometric_asian_puts/heston_geometric_asian_puts_01/medium/sobolev_lambda_1/metrics.json
+    sha256: f5650a57f74143fc601144ac94f3aa974c7037d9ddedca1fce485ef05ac75c3c
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/rough_bergomi/double_knock_out_calls/rough_bergomi_double_knock_out_calls_01.json
+    sha256: ab251caca5dba1e66177f625a2d3ddda23dd5eccc87adce37d0b2834a838347a
+  model:
+    path: datasets/parameters/model/equity/rough/rough_bergomi/parameters/rough_bergomi_01.json
+    sha256: dc8640a9dd704a06dfcc4c4c2cb134d423220f41744c363959daeeb840d48372
+  product:
+    path: datasets/parameters/product/double_knock_out_option/double_knock_out_options_01_shard00.json
+    sha256: 1c07809086c315b02c1e4ccbf6c00a77305291e9497d9f495bff4237989d8311
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/rough_bergomi/double_knock_out_calls/rough_bergomi_double_knock_out_calls_01/small/price/fast_pricer_rough_bergomi_double_knock_out_calls_01_small_0.pt
+    sha256: a4e037bce2140c6536a489aaab92c20606dfb785af25d58d9123917b57504310
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/rough_bergomi/double_knock_out_calls/rough_bergomi_double_knock_out_calls_01/small/price/metrics.json
+    sha256: 42f9d2cd87c99603cb2ccd5d4c30c23abf9c23adfc643823daeb5f06264af629
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

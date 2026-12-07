@@ -67,14 +67,14 @@ x = torch.tensor([[0.01, 0.35, 0.04, 2.0, -0.7, 0.03, 0.04, 1.0, 1.0]])
 model(x).item()  # 0.085179
 ```
 
-Download the PyTorch model and its companion notebook into the same folder. The notebook reads the input names and units, loads the model and prices three contracts. [Heston call model and notebook](https://mlp.lpma.math.upmc.fr/#/fast_pricers/single_asset/equity/markovian/heston/european_calls/heston_01__european_calls_01__01_cartesian_shard00_price_gradient/medium/sobolev_lambda_1)
+Download the PyTorch model and its companion notebook into the same folder. The notebook reads the input names and units, loads the model and prices three contracts. [Heston call model and notebook](https://mlp.lpma.math.upmc.fr/#/fast_pricers/single_asset/equity/markovian/heston/european_calls/heston_european_calls_01/medium/sobolev_lambda_1)
 
 ## Train a network
 
 From the repository root, with the input files in the locations specified by the recipe:
 
 ```sh
-dataset=heston_01__european_calls_01__01_cartesian_shard00_price_gradient
+dataset=heston_european_calls_01
 python "catalog/fast_pricers/single_asset/equity/markovian/heston/european_calls/$dataset/medium/sobolev_lambda_1/training.py"
 ```
 

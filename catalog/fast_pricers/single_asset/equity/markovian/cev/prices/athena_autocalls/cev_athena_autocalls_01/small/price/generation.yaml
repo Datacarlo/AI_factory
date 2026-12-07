@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/markovian/cev/prices/athena_autocalls/cev_athena_autocalls_01.json
+    sha256: e3decab4e71f18d93c757e49748e8a7da709a0b15fdb6dafd304aef757abe2be
+  model:
+    path: datasets/parameters/model/equity/markovian/cev/parameters/cev_01.json
+    sha256: eb601cf70e94d2484c5e63fb8579cb5766943c79384454c40bea7d0d8006f3c9
+  product:
+    path: datasets/parameters/product/athena_autocall/athena_autocalls_01_shard00.json
+    sha256: 44a06d021eba31d46753a81617b9d6f28da6f5ef85b00ca6f9be4f67d7eefd0b
+output:
+  model:
+    path: fast_pricers/single_asset/equity/markovian/cev/prices/athena_autocalls/cev_athena_autocalls_01/small/price/fast_pricer_cev_athena_autocalls_01_small_0.pt
+    sha256: ff2247c9d746a5eb05c4de965b9eb449c4580bda008970004bb3be50e4d4857f
+  metrics:
+    path: fast_pricers/single_asset/equity/markovian/cev/prices/athena_autocalls/cev_athena_autocalls_01/small/price/metrics.json
+    sha256: 840bff11bc6e4738b447332b03207718852a5f81da7149937aa8660c0cc5f470
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

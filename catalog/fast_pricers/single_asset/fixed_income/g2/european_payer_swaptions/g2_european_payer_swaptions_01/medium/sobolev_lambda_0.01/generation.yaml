@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/fixed_income/g2/european_payer_swaptions/g2_european_payer_swaptions_01.json
+    sha256: 2fc19e32317c3b517ccc9a71417801b5f5d308c9afbee87cc55627068cfb796e
+  model:
+    path: datasets/parameters/model/fixed_income/g2/parameters/g2_01.json
+    sha256: 29f92b1b939b4119934602c3b1c5e0ac6d3554bbd2435cab41b33c037a04d195
+  product:
+    path: datasets/parameters/product/european_swaption/european_swaptions_01_shard00.json
+    sha256: e38cf96aa5b6f3da9fe7b3cf87b2ae66bac59e510d50d3dbbd915bfdb3c033d2
+output:
+  model:
+    path: fast_pricers/single_asset/fixed_income/g2/european_payer_swaptions/g2_european_payer_swaptions_01/medium/sobolev_lambda_0.01/fast_pricer_g2_european_payer_swaptions_01_medium_0.01.pt
+    sha256: 257f03f19e8fe764254d25ce38a1fb22462e2ddd5b43be75500b5e4eb04c845b
+  metrics:
+    path: fast_pricers/single_asset/fixed_income/g2/european_payer_swaptions/g2_european_payer_swaptions_01/medium/sobolev_lambda_0.01/metrics.json
+    sha256: 212e8212948d03beca2397ec88172d299092fffcdd9d5dd0005dc7b3a4a62127
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

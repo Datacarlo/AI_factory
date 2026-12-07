@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/markovian/variance_gamma/down_and_in_puts/variance_gamma_down_and_in_puts_01.json
+    sha256: 8aeb1353bbc07630f874d7c8b682ef57ef45a81a16a3d4fa9bf94d06e4e6bb48
+  model:
+    path: datasets/parameters/model/equity/markovian/variance_gamma/parameters/variance_gamma_01.json
+    sha256: ac15d0efe70e1d173a0ec7dcbc2d7390a4dd419715a675804e76ed5de4a5a92f
+  product:
+    path: datasets/parameters/product/down_and_in_option/down_and_in_options_01_shard00.json
+    sha256: fe751f1ba02e76f97c8ad20be1d62bddd5923fe0846fd5968e8310067c3ef036
+output:
+  model:
+    path: fast_pricers/single_asset/equity/markovian/variance_gamma/down_and_in_puts/variance_gamma_down_and_in_puts_01/small/sobolev_lambda_0.1/fast_pricer_variance_gamma_down_and_in_puts_01_small_0.1.pt
+    sha256: d50ce5707466add9e3d1efea484cbe05e26dd4a7c6878d2a1bf1e3e368a791cf
+  metrics:
+    path: fast_pricers/single_asset/equity/markovian/variance_gamma/down_and_in_puts/variance_gamma_down_and_in_puts_01/small/sobolev_lambda_0.1/metrics.json
+    sha256: 18b1fa7cd4801891af9e301f36da2c7cb471668d17c99aeeeb83ec29b81370a6
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

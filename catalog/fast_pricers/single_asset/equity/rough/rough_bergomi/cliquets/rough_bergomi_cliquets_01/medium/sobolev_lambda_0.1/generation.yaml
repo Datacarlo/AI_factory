@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/rough_bergomi/cliquets/rough_bergomi_cliquets_01.json
+    sha256: 187d67b2d69b9cf63932e0176a26386afd133dae9d1ce27e8b82232023e048c4
+  model:
+    path: datasets/parameters/model/equity/rough/rough_bergomi/parameters/rough_bergomi_01.json
+    sha256: dc8640a9dd704a06dfcc4c4c2cb134d423220f41744c363959daeeb840d48372
+  product:
+    path: datasets/parameters/product/cliquet/cliquets_01_shard00.json
+    sha256: 3bb4e2b8acc9783638f27e69874db5c9d9b76c54207ad8e5e8ab82fe9cc194e5
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/rough_bergomi/cliquets/rough_bergomi_cliquets_01/medium/sobolev_lambda_0.1/fast_pricer_rough_bergomi_cliquets_01_medium_0.1.pt
+    sha256: 89f99ddcc32cc0187b61530679562c9658d397cf2c80b685e93c366ade0d088a
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/rough_bergomi/cliquets/rough_bergomi_cliquets_01/medium/sobolev_lambda_0.1/metrics.json
+    sha256: 78e3750dc709b2c7a305d7b392252b50e12b2d75ad5b856839e1ae95b16e805f
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

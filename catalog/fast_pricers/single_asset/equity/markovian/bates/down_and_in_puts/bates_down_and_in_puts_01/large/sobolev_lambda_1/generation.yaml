@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/markovian/bates/down_and_in_puts/bates_down_and_in_puts_01.json
+    sha256: a34036fd31cdb0644d5795850009b34ab8ea75e81aad58e908af02c6b2d3c591
+  model:
+    path: datasets/parameters/model/equity/markovian/bates/parameters/bates_01.json
+    sha256: 84eeb1797d0f77b4c56baac0d8f1eedf35130bc91bdfcbcdf2877fea02b991d5
+  product:
+    path: datasets/parameters/product/down_and_in_option/down_and_in_options_01_shard00.json
+    sha256: fe751f1ba02e76f97c8ad20be1d62bddd5923fe0846fd5968e8310067c3ef036
+output:
+  model:
+    path: fast_pricers/single_asset/equity/markovian/bates/down_and_in_puts/bates_down_and_in_puts_01/large/sobolev_lambda_1/fast_pricer_bates_down_and_in_puts_01_large_1.pt
+    sha256: a6393d00b36bdfa185104c90ad888f2e4aa0f7e32c6b8c2633c71a5f37fc6dde
+  metrics:
+    path: fast_pricers/single_asset/equity/markovian/bates/down_and_in_puts/bates_down_and_in_puts_01/large/sobolev_lambda_1/metrics.json
+    sha256: 7573839335504435ba1379cb78420e6e745325961c18c8813183431d133c1477
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

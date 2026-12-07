@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/log_modulated_rough_bergomi/prices/athena_autocalls/log_modulated_rough_bergomi_athena_autocalls_01.json
+    sha256: 808e67b276c4241226ce48ab879d906db740b8445baced7a6520306aace35998
+  model:
+    path: datasets/parameters/model/equity/rough/log_modulated_rough_bergomi/parameters/log_modulated_rough_bergomi_01.json
+    sha256: 84d278aeca0ddfd3793725de0d906917a4dd7d67fc23650681b9ca25e2a03464
+  product:
+    path: datasets/parameters/product/athena_autocall/athena_autocalls_01_shard00.json
+    sha256: 44a06d021eba31d46753a81617b9d6f28da6f5ef85b00ca6f9be4f67d7eefd0b
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/athena_autocalls/log_modulated_rough_bergomi_athena_autocalls_01/medium/price/fast_pricer_log_modulated_rough_bergomi_athena_autocalls_01_medium_0.pt
+    sha256: cb3b260803e3f7d23c359d0c32600b969cbb0f31b2e6dd144d2d50592dd3c50f
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/athena_autocalls/log_modulated_rough_bergomi_athena_autocalls_01/medium/price/metrics.json
+    sha256: c9ee5e7f7fb7058cb453e44be6d62121f6c512d6bc5f289ac7db0d0f195039c2
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/single_asset/equity/rough/log_modulated_rough_bergomi/prices/range_accruals/log_modulated_rough_bergomi_range_accruals_01.json
+    sha256: 102d5e5c50c5c24c7a10cc63ea04f9d9f7c86b16636c9e8e097fad39dc771e61
+  model:
+    path: datasets/parameters/model/equity/rough/log_modulated_rough_bergomi/parameters/log_modulated_rough_bergomi_01.json
+    sha256: 84d278aeca0ddfd3793725de0d906917a4dd7d67fc23650681b9ca25e2a03464
+  product:
+    path: datasets/parameters/product/range_accrual/range_accruals_01_shard00.json
+    sha256: 4410b02bdbed74d7b1a8569c01f482f2d6cfb088883984e11386be5d62638f92
+output:
+  model:
+    path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/range_accruals/log_modulated_rough_bergomi_range_accruals_01/small/price/fast_pricer_log_modulated_rough_bergomi_range_accruals_01_small_0.pt
+    sha256: 9393512201a53a83249077c32b7b054b8386db450097bf0771090877ee92093d
+  metrics:
+    path: fast_pricers/single_asset/equity/rough/log_modulated_rough_bergomi/prices/range_accruals/log_modulated_rough_bergomi_range_accruals_01/small/price/metrics.json
+    sha256: 5f32b77fbbb4a79b682e79e45a2310aa5f06c461abd235adadd600acd086888d
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

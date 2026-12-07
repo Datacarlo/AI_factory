@@ -9,7 +9,7 @@ inputs:
     sha256: 83b4b77a3790b92d94cda4c7e4c8208203d0d7e757d433b8f27b1d14fc8d8d5c
 output:
   model:
-    path: gan/equity/rough/rough_sabr/rough_sabr_samples_01/gan-rough_sabr_samples_01__gan_256.pt
+    path: gan/equity/rough/rough_sabr/rough_sabr_samples_01/gan_rough_sabr.pt
     sha256: 98ad8d14b49bf0130e3ae62db04005751b8ab015fd84f9ef59af4279a3c40e0d
   metrics:
     path: gan/equity/rough/rough_sabr/rough_sabr_samples_01/metrics.json

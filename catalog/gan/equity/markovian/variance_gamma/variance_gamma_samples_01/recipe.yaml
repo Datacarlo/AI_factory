@@ -1,6 +1,6 @@
 schema_version: 1
 kind: terminal_gan
-id: variance_gamma_samples_01__gan_256
+id: variance_gamma
 model: variance_gamma
 training: catalog/gan/equity/markovian/variance_gamma/variance_gamma_samples_01/training.py
 dataset:
@@ -72,5 +72,5 @@ evaluation:
   select: validation
   score: mean(W1 / reference_std + 0.1 * abs(log(generated_std / reference_std)))
 output:
-  model: gan/equity/markovian/variance_gamma/variance_gamma_samples_01/gan-variance_gamma_samples_01__gan_256.pt
+  model: gan/equity/markovian/variance_gamma/variance_gamma_samples_01/gan_variance_gamma.pt
   metrics: gan/equity/markovian/variance_gamma/variance_gamma_samples_01/metrics.json

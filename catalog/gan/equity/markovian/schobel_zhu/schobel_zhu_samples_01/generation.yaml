@@ -9,7 +9,7 @@ inputs:
     sha256: 179e986f544a24d4422346759085541c4272b69f2d15967c0313709279717f75
 output:
   model:
-    path: gan/equity/markovian/schobel_zhu/schobel_zhu_samples_01/gan-schobel_zhu_samples_01__gan_256.pt
+    path: gan/equity/markovian/schobel_zhu/schobel_zhu_samples_01/gan_schobel_zhu.pt
     sha256: 164207f4f6300ba5997e952912d6f6e862d1290b302a843387c0337209cbf52c
   metrics:
     path: gan/equity/markovian/schobel_zhu/schobel_zhu_samples_01/metrics.json

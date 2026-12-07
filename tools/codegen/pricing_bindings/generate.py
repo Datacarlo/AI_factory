@@ -78,6 +78,7 @@ from price_gradients.render import render_recipes as render_price_gradient_recip
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
+from tools.datasets.pricing_names import public_name
 from tools.datasets.catalog_layout import physical_path  # noqa: E402
 from tools.datasets.metadata_format import recipe_yaml  # noqa: E402
 
@@ -1989,7 +1990,7 @@ def generate_cmake_manifest(output_root: Path) -> list[Path]:
         output_root / "cmake" / "generated" / "CapabilityManifest.cmake"
     )
     destination.parent.mkdir(parents=True, exist_ok=True)
-    _write_generated(destination, cmake_manifest_text())
+    _write_generated(destination, public_name(cmake_manifest_text()))
     return [destination]
 
 
@@ -2004,6 +2005,9 @@ def codegen_source_fingerprint() -> str:
         *sorted(TEMPLATE_DIR.rglob("*.tpl")),
     ]
     digest = hashlib.sha256()
+    for name in ("pricing_names.json", "pricing_names.py"):
+        digest.update(name.encode() + b"\0")
+        digest.update((PROJECT_ROOT / "tools/datasets" / name).read_bytes() + b"\0")
     for source in sources:
         digest.update(source.relative_to(SCRIPT_DIR).as_posix().encode())
         digest.update(b"\0")
@@ -2334,6 +2338,12 @@ def main() -> int:
         generated.extend(generate_price_recipe_metadata(arguments.output))
         apply_product_shard_inputs(arguments.output)
         generated.extend(generate_fixed_income_price_central_mirrors(arguments.output))
+        for path in set(generated):
+            if path.name in {"generator.cpp", "recipe.yaml"}:
+                text = path.read_text()
+                renamed = public_name(text)
+                if renamed != text:
+                    path.write_text(renamed)
     if arguments.family in ("samples", "all"):
         generated.extend(generate_samples(arguments.output))
     if arguments.family == "all":

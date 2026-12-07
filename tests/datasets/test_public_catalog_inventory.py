@@ -27,6 +27,19 @@ class PublicCatalogInventoryTest(unittest.TestCase):
                 self.assertEqual(recipe["generator"], generator.relative_to(ROOT).as_posix())
                 self.assertEqual(recipe["output"]["path"], row["output"])
 
+    def test_public_pricing_names(self):
+        from tools.datasets.pricing_names import registered_names
+        names = registered_names()
+        self.assertEqual(len(names), len(set(names.values())))
+        self.assertTrue(all("__" not in name for name in names.values()))
+        self.assertEqual(names["bates_01__down_and_in_puts_01__01_cartesian_shard00_price_gradient"],
+                         "bates_down_and_in_puts_01")
+        for row in json.loads((ROOT / "catalog/manifest.json").read_text())["datasets"]:
+            if row["kind"] in {"prices", "price_gradients"}:
+                self.assertEqual(row["id"], Path(row["output"]).stem)
+                self.assertEqual(row["id"], Path(row["catalogPath"]).name)
+                self.assertRegex(row["id"], r"^[a-z0-9_]+_[0-9]{2,}$")
+
     def test_public_samples_are_iid_only(self):
         manifest = json.loads((ROOT / "catalog/manifest.json").read_text())
         samples = [row for row in manifest['datasets'] if row['kind'] == 'samples']
@@ -51,14 +64,9 @@ class PublicCatalogInventoryTest(unittest.TestCase):
                     recipe = yaml.safe_load(
                         (ROOT / row["catalogPath"] / "recipe.yaml").read_text()
                     )
-                    variants = {
-                        "_frozen_policy": "frozen_regression_policy",
-                        "_frozen_exercise": "frozen_exercise_time",
-                    }
-                    suffix = next((s for s in variants if recipe["dataset_id"].endswith(s)), None)
-                    self.assertIsNotNone(suffix)
-                    strategy = variants[suffix]
-                    self.assertEqual(recipe["exercise_replay"], strategy)
+                    strategy = recipe["exercise_replay"]
+                    self.assertIn(strategy, {"frozen_exercise_time", "frozen_regression_policy"})
+                    self.assertEqual(recipe["dataset_id"], Path(row["output"]).stem)
                     generator = ROOT / row["catalogPath"] / "generator.cpp"
                     self.assertIn("ExerciseReplayStrategy::" + strategy, generator.read_text())
 

@@ -33,6 +33,7 @@ from tools.datasets.dataset_provenance import (
     input_fingerprints,
     snapshot_sources,
 )
+from tools.datasets.pricing_names import public_name
 from tools.datasets.metadata_schemas import validate_document, recipe_candidate_count
 
 
@@ -155,11 +156,11 @@ def inventory(
         if not isinstance(recipe, dict):
             raise ValueError(f"Invalid recipe document: {recipe_path}")
         validate_document(recipe, "recipe", recipe_path)
-        if recipe.get("dataset_id") != spec.dataset_id:
+        if recipe.get("dataset_id") != public_name(spec.dataset_id):
             raise ValueError(f"Recipe identity contradicts manifest: {recipe_path}")
-        if recipe.get("output") != {"path": spec.dataset_path, "format": "json"}:
+        if recipe.get("output") != {"path": public_name(spec.dataset_path), "format": "json"}:
             raise ValueError(f"Recipe output contradicts manifest: {recipe_path}")
-        if recipe.get("generator") != spec.generator_path:
+        if recipe.get("generator") != public_name(spec.generator_path):
             raise ValueError(f"Recipe generator contradicts manifest: {recipe_path}")
         if recipe_candidate_count(recipe) != spec.row_count:
             raise ValueError(f"Recipe row count contradicts manifest: {recipe_path}")
@@ -180,7 +181,7 @@ def inventory(
         strings = ["".join(json.loads(token) for token in re.findall(r'"(?:[^"\\]|\\.)*"', group))
                    for group in re.findall(r'"(?:[^"\\]|\\.)*"(?:\s*"(?:[^"\\]|\\.)*")*', source)]
         inputs = sorted({item for item in strings if item.startswith("datasets/")
-                         and item.endswith(".json") and item != spec.dataset_path})
+                         and item.endswith(".json") and item != public_name(spec.dataset_path)})
         if spec.dataset_kind in {"prices", "price_gradients"}:
             if (len(inputs) != (3 if spec.curve else 2)
                     or spec.construction not in {"aligned", "cartesian"}):
@@ -196,10 +197,10 @@ def inventory(
                 raise ValueError(f"Unrecognized autonomous sample recipe: {spec.generator_path}")
         domain = RNG_DOMAIN_BY_GENERATOR.get(spec.generator_path)
         jobs.append({"target": spec.cmake_target, "kind": spec.dataset_kind,
-                     "model": spec.model, "generator": spec.generator_path,
-                     "recipe": recipe_path, "generation": spec.generation_yaml_path,
-                     "dataset": spec.dataset_path,
-                     "url": None if spec.dataset_kind == "price_gradients" else spec.url,
+                     "model": spec.model, "generator": public_name(spec.generator_path),
+                     "recipe": public_name(recipe_path), "generation": public_name(spec.generation_yaml_path),
+                     "dataset": public_name(spec.dataset_path),
+                     "url": None if spec.dataset_kind == "price_gradients" else public_name(spec.url),
                      "inputs": inputs, "sample_shape": shape,
                      "rng_stream_seeds": {name: domain.seed(name) for name in domain.streams} if domain else {},
                      "row_count": recipe_candidate_count(recipe),
