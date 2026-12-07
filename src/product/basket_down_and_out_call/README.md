@@ -3,7 +3,7 @@
 A call on the mean performance expires worthless if the monitored basket touches the lower barrier.
 
 ```math
-A_t=\frac1d\sum_{i=1}^d\frac{S_i(t)}{S_i(0)},\qquad \mathbf1_{\{\min_j A_{t_j}>B\}}\max\{A_T-K,0\}.
+A_t=\frac1d\sum_{i=1}^d\frac{S_i(t)}{S_i(0)},\qquad \mathbf1_{\{\min_j A_{t_j} \gt B\}}\max\{A_T-K,0\}.
 ```
 
 The initial mean is one. Equality knocks out the call. Observe inception, the selected monitoring dates and expiry. Recipes specify the interval in business days or in simulation steps.

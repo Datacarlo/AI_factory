@@ -3,7 +3,7 @@
 Pay one unit of the asset at maturity if the terminal spot satisfies the strike condition.
 
 ```math
-S_T\,\mathbf 1_{\{s(S_T-K)>0\}}.
+S_T\,\mathbf 1_{\{s(S_T-K) \gt 0\}}.
 ```
 
 Here s = +1 for a call and −1 for a put. At equality the payment is zero.

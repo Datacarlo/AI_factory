@@ -3,7 +3,7 @@
 Pay the vanilla option at maturity only if every monitored spot stays strictly inside the corridor.
 
 ```math
-\mathbf1_{\{\min_j S_{t_j}>L,\ \max_j S_{t_j}<U\}}\max\{s(S_T-K),0\}.
+\mathbf1_{\{\min_j S_{t_j} \gt L,\ \max_j S_{t_j} \lt U\}}\max\{s(S_T-K),0\}.
 ```
 
 Here s = +1 for a call and −1 for a put. Reaching either boundary knocks out the option. The observation grid includes inception and maturity.
