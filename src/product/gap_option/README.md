@@ -3,7 +3,7 @@
 One strike triggers payment. A second strike sets its amount.
 
 ```math
-s(S_T-K_P)\,\mathbf 1_{\{s(S_T-K_H)>0\}}.
+s(S_T-K_P)\,\mathbf 1_{\{s(S_T-K_H) \gt 0\}}.
 ```
 
 Here s = +1 for a call and −1 for a put. The trigger uses K_H. The amount uses K_P. Equality at the trigger pays zero. A triggered payment can be negative.

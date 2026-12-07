@@ -3,7 +3,7 @@
 At the single exercise date, value the right to enter a fixed-for-floating swap.
 
 ```math
-A(t)=\sum_{T_i>t}\delta_iP(t,T_i),\quad F(t)=\frac{1-P(t,T_n)}{A(t)},\quad E(t)=N\max\{e\,A(t)(F(t)-K),0\}.
+A(t)=\sum_{T_i \gt t}\delta_iP(t,T_i),\quad F(t)=\frac{1-P(t,T_n)}{A(t)},\quad E(t)=N\max\{e\,A(t)(F(t)-K),0\}.
 ```
 
 At an exercise date t, A(t) is the annuity of the remaining payments. A payer has e = +1 and a receiver e = −1. Resolve the fixed rate once at issue for the swap starting at the first exercise date S.

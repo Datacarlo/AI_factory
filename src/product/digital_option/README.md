@@ -3,7 +3,7 @@
 Pay a fixed cash amount at maturity if the terminal spot satisfies the strike condition.
 
 ```math
-C\,\mathbf 1_{\{s(S_T-K)>0\}}.
+C\,\mathbf 1_{\{s(S_T-K) \gt 0\}}.
 ```
 
 Here s = +1 for a call and −1 for a put. C is the cash amount paid at maturity. Equality pays zero.

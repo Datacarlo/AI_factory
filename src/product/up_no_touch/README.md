@@ -3,7 +3,7 @@
 Pay cash at maturity if every monitored spot stays strictly below the upper barrier.
 
 ```math
-C\,\mathbf1_{\{\max_j S_{t_j}< B\}}.
+C\,\mathbf1_{\{\max_j S_{t_j} \lt B\}}.
 ```
 
 C is paid at maturity. Equality counts as a touch. The observation grid includes inception and maturity.
