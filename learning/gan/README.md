@@ -48,7 +48,7 @@ z = torch.tensor([[0.2, 0.4, 0.6, 0.8, 0.5]])
 model(c, z).item()  # 1.033469
 ```
 
-Download the PyTorch generator and its companion notebook into the same folder. The notebook loads the generator and draws terminal-spot densities for three variance settings. [Heston generator and notebook](https://mlp.lpma.math.upmc.fr/#/gan/equity/markovian/heston)
+Download the PyTorch generator and its companion notebook into the same folder. The notebook draws terminal-spot densities for three variance settings. For one sample from each, it holds the latent noise fixed and uses autograd to compute the derivative of the generated spot with respect to each conditioning input. [Heston generator and notebook](https://mlp.lpma.math.upmc.fr/#/gan/equity/markovian/heston)
 
 ## Run the Heston recipe
 
@@ -62,6 +62,7 @@ Each catalogue entry contains the training program (`training.py`), its settings
 
 ## In this folder
 
+- [Heston terminal spot notebook](terminal_spot_heston.ipynb) — Draw samples and compute their pathwise sensitivities.
 - [train.py](train.py), [engine.py](engine.py), [watch.py](watch.py) — Training entry point, optimization, checkpointing and progress.
 - [data.py](data.py), [models.py](models.py) — Training pairs, model-specific conditions and target observables.
 - [networks.py](networks.py), [noise.py](noise.py), [objectives.py](objectives.py) — Network architectures, latent draws and adversarial losses.
