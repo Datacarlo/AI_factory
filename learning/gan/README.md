@@ -52,10 +52,10 @@ Download the PyTorch generator and its companion notebook into the same folder. 
 
 ## Run the Heston recipe
 
-From the repository root, with the sample dataset and reference archive specified in the [recipe](../../catalog/gan/equity/markovian/heston/heston_samples_01/recipe.yaml):
+From the repository root, with the sample dataset and reference archive specified in the [recipe](../../catalog/gan/equity/markovian/heston/recipe.yaml):
 
 ```sh
-python catalog/gan/equity/markovian/heston/heston_samples_01/training.py
+python catalog/gan/equity/markovian/heston/training.py
 ```
 
 Each catalogue entry contains the training program (`training.py`), its settings (`recipe.yaml`) and a record of the completed run (`generation.yaml`). [Generative-model catalogue](../../catalog/gan/README.md)

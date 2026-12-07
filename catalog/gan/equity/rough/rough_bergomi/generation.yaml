@@ -1,0 +1,28 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/samples/equity/rough/rough_bergomi/rough_bergomi_samples_01.json
+    sha256: 6e4188ef0e778a93b1309d894ceeef8cc85ec2648bff7892f93e42b4b999058f
+  reference:
+    path: gan/equity/rough/rough_bergomi/reference.npz
+    sha256: 67c1fd2249b9c710da40438b67526caf2fc2c41a67189a9bf081da8bcde8f8b4
+output:
+  model:
+    path: gan/equity/rough/rough_bergomi/gan_rough_bergomi.pt
+    sha256: 763452498755b873e06472da6dd2d656a4879a120df34cea3e3e827c3ff56412
+  metrics:
+    path: gan/equity/rough/rough_bergomi/metrics.json
+    sha256: 11918ad22e2f078ce6ffbe74037e68706aaf77fc36c4cae51b06ec7741b901fe
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

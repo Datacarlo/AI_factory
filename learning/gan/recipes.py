@@ -33,10 +33,10 @@ if __name__ == "__main__":
 '''
 
 
-def make_recipe(model, dataset_id, *, dataset_name=None, paths_per_parameter=1):
+def make_recipe(model, dataset_id, *, dataset_name=None):
     spec = MODELS[model]
     dataset_name = dataset_name or dataset_id
-    relative = Path(spec.path)/dataset_name
+    relative = Path(spec.path)
     leaf = Path('catalog/gan')/relative
     output = Path('gan')/relative
     return dict(schema_version=1, kind='terminal_gan', id=model, model=model,
@@ -48,7 +48,7 @@ def make_recipe(model, dataset_id, *, dataset_name=None, paths_per_parameter=1):
         reference=dict(path=str(output/'reference.npz'),
             groups_per_split=128, paths_per_condition=8192, selection='stored_in_archive',
             simulation_seed=2026112091827,method=spec.method),
-        data=dict(training_rows='exclude_reference_parameters' if paths_per_parameter > 1 else 'all',
+        data=dict(training_rows='all',
                   normalization='training_only'),
         network=dict(hidden_sizes=[256]*3,activation='softplus',softplus_beta=10,
                      embedding_size=150,latent_dimension=5,latent_distribution='uniform_0_1'),

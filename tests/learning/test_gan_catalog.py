@@ -168,41 +168,6 @@ def test_joint_evaluation_detects_wrong_dependence_with_identical_marginals():
     assert metrics['grouped_correlation_mae']==pytest.approx(2)
 
 
-def test_grouped_samples_reserve_whole_packs_and_reuse_iid_holdouts(tiny):
-    """A different maturity cannot leak a held-out model tuple through its pack."""
-    root,path,recipe,ref=tiny
-    dataset=collection_path(root,recipe['dataset']['path'],'datasets')
-    payload=json.loads(dataset.read_text())
-    for row in payload['results']:
-        row['parameters']['mean_reversion']=.5+(row['id']//2)*.2
-    dataset.write_text(json.dumps({k:v for k,v in payload.items() if k!='results'},indent=2)[:-2]
-        +',\n  "results": [\n'+',\n'.join(json.dumps(r) for r in payload['results'])+'\n]\n}\n')
-    write_yaml(dataset.with_suffix('.recipe.yaml'),{'shape':{'parameter_count':4,
-        'paths_per_parameter':2,'row_order':'parameter-major, then path-major'}})
-    c,v,meta=load_reference(ref,'cir')
-    c[0]=[.5,.04,.1,.03,1.0]
-    save_reference(ref,c,v,meta)
-    with pytest.raises(ValueError,match='policy'):prepare(root,recipe)
-    recipe['data']['training_rows']='exclude_reference_parameters'
-    write_yaml(path,recipe)
-    data=prepare(root,recipe)
-    assert data.manifest['checks']['excluded_reference_rows']==2
-    assert data.manifest['checks']['train_parameter_groups']==3
-    assert selection(data).manifest()['counts']=={'train':6,'validation':32,'test':32}
-    np.testing.assert_array_equal(data.parameter_groups[:6],[0,0,1,1,2,2])
-    assert set(data.parameter_groups[:6]).isdisjoint(data.parameter_groups[6:])
-    np.testing.assert_array_equal(data.conditions[6:],np.repeat(c,16,axis=0))
-    np.testing.assert_array_equal(data.observations[6:,0],v[:,:16].ravel())
-    run_recipe(path,root)
-    import torch
-    files = {'coordinates.json':'', 'metadata.json':''}
-    torch.jit.load(str(collection_path(root,recipe['output']['model'],'gan')), _extra_files=files)
-    checkpoint = json.loads(files['coordinates.json'])
-    assert json.loads(files['metadata.json'])['kind'] == 'Conditional generator'
-    assert checkpoint['transform']['condition_mean'][0]==pytest.approx(.9)
-    assert prepare(root,recipe).fingerprint==data.fingerprint
-
-
 def test_public_gan_catalogue_rejects_grouped_source(tiny):
     from learning.gan.catalogue import create_leaf
     root,path,recipe,ref=tiny
@@ -211,6 +176,8 @@ def test_public_gan_catalogue_rejects_grouped_source(tiny):
         'paths_per_parameter':2,'row_order':'parameter-major, then path-major'}})
     with pytest.raises(ValueError, match='one path per parameter'):
         create_leaf(root,dataset)
+    with pytest.raises(ValueError, match='one path per parameter'):
+        prepare(root,recipe)
 
 
 def test_missing_stored_reference_has_no_deleted_dataset_dependency(tiny):
