@@ -67,7 +67,14 @@ x = torch.tensor([[0.01, 0.35, 0.04, 2.0, -0.7, 0.03, 0.04, 1.0, 1.0]])
 model(x).item()  # 0.085179
 ```
 
-Download the PyTorch model and its companion notebook into the same folder. The notebook reads the input names and units, loads the model and prices three contracts. [Heston call model and notebook](https://mlp.lpma.math.upmc.fr/#/fast_pricers/single_asset/equity/markovian/heston/european_calls/heston_european_calls_01/medium/sobolev_lambda_1)
+Download the PyTorch model and its companion notebook into the same folder. The notebook prices three contracts and uses PyTorch autograd to differentiate each price with respect to the named inputs. For example, the last input in this Heston call is the strike. [Heston call model and notebook](https://mlp.lpma.math.upmc.fr/#/fast_pricers/single_asset/equity/markovian/heston/european_calls/heston_european_calls_01/medium/sobolev_lambda_1)
+
+```python
+inputs = x.detach().requires_grad_(True)
+prices = model(inputs).flatten()
+sensitivities, = torch.autograd.grad(prices.sum(), inputs)
+print(sensitivities[0, -1].item())  # First contract, derivative with respect to strike
+```
 
 ## Train a network
 
@@ -82,6 +89,7 @@ Each catalogue entry contains the training program (`training.py`), its settings
 
 ## In this folder
 
+- [Heston European call notebook](european_call_heston.ipynb) — Load a checkpoint, price three contracts and compute input sensitivities.
 - [train.py](train.py), [engine.py](engine.py) — Training entry point, optimization and checkpoint selection.
 - [data.py](data.py), [fixed_income.py](fixed_income.py), [subsample.py](subsample.py), [batches.py](batches.py) — Input coordinates, fixed-income sensitivity conversion, row selection and batches.
 - [representations.py](representations.py), [supervision.py](supervision.py) — Input and price transformations, derivative filtering and weighting.
