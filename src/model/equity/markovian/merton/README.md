@@ -4,6 +4,8 @@ Log spot combines an exact Gaussian diffusion and a Poisson number of normal log
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 Under the risk-neutral measure,
 
 ```math
@@ -22,6 +24,8 @@ Y\sim\mathcal N(\mu_J,\sigma_J^2),
 \kappa_J=\mathbb E[e^Y-1]
 =e^{\mu_J+\sigma_J^2/2}-1.
 ```
+
+<!-- /model-dynamics -->
 
 For an interval of length $`\Delta`$,
 

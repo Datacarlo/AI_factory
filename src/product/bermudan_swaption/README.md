@@ -28,6 +28,10 @@ Exercise dates start at S, spaced by the payment interval. Later exercise leaves
 | `payment_count` | Payments from first exercise to final maturity. |
 | `exercise_count` | Co-terminal exercise opportunities. |
 
+### Fast-pricer inputs
+
+`first_exercise_time_years` and `payment_interval_years` are expressed in years (business days divided by 252). `swap_duration_years` is the payment count times the payment interval in years. The network takes the annualized strike spread as `strike_spread`. `exercise_horizon_years` runs from the first to the last exercise date, spanning one fewer payment interval than the number of exercise dates.
+
 ## In this folder
 
 - [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Contract inputs and their admissible values.

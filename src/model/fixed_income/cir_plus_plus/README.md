@@ -14,6 +14,8 @@ A deterministic shift fits the CIR factor to the market curve. It rescales condi
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 CIR++ fits an independent initial discount curve while retaining the exact
 [CIR factor dynamics](../cir/README.md):
 
@@ -23,9 +25,13 @@ r_t=y_t+\phi(t),\qquad
               +\sigma\sqrt{y_t}\,\mathrm{d}W_t,\qquad y_0\geq0.
 $$
 
+The shift is $\phi(t)=f_M(0,t)-f_{CIR}(0,t)$, the difference between the market and unshifted CIR instantaneous forward rates.
+
 Here `initial_state` is the factor `y0`, not the initial short rate.
 The process parameters and domain checks are shared with CIR. The exact
 noncentral-chi-square transition supports both Feller regimes. The factor stays nonnegative. The shifted rate may be negative.
+
+<!-- /model-dynamics -->
 
 Flat, Nelson–Siegel and Svensson supply the initial market curve. Neither the
 parameter dataset nor the factor sampler owns a curve.

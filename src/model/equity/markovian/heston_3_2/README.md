@@ -2,9 +2,13 @@
 
 The reciprocal of variance follows a square-root process. A Milstein step updates that reciprocal and floors it above zero. Log spot uses variance at the start of the step.
 
+<!-- model-dynamics -->
+
 ```math
 \frac{dS_t}{S_t}=(r-q)dt+\sqrt{V_t}\,dW_t^S,\qquad dV_t=\kappa V_t(\theta-V_t)dt+\nu V_t^{3/2}dW_t^V,\quad d\langle W^S,W^V\rangle_t=\rho\,dt.
 ```
+
+<!-- /model-dynamics -->
 
 The [parameter definition](parameters.hpp) gives the model inputs. The [transition implementation](dynamics_impl.cuh) shows how the state advances.
 

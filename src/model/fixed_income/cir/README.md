@@ -4,6 +4,8 @@ The nonnegative square-root factor has an exact scaled noncentral chi-square tra
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 The short rate follows the square-root diffusion
 
 ```math
@@ -12,6 +14,8 @@ The short rate follows the square-root diffusion
 +\sigma\sqrt{r_t}\,\mathrm dW_t,
 \qquad r_0\geq0,
 ```
+
+<!-- /model-dynamics -->
 
 where $`W`$ is a standard Brownian motion, $`\kappa\gt 0`$ is the mean-reversion
 speed, $`\theta\gt 0`$ is the long-run rate, and $`\sigma\gt 0`$ is the volatility.

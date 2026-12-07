@@ -4,11 +4,13 @@ A hybrid FFT constructs lognormal rough volatility. The spot has CEV elasticity 
 
 ## Model
 
+<!-- model-dynamics -->
+
 The CUDA implementation uses the normalized Gaussian Volterra kernel
 
 ```math
 Y_t=\sqrt{2H}\int_0^t(t-s)^{H-1/2}\,\mathrm dW_s,
-\qquad \operatorname{Var}(Y_t)=t^{2H},
+\qquad \mathrm{Var}(Y_t)=t^{2H},
 ```
 
 and the convention in which `xi_0` is the initial log-return variance at
@@ -25,6 +27,8 @@ and the convention in which `xi_0` is the initial log-return variance at
               +\alpha_t S_t^\beta\,\mathrm dZ_t,
 \qquad \mathrm d\langle Z,W\rangle_t=\rho\,\mathrm dt.
 ```
+
+<!-- /model-dynamics -->
 
 Here `eta` is the log-variance volatility convention. Consequently `beta=1`
 is pathwise identical to rough Bergomi with the same parameter row. For

@@ -4,6 +4,8 @@ Positive and negative log jumps have exponential tails. Conditional jump counts 
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 Under the risk-neutral measure,
 
 ```math
@@ -32,6 +34,8 @@ and its compensator is
 +(1-p)\frac{\eta_-}{\eta_-+1}-1,
 \qquad \eta_+\gt 1.
 ```
+
+<!-- /model-dynamics -->
 
 For an interval of length $`\Delta`$,
 

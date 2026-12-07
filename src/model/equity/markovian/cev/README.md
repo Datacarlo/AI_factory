@@ -4,14 +4,20 @@ Volatility depends on spot through an elasticity exponent. The Milstein step ret
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 Under the risk-neutral measure, the spot follows
 
 ```math
 \mathrm dS_t=(r-q)S_t\,\mathrm dt+\sigma S_t^\beta\,\mathrm dW_t,
-\qquad S_0\gt 0,
+\qquad S_0\gt 0.
 ```
 
-where $`W`$ is a standard Brownian motion, $`r`$ is the risk-free rate, $`q`$ is the
+Zero is absorbing.
+
+<!-- /model-dynamics -->
+
+Here $`W`$ is a standard Brownian motion, $`r`$ is the risk-free rate, $`q`$ is the
 dividend yield, $`\sigma`$ is the local-volatility scale, and $`\beta`$ is the
 elasticity exponent.
 

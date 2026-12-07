@@ -4,11 +4,13 @@ Exponentiate a Gaussian Volterra factor to obtain variance. A hybrid scheme inte
 
 ## Model
 
+<!-- model-dynamics -->
+
 For correlated Brownian motions `W` and `Z`, the implementation uses
 
 ```math
 Y_t=\sqrt{2H}\int_0^t(t-s)^{H-1/2}\,\mathrm dW_s,
-\qquad \operatorname{Var}(Y_t)=t^{2H},
+\qquad \mathrm{Var}(Y_t)=t^{2H},
 ```
 
 ```math
@@ -19,6 +21,8 @@ v_t=\xi_0\exp\!\left(\eta Y_t-\frac{\eta^2}{2}t^{2H}\right),
 \frac{\mathrm dS_t}{S_t}=(r-q)\,\mathrm dt+\sqrt{v_t}\,\mathrm dZ_t,
 \qquad \mathrm d\langle Z,W\rangle_t=\rho\,\mathrm dt.
 ```
+
+<!-- /model-dynamics -->
 
 ## Parameters
 

@@ -4,6 +4,8 @@ Heston QE-M supplies the diffusion. A Poisson count determines the number of log
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 Bates combines the Heston variance process with independent lognormal jumps:
 
 ```math
@@ -30,6 +32,8 @@ Y\sim\mathcal N(\mu_J,\sigma_J^2),
 \kappa_J=\mathbb E[e^Y-1]
 =e^{\mu_J+\sigma_J^2/2}-1.
 ```
+
+<!-- /model-dynamics -->
 
 Over an interval of length $`\Delta`$, the jump count satisfies
 $`N_\Delta\sim\mathrm{Poisson}(\lambda\Delta)`$. Conditional on

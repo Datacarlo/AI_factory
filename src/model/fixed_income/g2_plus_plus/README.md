@@ -4,6 +4,8 @@ A curve shift extends the two-factor Gaussian model. Simulate both factors and t
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 The short rate is
 
 ```math
@@ -40,6 +42,8 @@ The fitted shift is
 \phi(t)
 =f^M(0,t)+\frac{1}{2}\frac{\mathrm d}{\mathrm dt}\Gamma(t),
 ```
+
+<!-- /model-dynamics -->
 
 which enforces $`P(0,T)=P^M(0,T)`$. The exact G2 factor and factor-integral laws
 are reused unchanged.

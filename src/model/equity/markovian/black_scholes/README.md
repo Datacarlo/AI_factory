@@ -4,12 +4,16 @@ Constant volatility gives an exact lognormal spot transition. A European vanilla
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 Under the risk-neutral measure, the spot follows
 
 ```math
 \frac{\mathrm dS_t}{S_t}=(r-q)\,\mathrm dt+\sigma\,\mathrm dW_t,
 \qquad S_0\gt 0,
 ```
+
+<!-- /model-dynamics -->
 
 where $`W`$ is a standard Brownian motion, $`r`$ is the constant risk-free rate,
 $`q`$ is the constant dividend yield, and $`\sigma`$ is the constant volatility.

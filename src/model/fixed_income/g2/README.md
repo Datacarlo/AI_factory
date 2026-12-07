@@ -4,6 +4,8 @@ Two correlated Gaussian factors sum to the short rate. The factors and the accum
 
 ## Dynamics
 
+<!-- model-dynamics -->
+
 The standalone short rate is $`r_t=x_t+y_t`$, where
 
 ```math
@@ -15,6 +17,8 @@ The standalone short rate is $`r_t=x_t+y_t`$, where
 ```math
 \mathrm d\langle W^x,W^y\rangle_t=\rho\,\mathrm dt.
 ```
+
+<!-- /model-dynamics -->
 
 Over an interval of length $`\Delta`$, the conditional endpoint is jointly
 Gaussian. Its variances and covariance are

@@ -20,6 +20,10 @@ If the initial forward is 3% and the quoted `strike` is 0.005, the caplet pays o
 | `payment_time` | Cashflow payment time T2 in business days. |
 | `accrual_period` | Business days in the interval [T1, T2]. |
 
+### Fast-pricer inputs
+
+`fixing_time_years` and `payment_time_years` are expressed in years (business days divided by 252). The accrual period is the difference between the payment and fixing times. The network input `strike` is the spread over the initial forward rate.
+
 ## In this folder
 
 - [parameters.hpp](parameters.hpp) · [parameter_domain.hpp](parameter_domain.hpp) — Contract inputs and their admissible values.

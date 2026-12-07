@@ -31,8 +31,8 @@ Let $Y$ be a simulator observation and $\widehat Y=G(c,Z)$ a generated observati
 For each of 128 held-out validation conditions, compare 8,192 generated outcomes with 8,192 reference simulations. The checkpoint score averages the following quantity over conditions and output coordinates:
 
 ```math
-\frac{W_1(\mathrm{generated},\mathrm{reference})}{s_{\rm ref}}
-+ 0.1\left|\log\frac{s_{\rm gen}}{s_{\rm ref}}\right|.
+\frac{W_1(\mathrm{generated},\mathrm{reference})}{s_{\mathrm{ref}}}
++ 0.1\left|\log\frac{s_{\mathrm{gen}}}{s_{\mathrm{ref}}}\right|.
 ```
 
 Here $W_1$ is the empirical Wasserstein distance for one output coordinate, and $s$ denotes its sample standard deviation. A second independent reference sample measures simulator-to-simulator variation. Final evaluation uses 128 separate test conditions. [Evaluation metrics](metrics.py)
