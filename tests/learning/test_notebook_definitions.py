@@ -17,7 +17,14 @@ def test_public_tutorial_matches_readmes(public, logical):
     opening = ''.join(cells[0]['source'])
     assert opening == update_intro(opening, Path(logical))
     assert '```math' not in opening and '$`' not in opening
-    describe = ''.join(cells[1]['source'])
+    targets = cells[1]
+    assert targets['cell_type'] == 'markdown'
+    if public.startswith('fast_pricing/'):
+        assert '## Sensitivities used in Sobolev training' in ''.join(targets['source'])
+        assert '- `strike`' in ''.join(targets['source']).splitlines()
+    else:
+        assert 'learns from terminal samples' in ''.join(targets['source'])
+    describe = ''.join(cells[2]['source'])
     assert 'Inputs in tensor order:' in describe
     assert "column['description']" not in describe and 'column.get("group")' not in describe
 
