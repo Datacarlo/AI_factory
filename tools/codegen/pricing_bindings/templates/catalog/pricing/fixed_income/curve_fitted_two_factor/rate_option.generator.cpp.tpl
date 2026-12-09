@@ -33,10 +33,10 @@ constexpr float day_fraction = 1.0f / 252.0f;
 
 // Artifact locations and descriptive metadata used after pricing.
 const std::filesystem::path dataset_path =
-    "datasets/single_asset/fixed_income/${model}/prices/${curve}/${variant}/"
+    "datasets/fixed_income/${model}/prices/${curve}/${variant}/"
     "${model}_01__${curve}_01__${variant}_01__01.json";
 const std::filesystem::path catalog_path =
-    "catalog/single_asset/fixed_income/${model}/prices/${curve}/${variant}/"
+    "catalog/fixed_income/${model}/prices/${curve}/${variant}/"
     "${model}_01__${curve}_01__${variant}_01__01/generation.yaml";
 const std::string url =
     "https://datasets.ai-factory.example/v1/model/fixed_income/${model}/prices/"

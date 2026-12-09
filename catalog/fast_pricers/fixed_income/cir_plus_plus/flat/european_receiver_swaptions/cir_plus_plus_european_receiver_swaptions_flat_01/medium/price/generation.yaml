@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/cir_plus_plus/flat/european_receiver_swaptions/cir_plus_plus_european_receiver_swaptions_flat_01.json
+    sha256: 466ca61e6751e0c268041dee1cb483197e27ae79ab616df02f8c376d29e28a1e
+  model:
+    path: datasets/parameters/model/fixed_income/cir_plus_plus/parameters/cir_plus_plus_01.json
+    sha256: 8e2ada31859181a84aeb5110c7ac5c2b1c3372fccfa2f1d95c0b8ac27893fea1
+  product:
+    path: datasets/parameters/product/european_swaption/european_swaptions_01.json
+    sha256: 0de50c9917de3dda6dc48a8f173e6b3ad815cbc2fc3450e929262d1cc405fab5
+  curve:
+    path: datasets/parameters/curve/flat/flat_01.json
+    sha256: c4c27cbf9a57ef2b1bfcb9ccabbdd1b22d95946a4ca1413e40e31b04de237d7c
+output:
+  model:
+    path: fast_pricers/fixed_income/cir_plus_plus/flat/european_receiver_swaptions/cir_plus_plus_european_receiver_swaptions_flat_01/medium/price/fast_pricer_cir_plus_plus_european_receiver_swaptions_flat_01_medium_0.pt
+    sha256: 03e2f4fc36e0bbf08117dd19c1e8ec22002396b8f24925557d08e4a74880e2d2
+  metrics:
+    path: fast_pricers/fixed_income/cir_plus_plus/flat/european_receiver_swaptions/cir_plus_plus_european_receiver_swaptions_flat_01/medium/price/metrics.json
+    sha256: fd64c3be2b1f19edc177bb9c3a5e749b9d2a029e407610eced270a7570278292
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

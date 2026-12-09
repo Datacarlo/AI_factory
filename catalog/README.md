@@ -10,7 +10,8 @@ A pricing dataset uses `<model>_<product>_<series>.json`. A fitted curve follows
 | --- | --- |
 | [Parameters](parameters/README.md) | Model inputs, contract terms, yield curves and correlation matrices. |
 | [Samples](samples/README.md) | Simulated observations for equity and interest rate models. |
-| [Single asset](single_asset/README.md) | Prices and sensitivities for equity and interest rate contracts. |
+| [Equity](equity/README.md) | Equity prices and sensitivities, grouped by model and product. |
+| [Fixed income](fixed_income/README.md) | Interest-rate prices and sensitivities, including curve-dependent contracts. |
 | [Multi asset](multi_asset/README.md) | Prices for contracts on several correlated assets. |
 | [Fast pricers](fast_pricers/README.md) | Networks that predict a contract price. |
 | [Generative models](gan/README.md) | Networks that sample terminal outcomes. |

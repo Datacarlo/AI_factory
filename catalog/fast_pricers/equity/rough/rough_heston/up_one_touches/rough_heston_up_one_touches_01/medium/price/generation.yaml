@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_heston/up_one_touches/rough_heston_up_one_touches_01.json
+    sha256: ab68a7aa2414900e159bb6df045d06cf5dcc343e31a6287207b124560f264e22
+  model:
+    path: datasets/parameters/model/equity/rough/rough_heston/parameters/rough_heston_01.json
+    sha256: afa7eeb075673353fe28b27aa447f917777f4c83bae12d51e59a2bef841d7631
+  product:
+    path: datasets/parameters/product/up_one_touch/up_one_touches_01_shard00.json
+    sha256: f98f18b07a3ef522ffae7b99ea4716094212e294b153dfd56da007ba0387c12a
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_heston/up_one_touches/rough_heston_up_one_touches_01/medium/price/fast_pricer_rough_heston_up_one_touches_01_medium_0.pt
+    sha256: 1cb069a5e1d8a2a8df13003cb5ef4e2c4d9f3205271384e60fac265012d3fb8b
+  metrics:
+    path: fast_pricers/equity/rough/rough_heston/up_one_touches/rough_heston_up_one_touches_01/medium/price/metrics.json
+    sha256: e420309337072c7b0fb6a53f07ea85c58d09dfabf947ae29ea8933daaccc0c0a
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

@@ -23,7 +23,7 @@ def add_dataset(root: Path, logical_path: str):
     inputs = input_specification(context)
     variants = [('price', 0.)]
     if record['kind'] == 'price_gradients':
-        grid = RATE_LAMBDAS[record['product']] if Path(logical_path).parts[2] == 'fixed_income' else LAMBDAS
+        grid = RATE_LAMBDAS[record['product']] if Path(logical_path).parts[1] == 'fixed_income' else LAMBDAS
         if record['product'] in ('american_calls', 'american_puts'):
             grid = (0.01, 0.1, 1.)
         variants += [('sobolev', value) for value in grid]
@@ -45,7 +45,7 @@ def add_dataset(root: Path, logical_path: str):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('datasets', nargs='+', help='Logical paths starting with datasets/single_asset/equity/')
+    parser.add_argument('datasets', nargs='+', help='Logical paths under datasets/equity/ or datasets/fixed_income/')
     parser.add_argument('--root', type=Path, default=repository_root(Path(__file__)))
     parser.add_argument('--manifest', type=Path, required=True)
     args = parser.parse_args()

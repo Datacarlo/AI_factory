@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_bergomi/athena_autocalls/rough_bergomi_athena_autocalls_01.json
+    sha256: c5bf86116c507a209110ae8583051f69cefa1c50e002f6ee5ed6996efc265d0a
+  model:
+    path: datasets/parameters/model/equity/rough/rough_bergomi/parameters/rough_bergomi_01.json
+    sha256: dc8640a9dd704a06dfcc4c4c2cb134d423220f41744c363959daeeb840d48372
+  product:
+    path: datasets/parameters/product/athena_autocall/athena_autocalls_01_shard00.json
+    sha256: 44a06d021eba31d46753a81617b9d6f28da6f5ef85b00ca6f9be4f67d7eefd0b
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_bergomi/athena_autocalls/rough_bergomi_athena_autocalls_01/medium/sobolev_lambda_1/fast_pricer_rough_bergomi_athena_autocalls_01_medium_1.pt
+    sha256: c9519f2c0cb0e1188f4da5108184773501c9912c80f1c38954f5fad4facef2b5
+  metrics:
+    path: fast_pricers/equity/rough/rough_bergomi/athena_autocalls/rough_bergomi_athena_autocalls_01/medium/sobolev_lambda_1/metrics.json
+    sha256: b8407dd6d6f7baf5790e01c925a7bd1ca2ea950fce2d5e347d14b8def24c0f69
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

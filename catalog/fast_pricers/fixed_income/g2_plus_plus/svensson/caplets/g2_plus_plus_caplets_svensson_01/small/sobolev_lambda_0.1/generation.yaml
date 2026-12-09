@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/g2_plus_plus/svensson/caplets/g2_plus_plus_caplets_svensson_01.json
+    sha256: cc6e9013e6d0288741adac08c4bc23377f4a37659f3eac9c8d6165d411cf3089
+  model:
+    path: datasets/parameters/model/fixed_income/g2_plus_plus/parameters/g2_plus_plus_01.json
+    sha256: b42de4237ad138de56bd90bb24147cbb4c89c9eee08b1adcf48eec23a5268c4c
+  product:
+    path: datasets/parameters/product/rate_option/rate_options_01.json
+    sha256: 1a21aec7561aaef37447fe0766eb21a2036346216112207d0bde77985939dba1
+  curve:
+    path: datasets/parameters/curve/svensson/svensson_01.json
+    sha256: c21299e6ea6e15703d33d2dbc1fe803b359043ff8a2590f69772af796646ce77
+output:
+  model:
+    path: fast_pricers/fixed_income/g2_plus_plus/svensson/caplets/g2_plus_plus_caplets_svensson_01/small/sobolev_lambda_0.1/fast_pricer_g2_plus_plus_caplets_svensson_01_small_0.1.pt
+    sha256: dd8d03d1e8f24a0ae805f7d858f2e9036353a4ed565c0def00b69b6ff972f127
+  metrics:
+    path: fast_pricers/fixed_income/g2_plus_plus/svensson/caplets/g2_plus_plus_caplets_svensson_01/small/sobolev_lambda_0.1/metrics.json
+    sha256: ad13f8abcad8c85622a690d08166907911c9e53a8e24f7713780aa0914b80575
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

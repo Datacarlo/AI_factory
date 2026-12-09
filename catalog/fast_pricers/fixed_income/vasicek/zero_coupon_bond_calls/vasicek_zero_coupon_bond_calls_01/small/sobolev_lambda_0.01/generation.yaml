@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/vasicek/zero_coupon_bond_calls/vasicek_zero_coupon_bond_calls_01.json
+    sha256: 6313dffc61a48d43f26393dd5c95e96e71df61523a52ac9a0ab0251a372c2e89
+  model:
+    path: datasets/parameters/model/fixed_income/vasicek/parameters/vasicek_01.json
+    sha256: 193a3732c42d36f5fb0fbd2cd3d50ec0b0cc2cdad88175404867dada6e4c4dc8
+  product:
+    path: datasets/parameters/product/zero_coupon_bond_option/zero_coupon_bond_options_01.json
+    sha256: 3169842802da747b3b77e31136316b6cd7e62866a5c8936f11bcad745c90beff
+output:
+  model:
+    path: fast_pricers/fixed_income/vasicek/zero_coupon_bond_calls/vasicek_zero_coupon_bond_calls_01/small/sobolev_lambda_0.01/fast_pricer_vasicek_zero_coupon_bond_calls_01_small_0.01.pt
+    sha256: c1d25c67a9e24435952a82f8934f0224a531682bbffbfce918b10abb6b58b344
+  metrics:
+    path: fast_pricers/fixed_income/vasicek/zero_coupon_bond_calls/vasicek_zero_coupon_bond_calls_01/small/sobolev_lambda_0.01/metrics.json
+    sha256: 8a00cb0765846c7fbdf58c723e686da03161ba551e99a39d35809f8953c7a1c6
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

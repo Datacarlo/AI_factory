@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/cir/zero_coupon_bond_puts/cir_zero_coupon_bond_puts_01.json
+    sha256: 43f39f63383bb0aa655cf32d996dbd3d09932de800f940012f96cd382ac4f455
+  model:
+    path: datasets/parameters/model/fixed_income/cir/parameters/cir_01.json
+    sha256: fed757eaebe17e53f542816e9b65dffed06c2dacfd9d692d6461879b70710afa
+  product:
+    path: datasets/parameters/product/zero_coupon_bond_option/zero_coupon_bond_options_01.json
+    sha256: 3169842802da747b3b77e31136316b6cd7e62866a5c8936f11bcad745c90beff
+output:
+  model:
+    path: fast_pricers/fixed_income/cir/zero_coupon_bond_puts/cir_zero_coupon_bond_puts_01/medium/price/fast_pricer_cir_zero_coupon_bond_puts_01_medium_0.pt
+    sha256: 87432a89e3157a1d5e105412551ef5b247fd5622759861db62e17e9e367e0680
+  metrics:
+    path: fast_pricers/fixed_income/cir/zero_coupon_bond_puts/cir_zero_coupon_bond_puts_01/medium/price/metrics.json
+    sha256: af20ed7ab6724470ecaf05640db2c379335afdbe5c7c7a8c40d8289ed7bd8921
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

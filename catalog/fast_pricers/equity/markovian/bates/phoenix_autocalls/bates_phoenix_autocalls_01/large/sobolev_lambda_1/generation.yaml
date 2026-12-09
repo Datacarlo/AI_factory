@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/markovian/bates/phoenix_autocalls/bates_phoenix_autocalls_01.json
+    sha256: 6f03c9079b9960e4ac7d87d69ed4de0d70a375139a55f60b2ca2aff867d31a9a
+  model:
+    path: datasets/parameters/model/equity/markovian/bates/parameters/bates_01.json
+    sha256: 84eeb1797d0f77b4c56baac0d8f1eedf35130bc91bdfcbcdf2877fea02b991d5
+  product:
+    path: datasets/parameters/product/phoenix_autocall/phoenix_autocalls_01_shard00.json
+    sha256: a8c37d370c1eef4cd4b931bee8eb0cac71479995b8e001eaf032b91193752297
+output:
+  model:
+    path: fast_pricers/equity/markovian/bates/phoenix_autocalls/bates_phoenix_autocalls_01/large/sobolev_lambda_1/fast_pricer_bates_phoenix_autocalls_01_large_1.pt
+    sha256: 16f4af0a0b1368026f2d4bcbcf67e849a98e1dd4f64fdd2860247505e2712a7b
+  metrics:
+    path: fast_pricers/equity/markovian/bates/phoenix_autocalls/bates_phoenix_autocalls_01/large/sobolev_lambda_1/metrics.json
+    sha256: e32ba12fae88af96d857404cd1168eb90800e39513ebb0d32a58151223bfde8c
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

@@ -54,7 +54,7 @@ def test_catalogue_entrypoint_works_outside_repository(tmp_path):
 
 @pytest.mark.parametrize('isolated', [False, True])
 def test_recipe_exports_model_and_receipt_to_selected_destination(tmp_path, isolated):
-    record = dict(id='test', logical_path='datasets/single_asset/equity/markovian/heston/prices/european_calls/test.json')
+    record = dict(id='test', logical_path='datasets/equity/markovian/heston/prices/european_calls/test.json')
     inputs = {'features':['product.strike']}
     recipe = make_recipe(record, inputs, 'small', 'price')
     path = tmp_path/Path(recipe['training']).with_name('recipe.yaml')

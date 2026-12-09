@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/g2_plus_plus/svensson/zero_coupon_bond_calls/g2_plus_plus_zero_coupon_bond_calls_svensson_01.json
+    sha256: f78bd3af48588504ac8a17666c80c0ba3674a443e8ac4e8ff62634b31406b483
+  model:
+    path: datasets/parameters/model/fixed_income/g2_plus_plus/parameters/g2_plus_plus_01.json
+    sha256: b42de4237ad138de56bd90bb24147cbb4c89c9eee08b1adcf48eec23a5268c4c
+  product:
+    path: datasets/parameters/product/zero_coupon_bond_option/zero_coupon_bond_options_01.json
+    sha256: 3169842802da747b3b77e31136316b6cd7e62866a5c8936f11bcad745c90beff
+  curve:
+    path: datasets/parameters/curve/svensson/svensson_01.json
+    sha256: c21299e6ea6e15703d33d2dbc1fe803b359043ff8a2590f69772af796646ce77
+output:
+  model:
+    path: fast_pricers/fixed_income/g2_plus_plus/svensson/zero_coupon_bond_calls/g2_plus_plus_zero_coupon_bond_calls_svensson_01/large/sobolev_lambda_0.01/fast_pricer_g2_plus_plus_zero_coupon_bond_calls_svensson_01_large_0.01.pt
+    sha256: a9f491c6322cf2a54c485b47f89c04f6a9d84f98c3ea99413cdb77b160cdc205
+  metrics:
+    path: fast_pricers/fixed_income/g2_plus_plus/svensson/zero_coupon_bond_calls/g2_plus_plus_zero_coupon_bond_calls_svensson_01/large/sobolev_lambda_0.01/metrics.json
+    sha256: 1dc1f720a056212f46924a79aec6181e2eaa11c067a6d7cca0b94f2fc4e28ec2
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

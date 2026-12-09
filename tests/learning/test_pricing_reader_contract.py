@@ -63,8 +63,8 @@ def test_compact_publication_joins_recipe_inputs_and_converts_coordinates(tmp_pa
     from learning.common.data.cache import prepare_pricing_dataset
 
     root = tmp_path
-    dataset = root / "datasets/single_asset/example/prices/example.json"
-    recipe = root / "catalog/single_asset/example/prices/example/recipe.yaml"
+    dataset = root / "datasets/equity/markovian/example/prices/example.json"
+    recipe = root / "catalog/equity/markovian/example/prices/example/recipe.yaml"
     model_path = root / "datasets/model/example/models.json"
     product_path = root / "datasets/parameters/product/example/products.json"
     for path in (dataset, recipe, model_path, product_path):

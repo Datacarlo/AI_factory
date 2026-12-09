@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/cir/european_receiver_swaptions/cir_european_receiver_swaptions_01.json
+    sha256: 8287c44c7226d992789c70478482bec2cf66e0114422145c7b48820c839ff2bd
+  model:
+    path: datasets/parameters/model/fixed_income/cir/parameters/cir_01.json
+    sha256: fed757eaebe17e53f542816e9b65dffed06c2dacfd9d692d6461879b70710afa
+  product:
+    path: datasets/parameters/product/european_swaption/european_swaptions_01.json
+    sha256: 0de50c9917de3dda6dc48a8f173e6b3ad815cbc2fc3450e929262d1cc405fab5
+output:
+  model:
+    path: fast_pricers/fixed_income/cir/european_receiver_swaptions/cir_european_receiver_swaptions_01/large/price/fast_pricer_cir_european_receiver_swaptions_01_large_0.pt
+    sha256: e04669f004dcdae1e2ea342301ff4da3594817932492dad11c58c3ee3f3374a1
+  metrics:
+    path: fast_pricers/fixed_income/cir/european_receiver_swaptions/cir_european_receiver_swaptions_01/large/price/metrics.json
+    sha256: b902f1f2586d77bb1e19d7dfd72a7f7a0afe5a5e9098649250b1d7ab6559e21d
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

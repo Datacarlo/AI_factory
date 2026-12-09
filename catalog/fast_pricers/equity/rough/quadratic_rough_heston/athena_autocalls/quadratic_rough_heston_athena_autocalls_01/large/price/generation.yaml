@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/quadratic_rough_heston/athena_autocalls/quadratic_rough_heston_athena_autocalls_01.json
+    sha256: a9f8a167348e93b769d6b555ed8d8cae0a106e7c5ab2d55012514cff9fa9fc5d
+  model:
+    path: datasets/parameters/model/equity/rough/quadratic_rough_heston/parameters/quadratic_rough_heston_01.json
+    sha256: 4e24a1b3890b9d492b66ba347b1f7276298a8e61a86ad7ce5ac1e7db0500a539
+  product:
+    path: datasets/parameters/product/athena_autocall/athena_autocalls_01_shard00.json
+    sha256: 44a06d021eba31d46753a81617b9d6f28da6f5ef85b00ca6f9be4f67d7eefd0b
+output:
+  model:
+    path: fast_pricers/equity/rough/quadratic_rough_heston/athena_autocalls/quadratic_rough_heston_athena_autocalls_01/large/price/fast_pricer_quadratic_rough_heston_athena_autocalls_01_large_0.pt
+    sha256: bfadb2fea1c0cd7ffcaecb5907a25b66903ca32c679cbd74c5fd125a1f687961
+  metrics:
+    path: fast_pricers/equity/rough/quadratic_rough_heston/athena_autocalls/quadratic_rough_heston_athena_autocalls_01/large/price/metrics.json
+    sha256: d6526a55f93fb6e0c5200063aca8570ae1c2f13a595c37df39de6484817fec67
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

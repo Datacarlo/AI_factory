@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/hull_white/flat/bermudan_receiver_swaptions/hull_white_bermudan_receiver_swaptions_flat_02.json
+    sha256: feecdffaac73a9190f785bd46c258012bb0093aeaa83104581280364edcbb61e
+  model:
+    path: datasets/parameters/model/fixed_income/hull_white/parameters/hull_white_01.json
+    sha256: 51a8588e01c164b4458d61fc048842f3d6a4c5b5f2628fb405bbd256f41dcbeb
+  product:
+    path: datasets/parameters/product/bermudan_swaption/bermudan_swaptions_01_shard00.json
+    sha256: 8e11f6643ea1e6522a4c803c1fdfc437264a6611b11c8211c96571d802009a3c
+  curve:
+    path: datasets/parameters/curve/flat/flat_01.json
+    sha256: c4c27cbf9a57ef2b1bfcb9ccabbdd1b22d95946a4ca1413e40e31b04de237d7c
+output:
+  model:
+    path: fast_pricers/fixed_income/hull_white/flat/bermudan_receiver_swaptions/hull_white_bermudan_receiver_swaptions_flat_02/large/sobolev_lambda_1/fast_pricer_hull_white_bermudan_receiver_swaptions_flat_02_large_1.pt
+    sha256: da6a52884b5f59093ba405b13c8359d8701b08701fc19d70d13874e3f24fa52b
+  metrics:
+    path: fast_pricers/fixed_income/hull_white/flat/bermudan_receiver_swaptions/hull_white_bermudan_receiver_swaptions_flat_02/large/sobolev_lambda_1/metrics.json
+    sha256: f0061152d2edf5cf95a076e34eee8f92c1ab03a222d5eb550a7223a3bce5a65c
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

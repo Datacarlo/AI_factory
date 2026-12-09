@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/markovian/heston/double_knock_out_calls/heston_double_knock_out_calls_01.json
+    sha256: 73ba35996f7166fb27c0ffcf9fe828f50c9afbc39a18756a061ebc87ee4b4f72
+  model:
+    path: datasets/parameters/model/equity/markovian/heston/parameters/heston_01.json
+    sha256: 8255401c973dbf12f75d08788a68ae1aed4a95ac6329bfa313f233e51621e730
+  product:
+    path: datasets/parameters/product/double_knock_out_option/double_knock_out_options_01_shard00.json
+    sha256: 1c07809086c315b02c1e4ccbf6c00a77305291e9497d9f495bff4237989d8311
+output:
+  model:
+    path: fast_pricers/equity/markovian/heston/double_knock_out_calls/heston_double_knock_out_calls_01/small/price/fast_pricer_heston_double_knock_out_calls_01_small_0.pt
+    sha256: 94a96cf99e63a33375ed3cc8ea86f7ba8f9f31a9d9b5150842ce7030fea0f58a
+  metrics:
+    path: fast_pricers/equity/markovian/heston/double_knock_out_calls/heston_double_knock_out_calls_01/small/price/metrics.json
+    sha256: 389b1440372dd317728730a8b865c6361b24b31d96b9c106a5becce346dd957f
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

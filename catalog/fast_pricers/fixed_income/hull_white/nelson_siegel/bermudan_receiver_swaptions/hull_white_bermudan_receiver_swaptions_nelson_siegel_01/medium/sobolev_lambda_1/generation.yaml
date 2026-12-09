@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/hull_white/nelson_siegel/bermudan_receiver_swaptions/hull_white_bermudan_receiver_swaptions_nelson_siegel_01.json
+    sha256: a1bb3da010c04f4023d941a42f3bab7e961b2f59d8c1f64e640756e2c55508be
+  model:
+    path: datasets/parameters/model/fixed_income/hull_white/parameters/hull_white_01.json
+    sha256: 51a8588e01c164b4458d61fc048842f3d6a4c5b5f2628fb405bbd256f41dcbeb
+  product:
+    path: datasets/parameters/product/bermudan_swaption/bermudan_swaptions_01_shard00.json
+    sha256: 8e11f6643ea1e6522a4c803c1fdfc437264a6611b11c8211c96571d802009a3c
+  curve:
+    path: datasets/parameters/curve/nelson_siegel/nelson_siegel_01.json
+    sha256: 0c39fa02d5ad755655cf9f9fedf3d127ac453e4ab7c8ff1027a8e58959f93ca8
+output:
+  model:
+    path: fast_pricers/fixed_income/hull_white/nelson_siegel/bermudan_receiver_swaptions/hull_white_bermudan_receiver_swaptions_nelson_siegel_01/medium/sobolev_lambda_1/fast_pricer_hull_white_bermudan_receiver_swaptions_nelson_siegel_01_medium_1.pt
+    sha256: 6d191b439f4dcde2114dc26536b557e7d3308e421a3ab876da9b2d5a545a19ea
+  metrics:
+    path: fast_pricers/fixed_income/hull_white/nelson_siegel/bermudan_receiver_swaptions/hull_white_bermudan_receiver_swaptions_nelson_siegel_01/medium/sobolev_lambda_1/metrics.json
+    sha256: 76392525b191bff32f51b3614670bbccf6b16a22371f0389312c47643c821919
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

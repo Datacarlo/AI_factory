@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/hull_white/flat/floorlets/hull_white_floorlets_flat_01.json
+    sha256: 11ba40624473e121d9e2375bd9dc773c052c5df16f1edacfba6a5c269ddb9b8c
+  model:
+    path: datasets/parameters/model/fixed_income/hull_white/parameters/hull_white_01.json
+    sha256: 51a8588e01c164b4458d61fc048842f3d6a4c5b5f2628fb405bbd256f41dcbeb
+  product:
+    path: datasets/parameters/product/rate_option/rate_options_01.json
+    sha256: 1a21aec7561aaef37447fe0766eb21a2036346216112207d0bde77985939dba1
+  curve:
+    path: datasets/parameters/curve/flat/flat_01.json
+    sha256: c4c27cbf9a57ef2b1bfcb9ccabbdd1b22d95946a4ca1413e40e31b04de237d7c
+output:
+  model:
+    path: fast_pricers/fixed_income/hull_white/flat/floorlets/hull_white_floorlets_flat_01/small/price/fast_pricer_hull_white_floorlets_flat_01_small_0.pt
+    sha256: 8ef3d31ad040cfdbfc782a9c3eff11206feca5893a478d35b204316205f04755
+  metrics:
+    path: fast_pricers/fixed_income/hull_white/flat/floorlets/hull_white_floorlets_flat_01/small/price/metrics.json
+    sha256: 55bb00b7639b5e3720540544a2a151dbd115f148ecc187a8a2692656b8c68813
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

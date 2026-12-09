@@ -37,12 +37,12 @@ def normalize_recipe(document):
         return result
     output = result.get('output', {}).get('path', '')
     parts = output.split('/')
-    if (parts[:3] == ['datasets', 'single_asset', 'equity']
-            and len(parts) > 5 and parts[-2] in {'european_calls', 'european_puts'}):
+    if (parts[:2] == ['datasets', 'equity']
+            and len(parts) > 4 and parts[-2] in {'european_calls', 'european_puts'}):
         if 'outputs' in result:
             result['outputs'] = [field for field in result['outputs']
                                  if field not in {'implied_volatility', 'implied_volatility_status'}]
-        if parts[4] == 'black_scholes':
+        if parts[3] == 'black_scholes':
             result.pop('implied_volatility', None)
         else:
             result['implied_volatility'] = (

@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/hull_white/nelson_siegel/caplets/hull_white_caplets_nelson_siegel_01.json
+    sha256: 181780c6448313b564bfe25bf422a04ece91009dd6f53d9b3f1e3b9ac9e93fa2
+  model:
+    path: datasets/parameters/model/fixed_income/hull_white/parameters/hull_white_01.json
+    sha256: 51a8588e01c164b4458d61fc048842f3d6a4c5b5f2628fb405bbd256f41dcbeb
+  product:
+    path: datasets/parameters/product/rate_option/rate_options_01.json
+    sha256: 1a21aec7561aaef37447fe0766eb21a2036346216112207d0bde77985939dba1
+  curve:
+    path: datasets/parameters/curve/nelson_siegel/nelson_siegel_01.json
+    sha256: 0c39fa02d5ad755655cf9f9fedf3d127ac453e4ab7c8ff1027a8e58959f93ca8
+output:
+  model:
+    path: fast_pricers/fixed_income/hull_white/nelson_siegel/caplets/hull_white_caplets_nelson_siegel_01/large/price/fast_pricer_hull_white_caplets_nelson_siegel_01_large_0.pt
+    sha256: 284f2f52b470d3bb53b109d8e16b432917acc8f9b9cb7d96bab2f70e7253d5f2
+  metrics:
+    path: fast_pricers/fixed_income/hull_white/nelson_siegel/caplets/hull_white_caplets_nelson_siegel_01/large/price/metrics.json
+    sha256: 11d012f3a7b7ac51ffe5c77c34f24d80cd03dad7e3a0d787ab657710435813fd
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3
