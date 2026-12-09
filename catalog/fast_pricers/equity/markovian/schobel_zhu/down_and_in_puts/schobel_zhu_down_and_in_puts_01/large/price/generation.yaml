@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/markovian/schobel_zhu/down_and_in_puts/schobel_zhu_down_and_in_puts_01.json
+    sha256: 629a295e524e223edfc18f537fe5fec9c3473b5d9afd171d8d5f73e22ffc34e6
+  model:
+    path: datasets/parameters/model/equity/markovian/schobel_zhu/parameters/schobel_zhu_01.json
+    sha256: 661c88ef80a938cd9ddcddcbaa6f408cfa7f706b1580313cbf8636a0c8281e57
+  product:
+    path: datasets/parameters/product/down_and_in_option/down_and_in_options_01_shard00.json
+    sha256: fe751f1ba02e76f97c8ad20be1d62bddd5923fe0846fd5968e8310067c3ef036
+output:
+  model:
+    path: fast_pricers/equity/markovian/schobel_zhu/down_and_in_puts/schobel_zhu_down_and_in_puts_01/large/price/fast_pricer_schobel_zhu_down_and_in_puts_01_large_0.pt
+    sha256: e86b8e20a9e7352986579c8dd3cec69c127d0a7e2937b6a91c5ff0fccfda2c97
+  metrics:
+    path: fast_pricers/equity/markovian/schobel_zhu/down_and_in_puts/schobel_zhu_down_and_in_puts_01/large/price/metrics.json
+    sha256: 62cf233a58429ffbb29d27671057dc88a9bfd1e1c33ba7cebc2e761930b9b4a1
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

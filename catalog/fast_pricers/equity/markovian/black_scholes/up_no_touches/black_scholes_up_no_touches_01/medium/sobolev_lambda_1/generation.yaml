@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/markovian/black_scholes/up_no_touches/black_scholes_up_no_touches_01.json
+    sha256: 78b8d2cc75538668942f864182e3b295b56e280f86ed376c7bc5f5e0d6b78b11
+  model:
+    path: datasets/parameters/model/equity/markovian/black_scholes/parameters/black_scholes_01.json
+    sha256: ee10ae56e0b040ea8215a306d78de38332bf0a091ce6161814620a8b19ce96a3
+  product:
+    path: datasets/parameters/product/up_no_touch/up_no_touches_01_shard00.json
+    sha256: d044ce73905cc06418e00c4b35b07bc82122ad4531f029aac8955254d80a61e6
+output:
+  model:
+    path: fast_pricers/equity/markovian/black_scholes/up_no_touches/black_scholes_up_no_touches_01/medium/sobolev_lambda_1/fast_pricer_black_scholes_up_no_touches_01_medium_1.pt
+    sha256: 865ebf8c8c8466fc5be2bde2a973e1a5bb0b8b04efa8aaa703ba5563435aae22
+  metrics:
+    path: fast_pricers/equity/markovian/black_scholes/up_no_touches/black_scholes_up_no_touches_01/medium/sobolev_lambda_1/metrics.json
+    sha256: 0adf73d041178881c6318dc8f363c8532638ac2ad8780d313901d8226f5bfa3e
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

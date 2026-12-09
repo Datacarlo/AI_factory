@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/ornstein_uhlenbeck/caplets/ornstein_uhlenbeck_caplets_01.json
+    sha256: 3476ec182c8489f80fa40e7a0679ecdf0df33377859960f9e85c1a98095065e6
+  model:
+    path: datasets/parameters/model/fixed_income/ornstein_uhlenbeck/parameters/ornstein_uhlenbeck_01.json
+    sha256: 178ccbc37089fea72cd43879c5f74901cb196ad9422a4713281a7827b1e55714
+  product:
+    path: datasets/parameters/product/rate_option/rate_options_01.json
+    sha256: 1a21aec7561aaef37447fe0766eb21a2036346216112207d0bde77985939dba1
+output:
+  model:
+    path: fast_pricers/fixed_income/ornstein_uhlenbeck/caplets/ornstein_uhlenbeck_caplets_01/large/sobolev_lambda_0.1/fast_pricer_ornstein_uhlenbeck_caplets_01_large_0.1.pt
+    sha256: 07b2a04a47f5cb76fa3bea0886eda6a7b2cc0c7c88e3fc01b43cb0a8fda1882d
+  metrics:
+    path: fast_pricers/fixed_income/ornstein_uhlenbeck/caplets/ornstein_uhlenbeck_caplets_01/large/sobolev_lambda_0.1/metrics.json
+    sha256: e0a7fec762c65e9422465baa76cc10de4a585ba058490f5ff1c6912565e67c87
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

@@ -18,9 +18,9 @@ class GenerationTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         self.run = self.root / "run"
-        base = "catalog/single_asset/equity/markovian/test/prices/calls/test"
+        base = "catalog/equity/markovian/test/prices/calls/test"
         self.job = {"target": "generate_test", "kind": "prices", "rows": 2, "inputs": [],
-                    "dataset": "datasets/single_asset/equity/markovian/test/prices/calls/test.json",
+                    "dataset": "datasets/equity/markovian/test/prices/calls/test.json",
                     "url": "https://datasets.ai-factory.example/v1/model/equity/markovian/test/prices/calls/test.json",
                     "generator": f"{base}/generator.cpp",
                     "recipe": f"{base}/recipe.yaml",
@@ -202,7 +202,7 @@ class GenerationTests(unittest.TestCase):
         self.assertTrue(any("/fixed_income/" in job["recipe"] for job in stochastic))
         # Publication moves leaves between the public and unpublished catalogues.
         # Compare with the public barrier recipes present in this checkout.
-        public = campaign.ROOT / "catalog/single_asset/fixed_income"
+        public = campaign.ROOT / "catalog/fixed_income"
         barrier_recipes = {
             path.relative_to(campaign.ROOT).as_posix()
             for path in public.glob("**/zero_coupon_bond_up_and_out_calls/*/recipe.yaml")

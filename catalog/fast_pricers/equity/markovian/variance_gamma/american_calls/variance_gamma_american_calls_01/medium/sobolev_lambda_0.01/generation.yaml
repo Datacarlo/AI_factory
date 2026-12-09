@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/markovian/variance_gamma/american_calls/variance_gamma_american_calls_01.json
+    sha256: ccdf0fe05cd62241674ba1959d1c58999f4fd1614e0f70d92c7066a500019727
+  model:
+    path: datasets/parameters/model/equity/markovian/variance_gamma/parameters/variance_gamma_01.json
+    sha256: ac15d0efe70e1d173a0ec7dcbc2d7390a4dd419715a675804e76ed5de4a5a92f
+  product:
+    path: datasets/parameters/product/american_option/american_options_01_shard00.json
+    sha256: 960008a1a9f4eb3d6f016f8661382aec2cb73cc2b75d4ac7ed3df89a59d8af03
+output:
+  model:
+    path: fast_pricers/equity/markovian/variance_gamma/american_calls/variance_gamma_american_calls_01/medium/sobolev_lambda_0.01/fast_pricer_variance_gamma_american_calls_01_medium_0.01.pt
+    sha256: e641900a67208814edfaed1a6bd0574aa75fd3bb9442936ade4b8dbb30488370
+  metrics:
+    path: fast_pricers/equity/markovian/variance_gamma/american_calls/variance_gamma_american_calls_01/medium/sobolev_lambda_0.01/metrics.json
+    sha256: 65dff9adbc300033c30f3f67ff4b7025c78f01f10496b97837a2a0797bd3d84e
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

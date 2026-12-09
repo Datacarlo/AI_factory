@@ -67,7 +67,7 @@ x = torch.tensor([[0.01, 0.35, 0.04, 2.0, -0.7, 0.03, 0.04, 1.0, 1.0]])
 model(x).item()  # 0.085179
 ```
 
-Download the PyTorch model and its companion notebook into the same folder. The notebook prices three contracts and uses PyTorch autograd to differentiate each price with respect to the named inputs. For example, the last input in this Heston call is the strike. [Heston call model and notebook](https://mlp.lpma.math.upmc.fr/#/fast_pricers/single_asset/equity/markovian/heston/european_calls/heston_european_calls_01/medium/sobolev_lambda_1)
+Download the PyTorch model and its companion notebook into the same folder. The notebook prices three contracts and uses PyTorch autograd to differentiate each price with respect to the named inputs. For example, the last input in this Heston call is the strike. [Heston call model and notebook](https://mlp.lpma.math.upmc.fr/#/fast_pricers/equity/markovian/heston/european_calls/heston_european_calls_01/medium/sobolev_lambda_1)
 
 ```python
 inputs = x.detach().requires_grad_(True)
@@ -82,7 +82,7 @@ From the repository root, with the input files in the locations specified by the
 
 ```sh
 dataset=heston_european_calls_01
-python "catalog/fast_pricers/single_asset/equity/markovian/heston/european_calls/$dataset/medium/sobolev_lambda_1/training.py"
+python "catalog/fast_pricers/equity/markovian/heston/european_calls/$dataset/medium/sobolev_lambda_1/training.py"
 ```
 
 Each catalogue entry contains the training program (`training.py`), its settings (`recipe.yaml`) and a record of the completed run (`generation.yaml`). [Training catalogue](../../catalog/fast_pricers/README.md)

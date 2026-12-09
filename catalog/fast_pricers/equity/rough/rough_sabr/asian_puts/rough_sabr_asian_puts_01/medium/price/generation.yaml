@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_sabr/asian_puts/rough_sabr_asian_puts_01.json
+    sha256: 2a977da9ab493975e2167563ec2af9da8a8c0bd98d18b90491b97c4a37922644
+  model:
+    path: datasets/parameters/model/equity/rough/rough_sabr/parameters/rough_sabr_01.json
+    sha256: 5b4c16d54d626795b3484982ee1195528ab7b2da42154c0e8084563cb7764843
+  product:
+    path: datasets/parameters/product/asian_option/asian_options_01_shard00.json
+    sha256: 9584d010e48494ca8a6e9466f4b92b563d3472ee78f6b0b3b00cb08b593a93ce
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_sabr/asian_puts/rough_sabr_asian_puts_01/medium/price/fast_pricer_rough_sabr_asian_puts_01_medium_0.pt
+    sha256: c930fc2f6811d81f04adf709b79e4035f59645fe1e9abd8a554652367faf6053
+  metrics:
+    path: fast_pricers/equity/rough/rough_sabr/asian_puts/rough_sabr_asian_puts_01/medium/price/metrics.json
+    sha256: 808d362184deb2f77a5328c093535b2c2b31ac25aa39e1730d1efd2644cea7c6
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

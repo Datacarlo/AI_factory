@@ -958,7 +958,7 @@ def _ordinary_equity_price_dataset_specs() -> tuple[DatasetSpec, ...]:
                 dataset_kind="prices",
                 asset_class="equity",
                 generator_path=(
-                    f"catalog/single_asset/{model_spec.source_prefix.removeprefix('model/')}/prices/"
+                    f"catalog/{model_spec.source_prefix.removeprefix('model/')}/prices/"
                     f"{variant.name}/{dataset_id}/generator.cpp"
                 ),
                 owner="generated",
@@ -990,7 +990,7 @@ def _american_price_dataset_specs() -> tuple[DatasetSpec, ...]:
             dataset_kind="prices",
             asset_class="equity",
             generator_path=(
-                f"catalog/single_asset/{MODEL_BY_NAME[model.model].source_prefix.removeprefix('model/')}/prices/"
+                f"catalog/{MODEL_BY_NAME[model.model].source_prefix.removeprefix('model/')}/prices/"
                 f"american_{side}s/"
                 f"{model.model}_01__american_{side}s_01__01/generator.cpp"
             ),
@@ -1035,7 +1035,7 @@ def _fixed_income_price_dataset_specs() -> tuple[DatasetSpec, ...]:
                 dataset_kind="prices",
                 asset_class="fixed_income",
                 generator_path=(
-                    f"catalog/single_asset/{capability.source_prefix.removeprefix('model/')}/prices/{curve_path}"
+                    f"catalog/{capability.source_prefix.removeprefix('model/')}/prices/{curve_path}"
                     f"{variant}/{dataset_id}/generator.cpp"
                 ),
                 owner="generated",
@@ -1127,7 +1127,7 @@ def _rng_sort_identity(dataset: DatasetSpec) -> str:
     if dataset.dataset_kind == "samples":
         return str(PurePosixPath("catalog") / dataset.source_prefix / "samples"
                    / path.parent.name / path.name)
-    suffix = path.relative_to(PurePosixPath("catalog/single_asset")
+    suffix = path.relative_to(PurePosixPath("catalog")
                               / dataset.source_prefix.removeprefix("model/"))
     return str(PurePosixPath("catalog") / dataset.source_prefix / suffix)
 
@@ -1241,12 +1241,13 @@ validate_rng_domain_specs(RNG_DOMAIN_SPECS)
 
 def validate_dataset_spec(dataset: DatasetSpec) -> None:
     """Reject path, owner and renderer metadata that diverge from one owner."""
-    category = ("samples" if dataset.dataset_kind == "samples" else
-                "single_asset" if dataset.dataset_kind in {"prices", "price_delta", "price_deltas", "price_gradients"}
-                else "parameters")
-    source = (dataset.source_prefix.removeprefix("model/")
-              if category != "parameters" else dataset.source_prefix)
-    expected_prefix = f"catalog/{category}/{source}/"
+    source = dataset.source_prefix.removeprefix("model/")
+    if dataset.dataset_kind == "samples":
+        expected_prefix = f"catalog/samples/{source}/"
+    elif dataset.dataset_kind in {"prices", "price_delta", "price_deltas", "price_gradients"}:
+        expected_prefix = f"catalog/{source}/"
+    else:
+        expected_prefix = f"catalog/parameters/{dataset.source_prefix}/"
     if not dataset.generator_path.startswith(expected_prefix):
         raise ValueError(
             f"recipe path does not inherit source prefix "

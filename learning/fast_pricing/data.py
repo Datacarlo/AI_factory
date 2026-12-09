@@ -25,8 +25,8 @@ RATES_POLICY = 'fixed_income_quoted_fixed_contract_v1'
 
 def inspect_dataset(root: Path, logical_path: str) -> dict:
     parts = Path(logical_path).parts
-    fixed_income = parts[2:3] == ('fixed_income',)
-    if parts[:2] != ('datasets', 'single_asset') or parts[2] not in ('equity', 'fixed_income'):
+    fixed_income = parts[1:2] == ('fixed_income',)
+    if len(parts) < 5 or parts[0] != 'datasets' or parts[1] not in ('equity', 'fixed_income'):
         raise ValueError('This preparation policy requires a single-asset dataset')
     path = dataset_path(root, logical_path)
     recipe_path = root / 'catalog' / Path(*parts[1:]).with_suffix('') / 'recipe.yaml'
@@ -51,7 +51,7 @@ def inspect_dataset(root: Path, logical_path: str) -> dict:
             if all(row[name] == value for row in values):
                 if role != 'product' or name in ('notional', 'cash_payoff'):
                     removed[role + '.' + name] = float(value)
-    model = parts[3] if fixed_income else parts[4]
+    model = parts[2] if fixed_income else parts[3]
     kind = recipe['kind']
     product = parts[-2]
     if model in ('sabr', 'rough_sabr', 'cev'):

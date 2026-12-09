@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_sabr/digital_puts/rough_sabr_digital_puts_01.json
+    sha256: 22e11742e3e2a3ec2b4331037a9ec0f7f04566cb7e3c5534e0ee85df98ddbb95
+  model:
+    path: datasets/parameters/model/equity/rough/rough_sabr/parameters/rough_sabr_01.json
+    sha256: 5b4c16d54d626795b3484982ee1195528ab7b2da42154c0e8084563cb7764843
+  product:
+    path: datasets/parameters/product/digital_option/digital_options_01_shard00.json
+    sha256: c627548acf44681c61e8bf91a1cca8b662e8b4597fae1139dce8cf40647fcb41
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_sabr/digital_puts/rough_sabr_digital_puts_01/medium/price/fast_pricer_rough_sabr_digital_puts_01_medium_0.pt
+    sha256: 5a7b5790cf81b54ef28b08cf62fe7b89f5e23da425431870ee64246582e70273
+  metrics:
+    path: fast_pricers/equity/rough/rough_sabr/digital_puts/rough_sabr_digital_puts_01/medium/price/metrics.json
+    sha256: d3fd18b7192d258f1822ec56fd18e39ce677eb9e3371caf5a356af5b0ea5dc5c
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

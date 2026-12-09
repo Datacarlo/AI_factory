@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/markovian/heston/american_puts/heston_american_puts_01.json
+    sha256: 7f991a38d1f2118bc7c3d2854bc05850ca97c29cbd9c8b400213d0fbaed8a483
+  model:
+    path: datasets/parameters/model/equity/markovian/heston/parameters/heston_01.json
+    sha256: 8255401c973dbf12f75d08788a68ae1aed4a95ac6329bfa313f233e51621e730
+  product:
+    path: datasets/parameters/product/american_option/american_options_01_shard00.json
+    sha256: 960008a1a9f4eb3d6f016f8661382aec2cb73cc2b75d4ac7ed3df89a59d8af03
+output:
+  model:
+    path: fast_pricers/equity/markovian/heston/american_puts/heston_american_puts_01/small/sobolev_lambda_0.01/fast_pricer_heston_american_puts_01_small_0.01.pt
+    sha256: 37cdebde11598bee89847a4595a227bc608718eae49fb77465dbe0fe00a61182
+  metrics:
+    path: fast_pricers/equity/markovian/heston/american_puts/heston_american_puts_01/small/sobolev_lambda_0.01/metrics.json
+    sha256: 4b0a6ffb9998afa7b15de335fc1f197102ab5543936eae5953a1f590fc2d710f
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

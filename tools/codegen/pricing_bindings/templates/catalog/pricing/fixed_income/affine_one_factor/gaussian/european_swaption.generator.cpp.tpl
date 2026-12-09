@@ -30,9 +30,9 @@ int main() {
                     ? closed_form::WorkDistribution::cooperative : closed_form::WorkDistribution::scalar
             );
         },
-        "datasets/single_asset/fixed_income/${model}/prices/${variant}/"
+        "datasets/fixed_income/${model}/prices/${variant}/"
         "${model}_01__${variant}_01__01.json",
-        "catalog/single_asset/fixed_income/${model}/prices/${variant}/"
+        "catalog/fixed_income/${model}/prices/${variant}/"
         "${model}_01__${variant}_01__01/generation.yaml",
         "https://datasets.ai-factory.example/v1/model/fixed_income/${model}/"
         "prices/${variant}/"

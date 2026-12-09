@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/cir_plus_plus/nelson_siegel/european_payer_swaptions/cir_plus_plus_european_payer_swaptions_nelson_siegel_01.json
+    sha256: 71ba9d42b4e63f91edbb33890fb999e791b6d9ed07dd85201d757382c4c4d190
+  model:
+    path: datasets/parameters/model/fixed_income/cir_plus_plus/parameters/cir_plus_plus_01.json
+    sha256: 8e2ada31859181a84aeb5110c7ac5c2b1c3372fccfa2f1d95c0b8ac27893fea1
+  product:
+    path: datasets/parameters/product/european_swaption/european_swaptions_01.json
+    sha256: 0de50c9917de3dda6dc48a8f173e6b3ad815cbc2fc3450e929262d1cc405fab5
+  curve:
+    path: datasets/parameters/curve/nelson_siegel/nelson_siegel_01.json
+    sha256: 0c39fa02d5ad755655cf9f9fedf3d127ac453e4ab7c8ff1027a8e58959f93ca8
+output:
+  model:
+    path: fast_pricers/fixed_income/cir_plus_plus/nelson_siegel/european_payer_swaptions/cir_plus_plus_european_payer_swaptions_nelson_siegel_01/medium/sobolev_lambda_1/fast_pricer_cir_plus_plus_european_payer_swaptions_nelson_siegel_01_medium_1.pt
+    sha256: fd5da4e9a5af43d8b3b5503e5e8324157a87ba3b7fa782463a2eabecfd317496
+  metrics:
+    path: fast_pricers/fixed_income/cir_plus_plus/nelson_siegel/european_payer_swaptions/cir_plus_plus_european_payer_swaptions_nelson_siegel_01/medium/sobolev_lambda_1/metrics.json
+    sha256: 837bcd6740dd2f9e35f6463a42e41149eb87737b3653c799f2fff4350d556b6a
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

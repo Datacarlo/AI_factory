@@ -73,7 +73,8 @@ class PublicCatalogInventoryTest(unittest.TestCase):
     def test_pricing_quotes_match_their_product_recipe(self):
         from tools.codegen.pricing_bindings.product_quote import quote_convention
 
-        for path in (ROOT / "catalog/single_asset").rglob("recipe.yaml"):
+        for path in (*(ROOT / "catalog/equity").rglob("recipe.yaml"),
+                     *(ROOT / "catalog/fixed_income").rglob("recipe.yaml")):
             recipe = yaml.safe_load(path.read_text())
             if recipe.get("kind") not in {"prices", "price_gradients"}:
                 continue
@@ -83,7 +84,7 @@ class PublicCatalogInventoryTest(unittest.TestCase):
                 self.assertNotIn("source_price_recipe", recipe.get("sensitivity", {}))
 
     def test_fixed_income_prices_request_no_bumps(self):
-        for generator in (ROOT / "catalog/single_asset/fixed_income").rglob("generator.cpp"):
+        for generator in (ROOT / "catalog/fixed_income").rglob("generator.cpp"):
             if "prices" not in generator.parts:
                 continue
             with self.subTest(generator=str(generator.relative_to(ROOT))):

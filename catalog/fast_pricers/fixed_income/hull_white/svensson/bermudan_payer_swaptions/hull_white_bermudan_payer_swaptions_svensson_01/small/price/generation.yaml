@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/hull_white/svensson/bermudan_payer_swaptions/hull_white_bermudan_payer_swaptions_svensson_01.json
+    sha256: 7a7928b22528db26e7ad1475f19af3556b44d105001c1ac7e5c7ec36841fd501
+  model:
+    path: datasets/parameters/model/fixed_income/hull_white/parameters/hull_white_01.json
+    sha256: 51a8588e01c164b4458d61fc048842f3d6a4c5b5f2628fb405bbd256f41dcbeb
+  product:
+    path: datasets/parameters/product/bermudan_swaption/bermudan_swaptions_01_shard00.json
+    sha256: 8e11f6643ea1e6522a4c803c1fdfc437264a6611b11c8211c96571d802009a3c
+  curve:
+    path: datasets/parameters/curve/svensson/svensson_01.json
+    sha256: c21299e6ea6e15703d33d2dbc1fe803b359043ff8a2590f69772af796646ce77
+output:
+  model:
+    path: fast_pricers/fixed_income/hull_white/svensson/bermudan_payer_swaptions/hull_white_bermudan_payer_swaptions_svensson_01/small/price/fast_pricer_hull_white_bermudan_payer_swaptions_svensson_01_small_0.pt
+    sha256: e8c37e49f683d077b5690ba8fdac8a0a36b2848870bdf003ef3fd40907c9717c
+  metrics:
+    path: fast_pricers/fixed_income/hull_white/svensson/bermudan_payer_swaptions/hull_white_bermudan_payer_swaptions_svensson_01/small/price/metrics.json
+    sha256: fbc4f3c482a045419401e978dd9b20318890fcf835c680fcdbb5b7ee067fbe6e
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

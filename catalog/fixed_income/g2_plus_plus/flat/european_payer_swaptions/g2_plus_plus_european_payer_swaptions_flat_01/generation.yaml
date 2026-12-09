@@ -1,0 +1,28 @@
+schema_version: 4
+status: complete
+inputs:
+  model:
+    path: datasets/parameters/model/fixed_income/g2_plus_plus/parameters/g2_plus_plus_01.json
+    sha256: b42de4237ad138de56bd90bb24147cbb4c89c9eee08b1adcf48eec23a5268c4c
+  product:
+    path: datasets/parameters/product/european_swaption/european_swaptions_01_shard00.json
+    sha256: e38cf96aa5b6f3da9fe7b3cf87b2ae66bac59e510d50d3dbbd915bfdb3c033d2
+  curve:
+    path: datasets/parameters/curve/flat/flat_01.json
+    sha256: c4c27cbf9a57ef2b1bfcb9ccabbdd1b22d95946a4ca1413e40e31b04de237d7c
+output:
+  path: datasets/fixed_income/g2_plus_plus/flat/european_payer_swaptions/g2_plus_plus_european_payer_swaptions_flat_01.json
+  sha256: 6b799557bf6793a8a097a8c69c278125506642b2414893a7eb0e7fb668b14294
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  uuid: GPU-eb05268b-e265-c927-124b-f944b18caf0c
+  compute_capability: '7.0'
+  driver_version: 580.178.04
+software:
+  cmake: cmake version 3.31.6
+  cxx_compiler: g++-14 (Debian 14.2.0-19) 14.2.0
+  cuda_compiler: Cuda compilation tools, release 12.9, V12.9.41
+  nlohmann_json: 3.10.5
+  mathdx: 25.12.1

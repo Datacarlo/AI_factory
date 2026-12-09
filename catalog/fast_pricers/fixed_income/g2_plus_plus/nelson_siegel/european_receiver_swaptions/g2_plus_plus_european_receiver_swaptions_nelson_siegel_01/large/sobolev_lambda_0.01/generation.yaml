@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/g2_plus_plus/nelson_siegel/european_receiver_swaptions/g2_plus_plus_european_receiver_swaptions_nelson_siegel_01.json
+    sha256: 10dc581f397dce87e9d27821365efc75cb01adcfd062f80c8459975d6922a554
+  model:
+    path: datasets/parameters/model/fixed_income/g2_plus_plus/parameters/g2_plus_plus_01.json
+    sha256: b42de4237ad138de56bd90bb24147cbb4c89c9eee08b1adcf48eec23a5268c4c
+  product:
+    path: datasets/parameters/product/european_swaption/european_swaptions_01_shard00.json
+    sha256: e38cf96aa5b6f3da9fe7b3cf87b2ae66bac59e510d50d3dbbd915bfdb3c033d2
+  curve:
+    path: datasets/parameters/curve/nelson_siegel/nelson_siegel_01.json
+    sha256: 0c39fa02d5ad755655cf9f9fedf3d127ac453e4ab7c8ff1027a8e58959f93ca8
+output:
+  model:
+    path: fast_pricers/fixed_income/g2_plus_plus/nelson_siegel/european_receiver_swaptions/g2_plus_plus_european_receiver_swaptions_nelson_siegel_01/large/sobolev_lambda_0.01/fast_pricer_g2_plus_plus_european_receiver_swaptions_nelson_siegel_01_large_0.01.pt
+    sha256: 974c56fa97740c1b890aa7e692f9951384faf94a71257f3c7b87dfddf9a367de
+  metrics:
+    path: fast_pricers/fixed_income/g2_plus_plus/nelson_siegel/european_receiver_swaptions/g2_plus_plus_european_receiver_swaptions_nelson_siegel_01/large/sobolev_lambda_0.01/metrics.json
+    sha256: a70d2fa2c355ada120ccef5e0db3976ea57bf55fc0673751db23f4f2f8c94c74
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_stein_stein/asian_calls/rough_stein_stein_asian_calls_01.json
+    sha256: 5fe7a0d71a4067854d74ee78ac73d78de8561f5b87730447c1a748cbdc7fc8a6
+  model:
+    path: datasets/parameters/model/equity/rough/rough_stein_stein/parameters/rough_stein_stein_01.json
+    sha256: f825412964e8fca949e0a4cf4cf93a40a3a6105ebfd4c4eff46f9c774d0aeac0
+  product:
+    path: datasets/parameters/product/asian_option/asian_options_01_shard00.json
+    sha256: 9584d010e48494ca8a6e9466f4b92b563d3472ee78f6b0b3b00cb08b593a93ce
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_stein_stein/asian_calls/rough_stein_stein_asian_calls_01/large/sobolev_lambda_10/fast_pricer_rough_stein_stein_asian_calls_01_large_10.pt
+    sha256: 74dc0f9da3bd2b04797ebe40f33900595811702e38f55e2f79215184e07860d7
+  metrics:
+    path: fast_pricers/equity/rough/rough_stein_stein/asian_calls/rough_stein_stein_asian_calls_01/large/sobolev_lambda_10/metrics.json
+    sha256: 1505a6f0714d60009f309ffb251b4d763c9fc55b13657de5de0fc79498170dcb
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

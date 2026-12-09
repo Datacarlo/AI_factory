@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/vasicek/caplets/vasicek_caplets_01.json
+    sha256: 233fae23958adc941340b5eaad9df7084247e2e19934b44864aba3893f61b153
+  model:
+    path: datasets/parameters/model/fixed_income/vasicek/parameters/vasicek_01.json
+    sha256: 193a3732c42d36f5fb0fbd2cd3d50ec0b0cc2cdad88175404867dada6e4c4dc8
+  product:
+    path: datasets/parameters/product/rate_option/rate_options_01.json
+    sha256: 1a21aec7561aaef37447fe0766eb21a2036346216112207d0bde77985939dba1
+output:
+  model:
+    path: fast_pricers/fixed_income/vasicek/caplets/vasicek_caplets_01/small/sobolev_lambda_1/fast_pricer_vasicek_caplets_01_small_1.pt
+    sha256: 8619eb56362b6220a72443266f706119234eac66a8b2b50f526b22da33b48550
+  metrics:
+    path: fast_pricers/fixed_income/vasicek/caplets/vasicek_caplets_01/small/sobolev_lambda_1/metrics.json
+    sha256: 0bacdb42c16c1cb70123bac623f2e9df4bebca1320fa577df2132cff2a771a80
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

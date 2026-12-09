@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/markovian/sabr/asian_calls/sabr_asian_calls_01.json
+    sha256: f62438ea8badb6d6aa0d4f070c2341dfcae6e2176c7221a8914969572f87a3ff
+  model:
+    path: datasets/parameters/model/equity/markovian/sabr/parameters/sabr_01.json
+    sha256: c02e005bd3eb40858e3d9ade80a31cdcee309cc0d73540a5035405ae2b35382f
+  product:
+    path: datasets/parameters/product/asian_option/asian_options_01_shard00.json
+    sha256: 9584d010e48494ca8a6e9466f4b92b563d3472ee78f6b0b3b00cb08b593a93ce
+output:
+  model:
+    path: fast_pricers/equity/markovian/sabr/asian_calls/sabr_asian_calls_01/medium/sobolev_lambda_1/fast_pricer_sabr_asian_calls_01_medium_1.pt
+    sha256: ee7c96f544097e73c717b9dad6af1555a1e57831c9154e9359fc72759c2e9615
+  metrics:
+    path: fast_pricers/equity/markovian/sabr/asian_calls/sabr_asian_calls_01/medium/sobolev_lambda_1/metrics.json
+    sha256: d3dd2738bb8267fde638242833da476a27d9218c6ad48a8f99326fec72492521
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

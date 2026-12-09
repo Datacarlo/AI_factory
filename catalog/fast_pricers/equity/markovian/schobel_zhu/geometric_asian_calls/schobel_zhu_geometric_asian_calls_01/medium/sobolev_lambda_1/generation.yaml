@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/markovian/schobel_zhu/geometric_asian_calls/schobel_zhu_geometric_asian_calls_01.json
+    sha256: 9ff382957a9ae1a5983c2ed392bc3dc3a9c235e3a7881e3427987a9459f77010
+  model:
+    path: datasets/parameters/model/equity/markovian/schobel_zhu/parameters/schobel_zhu_01.json
+    sha256: 661c88ef80a938cd9ddcddcbaa6f408cfa7f706b1580313cbf8636a0c8281e57
+  product:
+    path: datasets/parameters/product/geometric_asian_option/geometric_asian_options_01_shard00.json
+    sha256: fc3625a9c446eebf0e74954cfcc48adf2e70ac52d79435ebbc137736aa797ff8
+output:
+  model:
+    path: fast_pricers/equity/markovian/schobel_zhu/geometric_asian_calls/schobel_zhu_geometric_asian_calls_01/medium/sobolev_lambda_1/fast_pricer_schobel_zhu_geometric_asian_calls_01_medium_1.pt
+    sha256: fd84cd1a41e888b5513e78d0d3d70fd324280f7e3895c258634e2e4f6b699d4b
+  metrics:
+    path: fast_pricers/equity/markovian/schobel_zhu/geometric_asian_calls/schobel_zhu_geometric_asian_calls_01/medium/sobolev_lambda_1/metrics.json
+    sha256: cf831aa265351fc5e1bcd15190db49b82a6e09678bb716b8e669c74c203f3d40
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

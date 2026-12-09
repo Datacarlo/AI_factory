@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/vasicek/bermudan_receiver_swaptions/vasicek_bermudan_receiver_swaptions_01.json
+    sha256: 6b09dd70f817410365d9edca49d181620d0e5cdd5cb267fc5babc2ecc8ab6a95
+  model:
+    path: datasets/parameters/model/fixed_income/vasicek/parameters/vasicek_01.json
+    sha256: 193a3732c42d36f5fb0fbd2cd3d50ec0b0cc2cdad88175404867dada6e4c4dc8
+  product:
+    path: datasets/parameters/product/bermudan_swaption/bermudan_swaptions_01_shard00.json
+    sha256: 8e11f6643ea1e6522a4c803c1fdfc437264a6611b11c8211c96571d802009a3c
+output:
+  model:
+    path: fast_pricers/fixed_income/vasicek/bermudan_receiver_swaptions/vasicek_bermudan_receiver_swaptions_01/medium/price/fast_pricer_vasicek_bermudan_receiver_swaptions_01_medium_0.pt
+    sha256: d5f07a2746ef23410da6efbe5b11a895f0ed89a9abe47c288672d3dd6a05eaef
+  metrics:
+    path: fast_pricers/fixed_income/vasicek/bermudan_receiver_swaptions/vasicek_bermudan_receiver_swaptions_01/medium/price/metrics.json
+    sha256: 09a89792ee9599b8ab4ef784626e9271f476d0b3e74ebd2f63e79da9d88a55c3
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

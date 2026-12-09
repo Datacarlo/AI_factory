@@ -37,10 +37,10 @@ int main() {
                 plan.profile.distribution == offline::cuda_tuning::PriceWorkDistribution::block
                     ? closed_form::WorkDistribution::cooperative : closed_form::WorkDistribution::scalar);
         },
-        "datasets/single_asset/fixed_income/${model}/prices/${curve}/"
+        "datasets/fixed_income/${model}/prices/${curve}/"
         "${variant}/"
         "${model}_01__${curve}_01__${variant}_01__01.json",
-        "catalog/single_asset/fixed_income/${model}/prices/${curve}/"
+        "catalog/fixed_income/${model}/prices/${curve}/"
         "${variant}/"
         "${model}_01__${curve}_01__${variant}_01__01/"
         "generation.yaml",

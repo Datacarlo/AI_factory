@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/ornstein_uhlenbeck/bermudan_receiver_swaptions/ornstein_uhlenbeck_bermudan_receiver_swaptions_01.json
+    sha256: 5925f6902ae90c46798396d957c160a49c51ff9b42ef2d1f8dc74375e0059a6d
+  model:
+    path: datasets/parameters/model/fixed_income/ornstein_uhlenbeck/parameters/ornstein_uhlenbeck_01.json
+    sha256: 178ccbc37089fea72cd43879c5f74901cb196ad9422a4713281a7827b1e55714
+  product:
+    path: datasets/parameters/product/bermudan_swaption/bermudan_swaptions_01_shard00.json
+    sha256: 8e11f6643ea1e6522a4c803c1fdfc437264a6611b11c8211c96571d802009a3c
+output:
+  model:
+    path: fast_pricers/fixed_income/ornstein_uhlenbeck/bermudan_receiver_swaptions/ornstein_uhlenbeck_bermudan_receiver_swaptions_01/small/price/fast_pricer_ornstein_uhlenbeck_bermudan_receiver_swaptions_01_small_0.pt
+    sha256: 9a40eb3d6821347071ec9101d2774f7ece5cf974d51c59f117d75f44d0a26885
+  metrics:
+    path: fast_pricers/fixed_income/ornstein_uhlenbeck/bermudan_receiver_swaptions/ornstein_uhlenbeck_bermudan_receiver_swaptions_01/small/price/metrics.json
+    sha256: 9a28b9de27e683517817b721561d0d001d4be9c1bdab2af0e8b42e1be6b6d23b
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

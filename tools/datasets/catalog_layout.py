@@ -32,14 +32,18 @@ def _routes(root: Path) -> dict[str, str]:
 
 def physical_path(root: Path, relative: str, *, publication_state: bool = False) -> Path:
     """Return the physical location of a logical catalog or dataset path."""
-    part = Path(public_name(relative) if "single_asset/" in relative or "multi_asset/" in relative else relative)
+    part = Path(relative)
+    if part.parts[:1] in (("datasets",), ("catalog",)) and part.parts[1:2] == ("single_asset",):
+        part = Path(part.parts[0], *part.parts[2:])
+    if part.parts[1:2] in (("equity",), ("fixed_income",), ("multi_asset",)):
+        part = Path(public_name(part.as_posix()))
     if part.is_absolute() or not part.parts or ".." in part.parts:
         raise ValueError(f"Expected a repository-relative path: {relative}")
     base = root.resolve()
     routes = _routes(base)
     route = routes.get(part.as_posix(), part.as_posix())
     if routes and part.as_posix() not in routes and len(part.parts) > 1:
-        if part.parts[0] == "catalog" and part.parts[1] in {"parameters", "samples", "single_asset", "multi_asset", "model", "product", "curve", "archives", "qualifications", "releases"}:
+        if part.parts[0] == "catalog" and part.parts[1] in {"parameters", "samples", "equity", "fixed_income", "multi_asset", "model", "product", "curve", "archives", "qualifications", "releases"}:
             destination = ("maintainer/evidence/catalog"
                            if part.parts[1] in {"archives", "qualifications", "releases"}
                            else "work/catalog")

@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/markovian/bates/geometric_asian_puts/bates_geometric_asian_puts_01.json
+    sha256: 6d3f8f1bd26eb0143c13a2205044eed18dd048633d76459de1d9b994f27e504e
+  model:
+    path: datasets/parameters/model/equity/markovian/bates/parameters/bates_01.json
+    sha256: 84eeb1797d0f77b4c56baac0d8f1eedf35130bc91bdfcbcdf2877fea02b991d5
+  product:
+    path: datasets/parameters/product/geometric_asian_option/geometric_asian_options_01_shard00.json
+    sha256: fc3625a9c446eebf0e74954cfcc48adf2e70ac52d79435ebbc137736aa797ff8
+output:
+  model:
+    path: fast_pricers/equity/markovian/bates/geometric_asian_puts/bates_geometric_asian_puts_01/large/price/fast_pricer_bates_geometric_asian_puts_01_large_0.pt
+    sha256: b961d89c9589d110c96ae0d60ad8e71a8d72027b5d373c0ed86b9bbf3a1246b8
+  metrics:
+    path: fast_pricers/equity/markovian/bates/geometric_asian_puts/bates_geometric_asian_puts_01/large/price/metrics.json
+    sha256: f06bcb23e623965226bb8128446330d2820d92014599e68e7dddbed609f414c9
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

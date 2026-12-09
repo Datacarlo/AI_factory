@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/cir_plus_plus/nelson_siegel/bermudan_receiver_swaptions/cir_plus_plus_bermudan_receiver_swaptions_nelson_siegel_02.json
+    sha256: fc934fd66d466388ba71330702b40e582bbec8571b509c9c5a3c3e4e53a0bf4e
+  model:
+    path: datasets/parameters/model/fixed_income/cir_plus_plus/parameters/cir_plus_plus_01.json
+    sha256: 8e2ada31859181a84aeb5110c7ac5c2b1c3372fccfa2f1d95c0b8ac27893fea1
+  product:
+    path: datasets/parameters/product/bermudan_swaption/bermudan_swaptions_01_shard00.json
+    sha256: 8e11f6643ea1e6522a4c803c1fdfc437264a6611b11c8211c96571d802009a3c
+  curve:
+    path: datasets/parameters/curve/nelson_siegel/nelson_siegel_01.json
+    sha256: 0c39fa02d5ad755655cf9f9fedf3d127ac453e4ab7c8ff1027a8e58959f93ca8
+output:
+  model:
+    path: fast_pricers/fixed_income/cir_plus_plus/nelson_siegel/bermudan_receiver_swaptions/cir_plus_plus_bermudan_receiver_swaptions_nelson_siegel_02/large/price/fast_pricer_cir_plus_plus_bermudan_receiver_swaptions_nelson_siegel_02_large_0.pt
+    sha256: 08cb3d13254fa634bd92a60001a96c5529b1ac91b80ad2fe3a9695fd6b7d68da
+  metrics:
+    path: fast_pricers/fixed_income/cir_plus_plus/nelson_siegel/bermudan_receiver_swaptions/cir_plus_plus_bermudan_receiver_swaptions_nelson_siegel_02/large/price/metrics.json
+    sha256: be6ab9997fc4178f9bb8b90a138d5416186fb58ace0e18ab97c95191ae6e559f
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

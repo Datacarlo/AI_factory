@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_bergomi/forward_start_calls/rough_bergomi_forward_start_calls_01.json
+    sha256: eb5b35aa38337d4d1c84748377b3777f128460fc34fd7fe3c9a3bb46fb940482
+  model:
+    path: datasets/parameters/model/equity/rough/rough_bergomi/parameters/rough_bergomi_01.json
+    sha256: dc8640a9dd704a06dfcc4c4c2cb134d423220f41744c363959daeeb840d48372
+  product:
+    path: datasets/parameters/product/forward_start_option/forward_start_options_01_shard00.json
+    sha256: 9f270b7eee9773154f03af684fedec6654a6f603dbadea42378ae60885763220
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_bergomi/forward_start_calls/rough_bergomi_forward_start_calls_01/large/sobolev_lambda_10/fast_pricer_rough_bergomi_forward_start_calls_01_large_10.pt
+    sha256: 5bb05985b485d9af10410d7eef8b5cd7cf72f4b2c6994a441c256e987c4b6ad2
+  metrics:
+    path: fast_pricers/equity/rough/rough_bergomi/forward_start_calls/rough_bergomi_forward_start_calls_01/large/sobolev_lambda_10/metrics.json
+    sha256: 2440c17d9a8fed98540bda668e2035a258b6ddc771136db3f86bd1dfcfdeaa75
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

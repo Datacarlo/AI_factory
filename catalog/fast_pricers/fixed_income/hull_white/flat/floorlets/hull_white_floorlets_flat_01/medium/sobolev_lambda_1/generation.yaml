@@ -1,0 +1,34 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/fixed_income/hull_white/flat/floorlets/hull_white_floorlets_flat_01.json
+    sha256: 11ba40624473e121d9e2375bd9dc773c052c5df16f1edacfba6a5c269ddb9b8c
+  model:
+    path: datasets/parameters/model/fixed_income/hull_white/parameters/hull_white_01.json
+    sha256: 51a8588e01c164b4458d61fc048842f3d6a4c5b5f2628fb405bbd256f41dcbeb
+  product:
+    path: datasets/parameters/product/rate_option/rate_options_01.json
+    sha256: 1a21aec7561aaef37447fe0766eb21a2036346216112207d0bde77985939dba1
+  curve:
+    path: datasets/parameters/curve/flat/flat_01.json
+    sha256: c4c27cbf9a57ef2b1bfcb9ccabbdd1b22d95946a4ca1413e40e31b04de237d7c
+output:
+  model:
+    path: fast_pricers/fixed_income/hull_white/flat/floorlets/hull_white_floorlets_flat_01/medium/sobolev_lambda_1/fast_pricer_hull_white_floorlets_flat_01_medium_1.pt
+    sha256: 9b6a459d881c48657f465cb3abf9721b105bebef831c0f66d7cccd0e39cd1c15
+  metrics:
+    path: fast_pricers/fixed_income/hull_white/flat/floorlets/hull_white_floorlets_flat_01/medium/sobolev_lambda_1/metrics.json
+    sha256: a654edfdbccd4490d6455217030dcf54b3132a316ac8865cc96f100da297d7e6
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

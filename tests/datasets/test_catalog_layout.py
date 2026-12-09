@@ -63,7 +63,7 @@ class PublicationLayoutTests(unittest.TestCase):
                      'parameters/curve/flat/base.json',
                      'parameters/correlation/multi/base.json',
                      'samples/equity/rough/rough_bergomi/samples_01.json',
-                     'single_asset/fixed_income/cir/prices/call.json',
+                     'fixed_income/cir/prices/call.json',
                      'multi_asset/basket_option/basket.json'):
             with self.subTest(name=name):
                 p = self.make('datasets/unpublished/' + name)
