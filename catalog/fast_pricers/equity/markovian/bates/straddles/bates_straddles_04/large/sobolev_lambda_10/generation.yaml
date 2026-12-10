@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/markovian/bates/straddles/bates_straddles_04.json
+    sha256: f2352fe33432e224e83160521b81d69921067a983478ae41e717178263f63a10
+  model:
+    path: datasets/parameters/model/equity/markovian/bates/parameters/bates_01.json
+    sha256: 84eeb1797d0f77b4c56baac0d8f1eedf35130bc91bdfcbcdf2877fea02b991d5
+  product:
+    path: datasets/parameters/product/straddle/straddles_01_shard00.json
+    sha256: 1a26335ee13168c06c587a926d852f2fd74f951b1142e2c02a8696a43202749e
+output:
+  model:
+    path: fast_pricers/equity/markovian/bates/straddles/bates_straddles_04/large/sobolev_lambda_10/fast_pricer_bates_straddles_04_large_10.pt
+    sha256: ae17fadd1306146029ff994bb561e5631993599edb43d6e6a8bad91d6b3ceee4
+  metrics:
+    path: fast_pricers/equity/markovian/bates/straddles/bates_straddles_04/large/sobolev_lambda_10/metrics.json
+    sha256: 641eb5eac3903c9847300acf569bc554b93c063629fe78178bf15c9f370af8aa
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

@@ -62,7 +62,7 @@ Each catalogue entry contains the training program (`training.py`), its settings
 
 ## In this folder
 
-- [Heston terminal spot notebook](terminal_spot_heston.ipynb) — Draw samples and compute their pathwise sensitivities.
+- [Heston terminal spot notebook](gan_heston.ipynb) — Draw samples and compute their pathwise sensitivities.
 - [train.py](train.py), [engine.py](engine.py), [watch.py](watch.py) — Training entry point, optimization, checkpointing and progress.
 - [data.py](data.py), [models.py](models.py) — Training pairs, model-specific conditions and target observables.
 - [networks.py](networks.py), [noise.py](noise.py), [objectives.py](objectives.py) — Network architectures, latent draws and adversarial losses.

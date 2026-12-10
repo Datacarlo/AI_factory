@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_stein_stein/phoenix_memory_autocalls/rough_stein_stein_phoenix_memory_autocalls_01.json
+    sha256: b8743570f4f1e66dd7af165c7adce4d2b3aaae6075b63701ee9c3c28a32f561e
+  model:
+    path: datasets/parameters/model/equity/rough/rough_stein_stein/parameters/rough_stein_stein_01.json
+    sha256: f825412964e8fca949e0a4cf4cf93a40a3a6105ebfd4c4eff46f9c774d0aeac0
+  product:
+    path: datasets/parameters/product/phoenix_memory_autocall/phoenix_memory_autocalls_01_shard00.json
+    sha256: 9edcf57db30fdc39263abda60bfe734981cd146002d1fd7dc6b323d69694b500
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_stein_stein/phoenix_memory_autocalls/rough_stein_stein_phoenix_memory_autocalls_01/medium/sobolev_lambda_10/fast_pricer_rough_stein_stein_phoenix_memory_autocalls_01_medium_10.pt
+    sha256: b017ae7e3b45c30edffd180043a39e7acf27f4427693e404e9de2f4c56dee7cc
+  metrics:
+    path: fast_pricers/equity/rough/rough_stein_stein/phoenix_memory_autocalls/rough_stein_stein_phoenix_memory_autocalls_01/medium/sobolev_lambda_10/metrics.json
+    sha256: a176e53f27d6f33585cf3db8decdec4237cbceaa6fe8afbde1754d85e35a4260
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

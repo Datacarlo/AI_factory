@@ -89,7 +89,7 @@ Each catalogue entry contains the training program (`training.py`), its settings
 
 ## In this folder
 
-- [Heston European call notebook](european_call_heston.ipynb) — Load a checkpoint, price three contracts and compute input sensitivities.
+- [Heston European call notebook](heston_european_calls.ipynb) — Load a checkpoint, price three contracts and compute input sensitivities.
 - [train.py](train.py), [engine.py](engine.py) — Training entry point, optimization and checkpoint selection.
 - [data.py](data.py), [fixed_income.py](fixed_income.py), [subsample.py](subsample.py), [batches.py](batches.py) — Input coordinates, fixed-income sensitivity conversion, row selection and batches.
 - [representations.py](representations.py), [supervision.py](supervision.py) — Input and price transformations, derivative filtering and weighting.

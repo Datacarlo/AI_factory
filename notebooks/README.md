@@ -7,4 +7,6 @@ Download the notebook and trained model from the same model page. Place the two 
 
 Use the downloaded `.pt` file with its matching notebook. The weights include the input order, normalization and model description.
 
-The Datacarlo delivery lists the downloadable model and notebook pairs in `notebooks/pairs.json`. Its Hull–White/Svensson Bermudan payer tutorial includes a pilot weight.
+Fast pricer notebooks are named `<model>_<product>[_<curve>].ipynb`. Generative model notebooks are named `gan_<model>.ipynb`.
+
+The Datacarlo delivery lists the downloadable model and notebook pairs in `notebooks/pairs.json`.
