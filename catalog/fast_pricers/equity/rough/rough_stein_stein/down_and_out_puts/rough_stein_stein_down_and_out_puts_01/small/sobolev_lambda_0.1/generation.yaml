@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_stein_stein/down_and_out_puts/rough_stein_stein_down_and_out_puts_01.json
+    sha256: e71fb19ef612187d470b84eefd6fdb00ec528f35a6993036aa9c36aeb30069ed
+  model:
+    path: datasets/parameters/model/equity/rough/rough_stein_stein/parameters/rough_stein_stein_01.json
+    sha256: f825412964e8fca949e0a4cf4cf93a40a3a6105ebfd4c4eff46f9c774d0aeac0
+  product:
+    path: datasets/parameters/product/down_and_out_option/down_and_out_options_01_shard00.json
+    sha256: 33b1cfb377c6e29dc0a8a6d549cf021d29d708c534e015a005b652796987017a
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_stein_stein/down_and_out_puts/rough_stein_stein_down_and_out_puts_01/small/sobolev_lambda_0.1/fast_pricer_rough_stein_stein_down_and_out_puts_01_small_0.1.pt
+    sha256: 3c2c546d3dae637c1611185a99e9a34ce365ff64cee0e7100c21570a82792210
+  metrics:
+    path: fast_pricers/equity/rough/rough_stein_stein/down_and_out_puts/rough_stein_stein_down_and_out_puts_01/small/sobolev_lambda_0.1/metrics.json
+    sha256: 28d4d58703aad47d8df3f3ce9ac662c76e2461920c9f90af7e3150be2fb5af1b
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

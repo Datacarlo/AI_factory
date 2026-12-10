@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_stein_stein/gap_calls/rough_stein_stein_gap_calls_01.json
+    sha256: 42c3ca8311cd5af03bf38cd3208bef3ee0214960f213af1fd3c70acd61f12071
+  model:
+    path: datasets/parameters/model/equity/rough/rough_stein_stein/parameters/rough_stein_stein_01.json
+    sha256: f825412964e8fca949e0a4cf4cf93a40a3a6105ebfd4c4eff46f9c774d0aeac0
+  product:
+    path: datasets/parameters/product/gap_option/gap_call_options_01_shard00.json
+    sha256: bbf7269311149fc3f542b211af1f3b35f73443b20d1e36f8d98ac6ceeee9b7b9
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_stein_stein/gap_calls/rough_stein_stein_gap_calls_01/small/sobolev_lambda_1/fast_pricer_rough_stein_stein_gap_calls_01_small_1.pt
+    sha256: 522729c176ba72a7c7523510b5ac6886845482e60f63557d4ba14cdb8adbf0b2
+  metrics:
+    path: fast_pricers/equity/rough/rough_stein_stein/gap_calls/rough_stein_stein_gap_calls_01/small/sobolev_lambda_1/metrics.json
+    sha256: c5e8f88907f12efc6d10de7af5ef5412ff4a4baa16f39b5b3bcdb0882d54d107
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

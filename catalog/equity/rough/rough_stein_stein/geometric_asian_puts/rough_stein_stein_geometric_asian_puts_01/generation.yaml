@@ -1,0 +1,26 @@
+schema_version: 4
+status: complete
+inputs:
+  model:
+    path: datasets/parameters/model/equity/rough/rough_stein_stein/parameters/rough_stein_stein_01.json
+    sha256: f825412964e8fca949e0a4cf4cf93a40a3a6105ebfd4c4eff46f9c774d0aeac0
+  product:
+    path: datasets/parameters/product/geometric_asian_option/geometric_asian_options_01_shard00.json
+    sha256: fc3625a9c446eebf0e74954cfcc48adf2e70ac52d79435ebbc137736aa797ff8
+output:
+  path: datasets/equity/rough/rough_stein_stein/geometric_asian_puts/rough_stein_stein_geometric_asian_puts_01.json
+  sha256: bf72021adb279d5e19b07f31c102884cf804cbaa5ef8b6aee09bcda8afa6b602
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Core(TM) Ultra 9 285K
+  name: NVIDIA GeForce RTX 5090
+  uuid: GPU-58db2f59-3fa0-ca58-6a4c-4acfbbe0d532
+  compute_capability: '12.0'
+  driver_version: 615.71.09
+software:
+  cmake: 3.31.6
+  cxx_compiler: GNU 14.2.0
+  cuda_compiler: 13.2.86
+  cuda_target_architectures: '120'
+  nlohmann_json: 3.10.5
+  mathdx: 25.12.1

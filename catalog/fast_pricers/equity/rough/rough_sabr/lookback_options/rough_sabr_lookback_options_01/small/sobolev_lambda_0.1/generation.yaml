@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_sabr/lookback_options/rough_sabr_lookback_options_01.json
+    sha256: 7d2d2965f6503793b4f553c69b7d5ec140b336631d682eec3b2503242bf945ad
+  model:
+    path: datasets/parameters/model/equity/rough/rough_sabr/parameters/rough_sabr_01.json
+    sha256: 5b4c16d54d626795b3484982ee1195528ab7b2da42154c0e8084563cb7764843
+  product:
+    path: datasets/parameters/product/lookback_option/lookback_options_01_shard00.json
+    sha256: caf7d63e74a93d9686b00980c2b508c8cae0cb4d5675eba7f619074e935f99e8
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_sabr/lookback_options/rough_sabr_lookback_options_01/small/sobolev_lambda_0.1/fast_pricer_rough_sabr_lookback_options_01_small_0.1.pt
+    sha256: 8e887afd7dac03361a60105ac570dae19f32b92947e677df9525e4366efd0ab1
+  metrics:
+    path: fast_pricers/equity/rough/rough_sabr/lookback_options/rough_sabr_lookback_options_01/small/sobolev_lambda_0.1/metrics.json
+    sha256: dd0dd50739fd2572d88300a9ede65fd4d9a5745de75a9bb5c37ceb51d38292e3
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

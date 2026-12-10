@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_sabr/range_accruals/rough_sabr_range_accruals_04.json
+    sha256: 2a29dc9ad44fd1295a2ec2fb792ae863d2c90d5b84230b8ccfd1ca3af40919f1
+  model:
+    path: datasets/parameters/model/equity/rough/rough_sabr/parameters/rough_sabr_01.json
+    sha256: 5b4c16d54d626795b3484982ee1195528ab7b2da42154c0e8084563cb7764843
+  product:
+    path: datasets/parameters/product/range_accrual/range_accruals_01_shard00.json
+    sha256: 4410b02bdbed74d7b1a8569c01f482f2d6cfb088883984e11386be5d62638f92
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_sabr/range_accruals/rough_sabr_range_accruals_04/large/price/fast_pricer_rough_sabr_range_accruals_04_large_0.pt
+    sha256: 324571988e4e59c07f653cbd3bbf5f1a4f8258e169f75d7b0fc2a62a65570194
+  metrics:
+    path: fast_pricers/equity/rough/rough_sabr/range_accruals/rough_sabr_range_accruals_04/large/price/metrics.json
+    sha256: d24b1e9186ff6090f0522ab69c7b105e6b0491ecdd776a9deb427b75417df16a
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

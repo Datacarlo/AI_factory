@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_stein_stein/up_and_in_calls/rough_stein_stein_up_and_in_calls_04.json
+    sha256: 2613729c4752378864088442ac75125fcdff509b07bfda25c1eae0545354bcff
+  model:
+    path: datasets/parameters/model/equity/rough/rough_stein_stein/parameters/rough_stein_stein_01.json
+    sha256: f825412964e8fca949e0a4cf4cf93a40a3a6105ebfd4c4eff46f9c774d0aeac0
+  product:
+    path: datasets/parameters/product/up_and_in_option/up_and_in_options_01_shard00.json
+    sha256: 11e3f292c8ad5dfbdf15ccd21f8a4834636eacad68de2557eb388fdca40cf8a7
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_stein_stein/up_and_in_calls/rough_stein_stein_up_and_in_calls_04/large/price/fast_pricer_rough_stein_stein_up_and_in_calls_04_large_0.pt
+    sha256: af37d9b2cbb18c453bcb6102f9a524dd8d0f912678bc6b6897927be701360284
+  metrics:
+    path: fast_pricers/equity/rough/rough_stein_stein/up_and_in_calls/rough_stein_stein_up_and_in_calls_04/large/price/metrics.json
+    sha256: d672ee8096c5a29c1a969e834024a724caba73739aa53ee9ece6d6383d571b03
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

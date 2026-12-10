@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/markovian/schobel_zhu/gap_puts/schobel_zhu_gap_puts_01.json
+    sha256: 606000b41be9d30fde3fff04e643f23ac0dae6faa5b066e444ad2ccd90dc0fc6
+  model:
+    path: datasets/parameters/model/equity/markovian/schobel_zhu/parameters/schobel_zhu_01.json
+    sha256: 661c88ef80a938cd9ddcddcbaa6f408cfa7f706b1580313cbf8636a0c8281e57
+  product:
+    path: datasets/parameters/product/gap_option/gap_put_options_01_shard00.json
+    sha256: 263090a180c1bf482495c4b50734f80e84cb4492259b271e1e88176c2e643ca8
+output:
+  model:
+    path: fast_pricers/equity/markovian/schobel_zhu/gap_puts/schobel_zhu_gap_puts_01/small/sobolev_lambda_0.1/fast_pricer_schobel_zhu_gap_puts_01_small_0.1.pt
+    sha256: 9c0020d79678a82592277c79dd36b2f0be3738344a973e51b2eac71a9e81219e
+  metrics:
+    path: fast_pricers/equity/markovian/schobel_zhu/gap_puts/schobel_zhu_gap_puts_01/small/sobolev_lambda_0.1/metrics.json
+    sha256: fcd88269fa392a953dc947a44e8aa90057aa00ba5321ce16211c04247fe68a98
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

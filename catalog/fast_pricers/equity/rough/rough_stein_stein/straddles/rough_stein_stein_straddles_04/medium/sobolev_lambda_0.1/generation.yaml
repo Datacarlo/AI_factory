@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_stein_stein/straddles/rough_stein_stein_straddles_04.json
+    sha256: 560f5de03ad680871417d6b6c709c5be0b488a099b37c0369e1ebe7f94c52bc5
+  model:
+    path: datasets/parameters/model/equity/rough/rough_stein_stein/parameters/rough_stein_stein_01.json
+    sha256: f825412964e8fca949e0a4cf4cf93a40a3a6105ebfd4c4eff46f9c774d0aeac0
+  product:
+    path: datasets/parameters/product/straddle/straddles_01_shard00.json
+    sha256: 1a26335ee13168c06c587a926d852f2fd74f951b1142e2c02a8696a43202749e
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_stein_stein/straddles/rough_stein_stein_straddles_04/medium/sobolev_lambda_0.1/fast_pricer_rough_stein_stein_straddles_04_medium_0.1.pt
+    sha256: d69f1ff814c8ac863b0518ca66cd9d7116a10bcbe2e40de70f4ba789af911b57
+  metrics:
+    path: fast_pricers/equity/rough/rough_stein_stein/straddles/rough_stein_stein_straddles_04/medium/sobolev_lambda_0.1/metrics.json
+    sha256: 09143b75a7895a25d2f7b39ad05fee5f7e8bf2e6de9f2b1f3b53290507960664
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3

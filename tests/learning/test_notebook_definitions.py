@@ -8,9 +8,9 @@ from tools.notebooks.definitions import ROOT, introduction, update_intro
 
 
 @pytest.mark.parametrize(('public', 'logical'), [
-    ('fast_pricing/european_call_heston.ipynb',
-     'fast_pricers/equity/markovian/heston/european_calls/european_call.ipynb'),
-    ('gan/terminal_spot_heston.ipynb', 'GANS/equity/markovian/heston/terminal_spot.ipynb'),
+    ('fast_pricing/heston_european_calls.ipynb',
+     'fast_pricers/equity/markovian/heston/european_calls/heston_european_calls.ipynb'),
+    ('gan/gan_heston.ipynb', 'GANS/equity/markovian/heston/gan_heston.ipynb'),
 ])
 def test_public_tutorial_matches_readmes(public, logical):
     cells = json.loads((ROOT / 'learning' / public).read_text())['cells']
@@ -30,7 +30,7 @@ def test_public_tutorial_matches_readmes(public, logical):
 
 
 def test_curve_and_payoff_are_distinct():
-    text = introduction('fast_pricers/fixed_income/hull_white/svensson/bermudan_receiver_swaptions/bermudan_receiver.ipynb')
+    text = introduction('fast_pricers/fixed_income/hull_white/svensson/bermudan_receiver_swaptions/hull_white_bermudan_receiver_swaptions_svensson.ipynb')
     assert text.index('## Model dynamics') < text.index('## Initial curve') < text.index('## Contract payoff')
     assert '`tau2`' in text and '`strike_spread`' in text and '$e=-1$' in text
     assert '## In this folder' not in text
@@ -39,7 +39,7 @@ def test_curve_and_payoff_are_distinct():
 def test_contract_section_contains_formula_and_source_parameter_table():
     base = 'fast_pricers/equity/markovian/'
     def payoff(model):
-        path = base + model + '/european_calls/european_call.ipynb'
+        path = f'{base}{model}/european_calls/{model}_european_calls.ipynb'
         return introduction(path).split('## Contract payoff\n\n')[1]
 
     heston = payoff('heston')

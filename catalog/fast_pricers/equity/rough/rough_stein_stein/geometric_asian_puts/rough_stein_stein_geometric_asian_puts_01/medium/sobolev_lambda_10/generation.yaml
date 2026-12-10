@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_stein_stein/geometric_asian_puts/rough_stein_stein_geometric_asian_puts_01.json
+    sha256: bf72021adb279d5e19b07f31c102884cf804cbaa5ef8b6aee09bcda8afa6b602
+  model:
+    path: datasets/parameters/model/equity/rough/rough_stein_stein/parameters/rough_stein_stein_01.json
+    sha256: f825412964e8fca949e0a4cf4cf93a40a3a6105ebfd4c4eff46f9c774d0aeac0
+  product:
+    path: datasets/parameters/product/geometric_asian_option/geometric_asian_options_01_shard00.json
+    sha256: fc3625a9c446eebf0e74954cfcc48adf2e70ac52d79435ebbc137736aa797ff8
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_stein_stein/geometric_asian_puts/rough_stein_stein_geometric_asian_puts_01/medium/sobolev_lambda_10/fast_pricer_rough_stein_stein_geometric_asian_puts_01_medium_10.pt
+    sha256: 67b03cd26cd4030c02eb8ab59d99a3bcdd3a19f4a5013a405b482269d9cfd786
+  metrics:
+    path: fast_pricers/equity/rough/rough_stein_stein/geometric_asian_puts/rough_stein_stein_geometric_asian_puts_01/medium/sobolev_lambda_10/metrics.json
+    sha256: e6a3101b72067cfae1c4ee218add160991be8978f79e84855237e3109cd4db60
+hardware:
+  device: gpu
+  cpu_model: 13th Gen Intel(R) Core(TM) i9-13900HK
+  name: NVIDIA GeForce RTX 4090 Laptop GPU
+  compute_capability: '8.9'
+software:
+  python: 3.11.15
+  pytorch: 2.12.1+cu130
+  cuda: '13.0'
+  cudnn: 92000
+  numpy: 2.4.6
+  pyyaml: 6.0.3

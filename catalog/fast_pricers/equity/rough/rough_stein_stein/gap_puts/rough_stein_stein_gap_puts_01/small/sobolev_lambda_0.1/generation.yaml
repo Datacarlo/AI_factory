@@ -1,0 +1,31 @@
+schema_version: 1
+status: complete
+inputs:
+  dataset:
+    path: datasets/equity/rough/rough_stein_stein/gap_puts/rough_stein_stein_gap_puts_01.json
+    sha256: 14074f8f3f58852adbbed75089e4cae80e30d6818d4a2e08d0c2e87893fa2152
+  model:
+    path: datasets/parameters/model/equity/rough/rough_stein_stein/parameters/rough_stein_stein_01.json
+    sha256: f825412964e8fca949e0a4cf4cf93a40a3a6105ebfd4c4eff46f9c774d0aeac0
+  product:
+    path: datasets/parameters/product/gap_option/gap_put_options_01_shard00.json
+    sha256: 263090a180c1bf482495c4b50734f80e84cb4492259b271e1e88176c2e643ca8
+output:
+  model:
+    path: fast_pricers/equity/rough/rough_stein_stein/gap_puts/rough_stein_stein_gap_puts_01/small/sobolev_lambda_0.1/fast_pricer_rough_stein_stein_gap_puts_01_small_0.1.pt
+    sha256: dd3fd99cfbd9b090764ed29a3cb1cf94b841d4481ff12ff35e1a98b42867fadf
+  metrics:
+    path: fast_pricers/equity/rough/rough_stein_stein/gap_puts/rough_stein_stein_gap_puts_01/small/sobolev_lambda_0.1/metrics.json
+    sha256: 7c643d1e9ac503d6042137d9906e7c7d701b27ec41498c24d5a8b4f19ab3a9a3
+hardware:
+  device: gpu
+  cpu_model: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+  name: Tesla V100-SXM2-32GB
+  compute_capability: '7.0'
+software:
+  python: 3.13.5
+  pytorch: 2.7.1+cu126
+  cuda: '12.6'
+  cudnn: 90501
+  numpy: 2.2.6
+  pyyaml: 6.0.3
