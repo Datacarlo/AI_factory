@@ -73,6 +73,7 @@ __device__ __forceinline__ void evaluate_nodes_body(
     __shared__ mcpg::SensitivityNodeIndices<4U>
         node_indices[MaximumSensitivities];
     __shared__ float spot_scales[node_capacity];
+    __shared__ float carry_shifts[Replay::kSeparateCarry ? node_capacity : 1U];
     __shared__ float strikes[node_capacity];
     __shared__ float initial_spots[node_capacity];
     __shared__ float initial_discounts[node_capacity];
@@ -165,9 +166,13 @@ __device__ __forceinline__ void evaluate_nodes_body(
                 row.simulation_time
             );
         } else {
-            const auto graph = Replay::prepare_graph_node(
-                scenarios[node], replay_time
-            );
+            auto simulation = scenarios[node];
+            if constexpr (Replay::kSeparateCarry) {
+                carry_shifts[node] = Replay::template separate_graph_carry<Preparation>(
+                    scenarios[0U], simulation
+                );
+            }
+            const auto graph = Replay::prepare_graph_node(simulation, replay_time);
             if constexpr (Replay::kExactTransitionReplay) {
                 interval_dynamics[0U][node] = graph.initial;
                 interval_dynamics[1U][node] = graph.regular;
@@ -178,7 +183,7 @@ __device__ __forceinline__ void evaluate_nodes_body(
             strikes[node] = scenarios[node].product.strike;
             initial_spots[node] = scenarios[node].model.spot;
             reuse_central[node] =
-                node != 0U && scenarios[node].reuse_central;
+                node != 0U && simulation.reuse_central;
             if (scenarios[node].model.risk_free_rate == central_rate) {
                 initial_discounts[node] = row.initial_discount;
                 exercise_discounts[node] = row.exercise_discount;
@@ -352,6 +357,12 @@ __device__ __forceinline__ void evaluate_nodes_body(
                 spot = simulates[slot]
                     ? Dynamics::spot(states[slot]) * spot_scales[node]
                     : exercise.spot * spot_scales[node];
+                if constexpr (Replay::kSeparateCarry) {
+                    spot = Replay::apply_carry(
+                        spot, carry_shifts[node], exercise,
+                        row.first_exercise_time, row.exercise_interval
+                    );
+                }
             }
             float value = payoff::vanilla_option_payoff<Policy::kSide>(
                 spot, strikes[node]

@@ -102,6 +102,7 @@ __device__ __forceinline__ void one_step_transition_impl(
     float next_variance = 0.0f;
     float log_moment = 0.0f;
     bool martingale_valid = true;
+    bool moment_includes_next_variance = false;
 
     if (conditional_mean > 0.0f && conditional_variance > 0.0f) {
         const float psi = conditional_variance
@@ -122,8 +123,20 @@ __device__ __forceinline__ void one_step_transition_impl(
                 -2.0f * prepared_model.martingale_a, a, 1.0f
             );
             if (denominator > 0.0f) {
+#if defined(AI_FACTORY_STABLE_MARTINGALE)
+                // Evaluate log M - k2 * V_next directly. log1p retains the
+                // small term even when the denominator rounds to one.
+                moment_includes_next_variance = true;
+                const float A = prepared_model.martingale_a;
+                const float delta = -2.0f * A * a;
+                log_moment = (A * b2 * a) * (-delta / denominator)
+                           + A * fmaf(b2, a, -next_variance)
+                           + 0.5f * prepared_model.k4 * next_variance
+                           - 0.5f * log1pf(delta);
+#else
                 log_moment = prepared_model.martingale_a * b2 * a / denominator
                              - 0.5f * logf(denominator);
+#endif
             } else {
                 martingale_valid = false;
             }
@@ -183,7 +196,8 @@ __device__ __forceinline__ void one_step_transition_impl(
             previous_variance,
             prepared_model.drift_dt - log_moment
         );
-        increment = fmaf(prepared_model.k2, next_variance, increment);
+        if (!moment_includes_next_variance)
+            increment = fmaf(prepared_model.k2, next_variance, increment);
         // Preserve the native contraction independently of surrounding scenarios.
         state.log_spot += fmaf(diffusion_scale, stock_normal, increment);
     } else {

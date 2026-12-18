@@ -4,6 +4,7 @@
 
 namespace ai_factory::workbench::model::equity::black_scholes::price_gradients {
 struct CoupledDynamics {
+    static constexpr bool kSeparatePathCarry = true;
     using ModelParameters = black_scholes::ModelParameters;
     using State = black_scholes::State;
     using Prepared = black_scholes::PreparedDynamics;

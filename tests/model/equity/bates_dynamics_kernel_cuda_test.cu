@@ -24,6 +24,7 @@ struct DynamicsResults {
     ai_factory::workbench::model::equity::bates::State no_jump;
     ai_factory::workbench::model::equity::heston::State heston_no_jump;
     ai_factory::workbench::model::equity::bates::State with_jumps;
+    float observed_jump_log_spot;
     ai_factory::workbench::model::equity::heston::State heston_before_jumps;
     ai_factory::workbench::model::equity::bates::State terminal_first;
     ai_factory::workbench::model::equity::bates::State terminal_second;
@@ -235,6 +236,7 @@ __global__ void exercise_bates_dynamics_kernel(DynamicsResults* output) {
         no_jump,
         heston_no_jump,
         with_jumps,
+        bates::DynamicsPolicy::log_spot(with_jumps),
         heston_before_jumps,
         terminal_first,
         terminal_second,
@@ -281,7 +283,8 @@ __global__ void jump_interval_probe(float mean, std::uint32_t steps, float* coun
     auto state = bates::initial_state(prepared);
     philox::DomainRandomContext random(philox::make_key(819273ULL), path);
     bates::simulate_jump_interval(prepared, steps, random, 0U, state);
-    counts[path] = (state.log_spot + prepared.jump_compensator * steps)
+    counts[path] = (bates::DynamicsPolicy::log_spot(state)
+                    + prepared.jump_compensator * steps)
         / parameters.jump_log_mean;
 }
 
@@ -403,7 +406,7 @@ int main() {
     const float expected_jump_increment =
         -expected_compensator + 3.0f * -0.12f
         + 0.24f * std::sqrt(3.0f) * -0.27f;
-    require(close(results.with_jumps.log_spot
+    require(close(results.observed_jump_log_spot
                       - results.heston_before_jumps.log_spot,
                   expected_jump_increment),
             "Bates compound-Poisson log increment is incorrect");

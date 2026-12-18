@@ -110,6 +110,59 @@ struct FirstTerminalSensitivityPolicy {
         float sensitivity;
     };
 
+    static constexpr bool kShareCarry = requires {
+        requires Preparation::ModelAdapter::kSeparateTerminalCarry;
+        requires Preparation::ProductAdapter::kTerminalSpotOnly;
+    };
+
+    template<bool IncludeCentral, bool IncludePayoff>
+    __device__ __forceinline__ static PathResult reconstruct(
+        const PreparedRow& row, const typename Dynamics::State* states
+    ) {
+        PathResult result{};
+        if constexpr (IncludePayoff) {
+            result.price = finalize<IncludeCentral>(row, states, 0U);
+        }
+        if (row.stencil->kind == pg::StencilKind::centered) {
+            result.sensitivity = NodePolicy::centered_first(
+                row.metadata[1U],
+                row.metadata[2U],
+                terminal_value<IncludeCentral>(row, states, 1U),
+                terminal_value<IncludeCentral>(row, states, 2U),
+                row.stencil->represented_width
+            );
+        } else if constexpr (IncludePayoff) {
+            pg::SensitivityValues<3U> values{};
+            values[0U] = result.price;
+            values[1U] = finalize<IncludeCentral>(row, states, 1U);
+            values[2U] = finalize<IncludeCentral>(row, states, 2U);
+            result.sensitivity = pg::reconstruct_sensitivity<
+                pg::SensitivityOrders::first
+            >(*row.stencil, values).first;
+        }
+        return result;
+    }
+
+    __device__ __forceinline__ static pg::SensitivityValues<3U> evaluate_carry(
+        const PreparedRow& first, const PreparedRow& second,
+        philox::PhiloxKey key, std::size_t path
+    ) {
+        // Both adapters reuse the central state for every carry node.
+        typename Dynamics::State states[3]{};
+        states[0] = Dynamics::initial(first.dynamics[0U]);
+        typename Dynamics::RandomContext random(key, path);
+        simulate_coupled_terminal_nodes<3U, Dynamics>(
+            random, first.dynamics, 3U, first.maximum_steps,
+            [](unsigned int node) { return node == 0U; },
+            [&](unsigned int node) { return first.input(node).step_count; },
+            [&](unsigned int node) { return first.input(node).normal_weights; },
+            [&](unsigned int node) -> typename Dynamics::State& { return states[node]; }
+        );
+        const auto a = reconstruct<true, true>(first, states);
+        const auto b = reconstruct<true, true>(second, states);
+        return {{a.price, a.sensitivity, b.sensitivity}};
+    }
+
     template<bool IncludeCentral, bool IncludePayoff>
     __device__ __forceinline__ static PathResult evaluate_path(
         const PreparedRow& row,
@@ -141,28 +194,7 @@ struct FirstTerminalSensitivityPolicy {
                 return states[node - first_node];
             }
         );
-        PathResult result{};
-        if constexpr (IncludePayoff) {
-            result.price = finalize<IncludeCentral>(row, states, 0U);
-        }
-        if (row.stencil->kind == pg::StencilKind::centered) {
-            result.sensitivity = NodePolicy::centered_first(
-                row.metadata[1U],
-                row.metadata[2U],
-                terminal_value<IncludeCentral>(row, states, 1U),
-                terminal_value<IncludeCentral>(row, states, 2U),
-                row.stencil->represented_width
-            );
-        } else if constexpr (IncludePayoff) {
-            pg::SensitivityValues<3U> values{};
-            values[0U] = result.price;
-            values[1U] = finalize<IncludeCentral>(row, states, 1U);
-            values[2U] = finalize<IncludeCentral>(row, states, 2U);
-            result.sensitivity = pg::reconstruct_sensitivity<
-                pg::SensitivityOrders::first
-            >(*row.stencil, values).first;
-        }
-        return result;
+        return reconstruct<IncludeCentral, IncludePayoff>(row, states);
     }
 };
 
@@ -181,7 +213,8 @@ void launch_device_prepared_terminal_first_sensitivities(
     pg::Outputs outputs,
     DevicePreparedStencilOutputs<3U> stencil_outputs,
     const char* kernel_name,
-    const char* variant
+    const char* variant,
+    CarryPair pair
 ) {
     using Policy = detail::FirstTerminalSensitivityPolicy<
         Dynamics, ProductPolicy, Preparation
@@ -193,7 +226,7 @@ void launch_device_prepared_terminal_first_sensitivities(
         outputs,
         stencil_outputs,
         kernel_name,
-        variant
+        variant, {}, pair
     );
 }
 

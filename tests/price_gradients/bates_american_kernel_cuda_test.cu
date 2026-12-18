@@ -304,8 +304,10 @@ void run() {
         },
     };
     const std::vector<product::AmericanOptionParameters> products{
-        {1.00f, 63U, 7U},
-        {.95f, 35U, 7U},
+        // The price-delta reference must resolve the same spot-relative
+        // strikes as the gradient plan, including when spot differs from one.
+        {1.00f, 63U, 7U, true},
+        {.95f, 35U, 7U, true},
     };
     const pg::TimeConfiguration time{1.0f / 504.0f, 2U};
     const pg::Sensitivity spot{"model.spot", {.005f}};

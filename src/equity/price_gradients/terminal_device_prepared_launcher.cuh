@@ -213,7 +213,8 @@ void launch_terminal_first_sensitivities(
         outputs,
         stencil_outputs,
         kernel_name,
-        variant
+        variant,
+        mcpg::select_carry_pair(host)
     );
 }
 

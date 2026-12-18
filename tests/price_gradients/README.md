@@ -21,6 +21,7 @@ Checks that sensitivity plans, bumped valuations and published derivatives agree
 
 ### Early exercise
 
+- [carry_replay_cuda_test.cu](carry_replay_cuda_test.cu) — Check rate and dividend bumps at each frozen exercise date, including a short first interval.
 - [american_cuda_test.cu](american_cuda_test.cu) — Check central prices and spot deltas when replaying Heston American exercise decisions.
 - [bates_american_kernel_cuda_test.cu](bates_american_kernel_cuda_test.cu) — Bates American sensitivities: frozen-policy replay and jump-event coupling.
 - [bermudan_swaption_cuda_test.cu](bermudan_swaption_cuda_test.cu) — Frozen-policy Bermudan sensitivities across fixed-income pricing paths.
@@ -37,6 +38,7 @@ Checks that sensitivity plans, bumped valuations and published derivatives agree
 
 ### Rough volatility
 
+- [log_bergomi_estimators_cuda_test.cu](log_bergomi_estimators_cuda_test.cu) — Carry at each observation, conditional Black–Scholes limit and weighted forward.
 - [rough_gaussian_node_graph_cuda_test.cu](rough_gaussian_node_graph_cuda_test.cu) — Gaussian rough FFT graph: shared spectra, CRN and central pricing parity.
 - [rough_gaussian_path_node_graph_cuda_test.cu](rough_gaussian_path_node_graph_cuda_test.cu) — Gaussian rough Asian graph: cached FFT, path payoff, CRN and price parity.
 - [rough_lift_node_graph_cuda_test.cu](rough_lift_node_graph_cuda_test.cu) — RH and QRH graph: CRN, Cartesian reuse, first/diagonal orders and price parity.

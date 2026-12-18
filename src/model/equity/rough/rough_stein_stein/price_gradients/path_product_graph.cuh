@@ -1,6 +1,9 @@
 // Path sensitivity graph composition for rough_stein_stein products.
 #pragma once
 
+#include "volterra/price_gradients/gaussian_carry_path.cuh"
+#include <type_traits>
+
 #include "volterra/price_gradients/gaussian_path_product_graph.cuh"
 #include "model/equity/rough/rough_stein_stein/price_gradients/terminal_product_graph.cuh"
 
@@ -32,7 +35,10 @@ template<
     std::size_t MaximumSensitivities = 16U>
 using PathProductNodeGraph = vpg::GaussianPathProductNodeGraph<
     price_gradients::DevicePreparation,
-    PathPolicy,
+    std::conditional_t<
+        Orders == pg::SensitivityOrders::first,
+        vpg::GaussianCarryPath<PathPolicy>, PathPolicy
+    >,
     ProductPreparation,
     ProductPolicy,
     HybridSchedule,

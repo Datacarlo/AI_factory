@@ -16,6 +16,7 @@ namespace ai_factory::workbench::product::gap_option::price_gradients {
 namespace pg = ::ai_factory::workbench::price_gradients;
 
 struct DevicePreparation {
+    static constexpr bool kTerminalSpotOnly = true;
     using Product = GapOptionParameters;
     static constexpr std::array parameter_names{
         std::string_view{"product.trigger_strike"},

@@ -2,7 +2,7 @@
 #pragma once
 
 #include "product/european_option/price_gradients/gaussian_node_graph.cuh"
-#include "model/equity/rough/log_modulated_rough_bergomi/dynamics_impl.cuh"
+#include "model/equity/rough/log_modulated_rough_bergomi/price_gradients/gradient_path.cuh"
 #include "model/equity/rough/log_modulated_rough_bergomi/price_gradients/device_preparation.cuh"
 
 namespace ai_factory::workbench::model::equity::log_modulated_rough_bergomi {
@@ -36,7 +36,7 @@ template<
 using EuropeanOptionNodeGraph =
     eopg::GaussianEuropeanOptionNodeGraph<
         price_gradients::DevicePreparation,
-        PathPolicy, Side, Orders, MaximumSensitivities
+        price_gradients::GradientPath, Side, Orders, MaximumSensitivities
     >;
 
 }  // namespace ai_factory::workbench::model::equity::log_modulated_rough_bergomi

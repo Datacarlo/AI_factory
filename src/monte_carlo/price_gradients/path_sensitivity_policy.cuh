@@ -193,6 +193,43 @@ struct PreparedPathSensitivityRow
     using Nodes = pg::SensitivityNodes<Scenario, NodeCapacity>;
     static constexpr std::size_t kNodeCapacity = NodeCapacity;
     static constexpr bool kVariableTerminal = VariableTerminal;
+    static constexpr bool kSeparateCarry = NodeCapacity == 3U
+        && !Traits::kExactTransition && requires {
+            requires (Dynamics::kSeparatePathCarry == true);
+            requires (Preparation::ModelAdapter::kMultiplicativeSpot == true);
+        };
+
+    __device__ __forceinline__ float observation_years(unsigned int index) const {
+        const auto& grid = [&]() -> const auto& {
+            if constexpr (VariableTerminal) return this->schedule.central;
+            else return this->schedule;
+        }();
+        if constexpr (Traits::kKind == PathScheduleKind::calendar) {
+            float years = 0.0f;
+            for (unsigned int i = 0U; i <= index; ++i) years += grid.interval_years[i];
+            return years;
+        }
+        return static_cast<float>(index + 1U) * grid.interval_years[0U];
+    }
+
+    // Only the observed spot changes. Product state and discounting belong to
+    // the bumped contract, including payments before the terminal date.
+    __device__ __forceinline__ auto metadata_at(unsigned int node, float years) const {
+        auto result = metadata[node];
+        if constexpr (kSeparateCarry) {
+            if (node != 0U && input(node).reuse_central) {
+                const auto& base = input(0U).model;
+                const auto& bump = input(node).model;
+                const float shift = (bump.risk_free_rate - base.risk_free_rate)
+                                  - (bump.dividend_yield - base.dividend_yield);
+                if (shift != 0.0f) {
+                    result.log_spot_shift = shift * years;
+                    result.spot_scale = expf(result.log_spot_shift);
+                }
+            }
+        }
+        return result;
+    }
 
     typename Dynamics::Prepared
         dynamics[Traits::kIntervalCapacity][NodeCapacity];
@@ -289,38 +326,52 @@ __device__ __forceinline__ auto prepare_path_sensitivity_row(
     return row;
 }
 
-template<bool IncludeCentral, typename Row>
+template<bool IncludeCentral, bool ShareCarry = false, typename Row>
 __device__ __forceinline__ auto evaluate_path_nodes(
     const Row& row,
     philox::PhiloxKey key,
-    std::size_t path
-) -> pg::SensitivityValues<Row::kNodeCapacity> {
+    std::size_t path,
+    const Row* second = nullptr
+) -> pg::SensitivityValues<ShareCarry ? 5U : Row::kNodeCapacity> {
     using Dynamics = typename Row::CoupledDynamics;
     using NodePolicy = typename Row::NodePolicy;
     using Traits = typename Row::Traits;
     constexpr std::size_t NodeCapacity = Row::kNodeCapacity;
     constexpr unsigned int first_node = IncludeCentral ? 0U : 1U;
 
+    // A shared path has one simulated state and five independent observers
+    // (central, first pair of bumps, second pair of bumps).
+    static_assert(!ShareCarry || (IncludeCentral && NodeCapacity == 3U));
+    constexpr unsigned int observers = ShareCarry ? 5U : NodeCapacity;
+    const unsigned int count = ShareCarry ? observers : row.node_count;
+    const auto source = [&](unsigned int node) -> const Row& {
+        return ShareCarry && node >= 3U ? *second : row;
+    };
+    const auto slot = [](unsigned int node) {
+        return ShareCarry && node >= 3U ? node - 2U : node;
+    };
+    const auto state_index = [&](unsigned int node) {
+        return ShareCarry || row.input(node).reuse_central ? 0U : node;
+    };
     typename Dynamics::State states[NodeCapacity]{};
-    typename NodePolicy::Handler handlers[NodeCapacity]{};
-    bool active[NodeCapacity]{};
+    typename NodePolicy::Handler handlers[observers]{};
+    bool active[observers]{};
     #pragma unroll
-    for (unsigned int node = first_node; node < NodeCapacity; ++node) {
-        if (node >= row.node_count) continue;
-        if (node == 0U || !row.input(node).reuse_central) {
+    for (unsigned int node = first_node; node < observers; ++node) {
+        if (node >= count) continue;
+        if (node == 0U || (!ShareCarry && !row.input(node).reuse_central)) {
             states[node] = Dynamics::initial(row.dynamics[0U][node]);
         }
-        handlers[node] = NodePolicy::make_handler(row.metadata[node]);
-        const unsigned int state_node = row.input(node).reuse_central
-            ? 0U : node;
+        handlers[node] = NodePolicy::make_handler(source(node).metadata[slot(node)]);
+        const unsigned int state_node = state_index(node);
         active[node] = handlers[node].on_initial_value(
-            NodePolicy::coordinate(row.metadata[node], states[state_node])
+            NodePolicy::coordinate(source(node).metadata[slot(node)], states[state_node])
         );
     }
 
     const auto simulates = [&](unsigned int node) {
         return (IncludeCentral || node != 0U)
-            && (node == 0U || !row.input(node).reuse_central);
+            && (node == 0U || (!ShareCarry && !row.input(node).reuse_central));
     };
     typename Dynamics::RandomContext random(key, path);
     const auto transition = [&](unsigned int interval) {
@@ -389,15 +440,18 @@ __device__ __forceinline__ auto evaluate_path_nodes(
     const auto observe = [&](std::uint32_t observation) {
         #pragma unroll
         for (unsigned int node = first_node;
-             node < NodeCapacity;
+             node < observers;
              ++node) {
-            if (node >= row.node_count || !active[node]) continue;
-            const unsigned int state_node = row.input(node).reuse_central
-                ? 0U : node;
+            if (node >= count || !active[node]) continue;
+            if constexpr (Row::kVariableTerminal && Traits::kKind == PathScheduleKind::dense) {
+                if (observation >= source(node).input(slot(node)).step_count) continue;
+            }
+            const unsigned int state_node = state_index(node);
             active[node] = handlers[node].on_observation(
                 observation,
                 NodePolicy::coordinate(
-                    row.metadata[node], states[state_node]
+                    source(node).metadata_at(slot(node), row.observation_years(observation)),
+                    states[state_node]
                 )
             );
         }
@@ -409,21 +463,7 @@ __device__ __forceinline__ auto evaluate_path_nodes(
              observation < row.maximum_terminal_transitions;
              ++observation) {
             dense_transition(observation);
-            #pragma unroll
-            for (unsigned int node = first_node;
-                 node < NodeCapacity;
-                 ++node) {
-                if (node >= row.node_count || !active[node]
-                    || observation >= row.input(node).step_count) continue;
-                const unsigned int state_node = row.input(node).reuse_central
-                    ? 0U : node;
-                active[node] = handlers[node].on_observation(
-                    observation,
-                    NodePolicy::coordinate(
-                        row.metadata[node], states[state_node]
-                    )
-                );
-            }
+            observe(observation);
         }
     } else if constexpr (!Row::kVariableTerminal) {
         if constexpr (Traits::kKind == PathScheduleKind::dense) {
@@ -560,14 +600,13 @@ __device__ __forceinline__ auto evaluate_path_nodes(
         observe(row.schedule.prefix_observation_count);
     }
 
-    pg::SensitivityValues<NodeCapacity> values{};
+    pg::SensitivityValues<observers> values{};
     #pragma unroll
-    for (unsigned int node = first_node; node < NodeCapacity; ++node) {
-        if (node >= row.node_count) continue;
-        const unsigned int state_node = row.input(node).reuse_central
-            ? 0U : node;
+    for (unsigned int node = first_node; node < observers; ++node) {
+        if (node >= count) continue;
+        const unsigned int state_node = state_index(node);
         values[node] = NodePolicy::finalize(
-            row.metadata[node],
+            source(node).metadata_at(slot(node), source(node).input(slot(node)).maturity_years),
             states[state_node],
             handlers[node]
         );
@@ -657,6 +696,25 @@ struct FirstPathSensitivityPolicy {
         VariableTerminal
     >;
 
+    // A drift bump must not be rounded away inside each FP32 step.
+    // Reuse the central innovations and state, even in a gradient-only block.
+    __device__ static void prepare_carry(pg::SensitivityTask<Scenario, kNodeCapacity>& task)
+    requires (PreparedRow::kSeparateCarry) {
+        const auto& base = task.nodes[0U].model;
+        const auto count = pg::active_node_count(task.stencil);
+        for (unsigned int node = 1U; node < count; ++node) {
+            auto& row = task.nodes[node];
+            if (row.model.risk_free_rate != base.risk_free_rate
+                || row.model.dividend_yield != base.dividend_yield) {
+                row.reuse_central = true;
+                if (task.central_requirement == pg::CentralRequirement::none) {
+                    task.central_requirement = pg::CentralRequirement::state;
+                }
+                row.central_requirement = task.central_requirement;
+            }
+        }
+    }
+
     __device__ __forceinline__ static PreparedRow prepare(
         const Nodes* nodes,
         const Stencil* stencil,
@@ -671,6 +729,22 @@ struct FirstPathSensitivityPolicy {
             Schedule,
             VariableTerminal
         >(nodes, stencil, time);
+    }
+
+    static constexpr bool kShareCarry = PreparedRow::kSeparateCarry;
+
+    __device__ __forceinline__ static pg::SensitivityValues<3U> evaluate_carry(
+        const PreparedRow& first, const PreparedRow& second,
+        philox::PhiloxKey key, std::size_t path
+    ) {
+        const auto v = evaluate_path_nodes<true, true>(first, key, path, &second);
+        const pg::SensitivityValues<3U> a{{v[0], v[1], v[2]}};
+        const pg::SensitivityValues<3U> b{{v[0], v[3], v[4]}};
+        return {{
+            v[0],
+            pg::reconstruct_first_sensitivity(*first.stencil, a),
+            pg::reconstruct_first_sensitivity(*second.stencil, b)
+        }};
     }
 
     struct PathResult {

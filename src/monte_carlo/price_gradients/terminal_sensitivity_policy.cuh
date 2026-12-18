@@ -30,12 +30,35 @@ struct TerminalSpotObservation {
     }
 };
 
+// Keep the pre-exponential value until the strike comparison. A rounded
+// float spot can equal the strike on a large fraction of short VG paths.
+struct TerminalLogSpotObservation {
+    struct State {
+        float unscaled_log_spot;
+        float scale;
+    };
+
+    __device__ __forceinline__ static float spot(const State& state) {
+        return expf(state.unscaled_log_spot) * state.scale;
+    }
+
+    __device__ __forceinline__ static float log_spot(const State& state) {
+        return state.unscaled_log_spot + logf(state.scale);
+    }
+};
+
 template<typename Dynamics, typename ProductPolicy, typename Preparation>
 struct TerminalNodePolicy {
     using Scenario = typename Preparation::Scenario;
     using PreparedDynamics = typename Dynamics::Prepared;
     using PreparedProduct = typename ProductPolicy::PreparedProduct;
-    using Observation = TerminalSpotObservation;
+    static constexpr bool preserve_log = requires {
+        typename Dynamics::PreserveTerminalLogSpot;
+        typename ProductPolicy::UseLogTrigger;
+    };
+    using Observation = std::conditional_t<
+        preserve_log, TerminalLogSpotObservation, TerminalSpotObservation
+    >;
     using NodeValue = float;
 
     struct Metadata {
@@ -82,6 +105,7 @@ struct TerminalNodePolicy {
     __device__ __forceinline__ static NodeValue observe(
         const typename Dynamics::State& state
     ) {
+        if constexpr (preserve_log) return state.log_spot;
         return Dynamics::spot(state);
     }
 

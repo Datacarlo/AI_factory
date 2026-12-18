@@ -52,7 +52,9 @@ void launch_path_first_sensitivities(
             outputs,
             stencil_outputs,
             kernel_name,
-            variant
+            variant,
+            {},
+            mcpg::select_carry_pair(host)
         );
     };
     // Some historical calendar streams simulate the last interval separately.

@@ -73,7 +73,12 @@ struct SampleDevicePreparer {
         for (std::size_t row = 0U; row < FactorCount; ++row) {
             for (std::size_t column = 0U; column < FactorCount; ++column) {
                 result.ode_half_step[row * FactorCount + column] =
+#if defined(AI_FACTORY_STABLE_MARTINGALE)
+                    static_cast<float>(exponential[row * dimension + column]
+                                       - (row == column ? 1.0 : 0.0));
+#else
                     static_cast<float>(exponential[row * dimension + column]);
+#endif
             }
             result.ode_half_shift[row] = static_cast<float>(
                 exponential[row * dimension + FactorCount]

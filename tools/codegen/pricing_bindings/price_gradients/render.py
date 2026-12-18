@@ -1228,6 +1228,28 @@ def render_recipes(
             or spec.product == "american_option" or variant.side is not None
             else None
         )
+        estimator_header = ""
+        dataset_graph = "Graph"
+        estimator = None
+        if spec.model == "log_modulated_rough_bergomi":
+            if spec.product in {
+                "european_option", "digital_option", "asset_or_nothing_option",
+                "gap_option", "straddle",
+            }:
+                estimator = "conditional_terminal"
+                dataset_graph = "binding::price_gradients::ConditionalGraph<Graph>"
+            elif spec.product in {"forward_start_option", "lookback_option"} or (
+                option_side == "call" and spec.product in {
+                    "asian_option", "geometric_asian_option", "up_and_in_option",
+                }
+            ):
+                estimator = "defensive_sampling"
+                dataset_graph = "binding::price_gradients::DefensiveGraph<Graph>"
+            if estimator:
+                estimator_header = (
+                    f'#include "model/equity/rough/{spec.model}/'
+                    f'price_gradients/{estimator}.cuh"\n'
+                )
         product_loader_expression = ""
         if spec.asset_class == "equity" and spec.product != "american_option":
             product_loader_expression = (
@@ -1391,6 +1413,8 @@ def render_recipes(
                 "offline::cuda_tuning::kProductionPathsPerPrice"
                 if stochastic else "0U"
             ),
+            "rough_estimator_include": estimator_header,
+            "rough_dataset_graph": dataset_graph,
             "rough_rows_per_launch": "1U" if spec.engine == "equity_volterra_fft" else "0U",
             "rough_construction_label": "aligned " if spec.construction == "aligned" else "",
             "rough_product_type": "".join(
@@ -1506,6 +1530,21 @@ def render_recipes(
             metadata["sensitivity_strategy"] = "node_graph"
         elif spec.asset_class == "equity" and stochastic:
             metadata["sensitivity_strategy"] = "mono"
+        if spec.model == "log_modulated_rough_bergomi":
+            metadata["numerical_method"] = {
+                "estimator": estimator or "direct",
+                "carry": "Apply the deterministic carry at each observation. Discount at the scenario rate.",
+            }
+            if estimator == "conditional_terminal":
+                metadata["numerical_method"]["conditioning"] = (
+                    "Integrate the independent Gaussian component of terminal log spot."
+                )
+            elif estimator == "defensive_sampling":
+                metadata["numerical_method"]["proposal"] = (
+                    "Equal mixture of original and shifted orthogonal normals. "
+                    "One Philox choice per path shared across bumps. "
+                    "Weight each scenario before differencing."
+                )
         if spec.exercise_replay is not None:
             metadata["numerical_method"] = early_exercise_numerical_method(spec)
             metadata["exercise_replay"] = spec.exercise_replay

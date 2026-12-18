@@ -38,7 +38,12 @@ __device__ __forceinline__ typename Dynamics::State simulate_observed_path(
 ) {
     using Schedule = typename Row::Schedule;
     using Kernel = typename Row::Kernel;
-    typename Dynamics::State state = Dynamics::initial_state(model);
+    auto state = [&] {
+        if constexpr (requires { Dynamics::initial_state(model, row.key, path); })
+            return Dynamics::initial_state(model, row.key, path);
+        else
+            return Dynamics::initial_state(model);
+    }();
     typename Schedule::Cursor cursor =
         Schedule::make_cursor(row.schedule);
     bool keep_running = Schedule::on_initial_state(

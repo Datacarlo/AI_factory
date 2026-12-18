@@ -1,5 +1,5 @@
 // Generated ${model} ${product} ${rough_construction_label}first-order rough graph recipe.
-#include "model/equity/rough/${model}/product/${product}_price_gradients.cuh"
+${rough_estimator_include}#include "model/equity/rough/${model}/product/${product}_price_gradients.cuh"
 #include "model/equity/rough/${model}/product/${product}.cuh"
 #include "model/equity/rough/${model}/dataset.hpp"
 #include "product/${product}/dataset.hpp"
@@ -31,7 +31,7 @@ int main() {
                 model_rows, product_rows, construction, time, selected,
                 {pg::SensitivityOrders::first});
         };
-        return offline::pricing::price_gradients::execute_rough_graph_dataset<Graph>(
+        return offline::pricing::price_gradients::execute_rough_graph_dataset<${rough_dataset_graph}>(
             recipe,
             {offline::cuda_tuning::PricingFamily::$family,
              "$model", "$product", ""},

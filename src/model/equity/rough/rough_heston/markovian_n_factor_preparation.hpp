@@ -108,7 +108,12 @@ PreparedDynamics<FactorCount> prepare_dynamics(
         for (std::size_t column = 0U; column < FactorCount; ++column) {
             result.ode_half_step[row * FactorCount + column] =
                 static_cast<float>(
+#if defined(AI_FACTORY_STABLE_MARTINGALE)
                     exponential[row * augmented_dimension + column]
+                    - (row == column ? 1.0 : 0.0)
+#else
+                    exponential[row * augmented_dimension + column]
+#endif
                 );
         }
         result.ode_half_shift[row] = static_cast<float>(

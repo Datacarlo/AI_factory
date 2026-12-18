@@ -69,8 +69,15 @@ __device__ __forceinline__ void apply_jump_interval(
     float jump_standard_normal_sum,
     State& state
 ) {
+#if defined(AI_FACTORY_STABLE_MARTINGALE)
+    // Tiny compensators can round away if added to log spot every step.
+    state.jump_carry = prepared_model.jump_compensator;
+    state.jump_steps += step_count;
+    float jump_increment = 0.0f;
+#else
     float jump_increment = -prepared_model.jump_compensator
         * static_cast<float>(step_count);
+#endif
     if (jump_count != 0U) {
         const float count = static_cast<float>(jump_count);
         jump_increment = fmaf(count, prepared_model.jump_log_mean, jump_increment);
@@ -284,13 +291,21 @@ __device__ __forceinline__ void DynamicsPolicy::advance(
 }
 
 __device__ __forceinline__ float DynamicsPolicy::spot(const State& state) {
+#if defined(AI_FACTORY_STABLE_MARTINGALE)
+    return expf(log_spot(state));
+#else
     return expf(state.log_spot);
+#endif
 }
 
 __device__ __forceinline__ float DynamicsPolicy::log_spot(
     const State& state
 ) {
+#if defined(AI_FACTORY_STABLE_MARTINGALE)
+    return state.log_spot - state.jump_carry * state.jump_steps;
+#else
     return state.log_spot;
+#endif
 }
 
 }  // namespace ai_factory::workbench::model::equity::bates

@@ -43,13 +43,13 @@ struct PhoenixCouponMemoryObservationHandler {
 
         const bool maturity = observation + 1U == observation_count;
         if (!maturity && spot >= autocall_barrier) {
-            present_value += discount * (1.0f + coupon);
+            present_value = fmaf(discount, (1.0f + coupon), present_value);
             return false;
         }
         if (maturity) {
             const float capital = spot >= protection_barrier
                 ? 1.0f : spot / reference_spot;
-            present_value += discount * (capital + coupon);
+            present_value = fmaf(discount, (capital + coupon), present_value);
             return false;
         }
         present_value = fmaf(discount, coupon, present_value);

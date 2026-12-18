@@ -412,6 +412,27 @@ struct ScenarioDevicePreparation {
         >& task,
         Parameter parameter
     ) {
+        // With multiplicative spot and carry-independent volatility, the two
+        // bumped terminal spots differ from the central one by exp((dr-dq) T).
+        // Keep the bumped rate on each product for discounting. Reuse the
+        // central trajectory to avoid adding tiny drift changes at every step.
+        if constexpr (Orders == pg::SensitivityOrders::first && requires {
+            requires (ModelPreparation::kSeparateTerminalCarry == true);
+            requires (ProductPreparation::kTerminalSpotOnly == true);
+        }) {
+            static_assert(ModelPreparation::kMultiplicativeSpot);
+            const auto& base = task.nodes[0U].model;
+            const auto node_count = pg::active_node_count(task.stencil);
+            for (std::size_t node = 1U; node < node_count; ++node) {
+                auto& row = task.nodes[node];
+                const float dr = row.model.risk_free_rate - base.risk_free_rate;
+                const float dq = row.model.dividend_yield - base.dividend_yield;
+                if (dr != 0.0f || dq != 0.0f) {
+                    row.spot_scale = ::expf((dr - dq) * row.maturity_years);
+                    row.reuse_central = true;
+                }
+            }
+        }
         if constexpr (pg::requests_second_v<Orders>) {
             task.central_requirement = pg::CentralRequirement::payoff;
         } else {

@@ -104,17 +104,23 @@ struct ScaledRoughPathObserver {
 };
 
 // A bounded group shares one stochastic trajectory while retaining separate
-// payoff handlers. Eight handlers cap per-thread register/local-memory usage.
+// payoff handlers. Only complete, fixed-size groups use a static loop bound.
 template<typename Dynamics, typename ProductPolicy,
-         typename HybridSchedule, std::size_t Capacity = 8U>
+         typename HybridSchedule, std::size_t FixedCount = 0U,
+         bool IndependentLogs = false>
 struct RoughPathPayoffBatch {
-    static constexpr std::size_t kCapacity = Capacity;
+    static constexpr std::size_t kCapacity = FixedCount ? FixedCount : 8U;
     using Product = typename ProductPolicy::PreparedProduct;
     using Metadata = typename RoughPathPayoffNodePolicy<
         Dynamics, ProductPolicy, HybridSchedule
     >::Metadata;
     using Handler = typename ProductPolicy::Handler;
-    struct Slot {
+    static constexpr bool kSharedCarry = requires (typename Dynamics::State s) {
+        s.carry_per_step;
+    };
+    struct Carry { float carry_per_step = 0.0f; };
+    struct NoCarry {};
+    struct Slot : std::conditional_t<kSharedCarry, Carry, NoCarry> {
         Product product{};
         Handler handler{};
         float spot_scale = 1.0f;
@@ -122,16 +128,19 @@ struct RoughPathPayoffBatch {
         float exit_log_spot = 0.0f;
         bool active = true;
     };
-    Slot slots[Capacity]{};
+    static_assert(!IndependentLogs || (FixedCount > 0U && !kSharedCarry));
+    float logs[IndependentLogs ? FixedCount : 1U]{};
+    Slot slots[kCapacity]{};
     std::size_t count = 0U;
     std::size_t active_count = 0U;
 
-    __device__ void add(const Metadata& metadata) {
+    __device__ void add(const Metadata& metadata, float carry_per_step = 0.0f) {
         auto& slot = slots[count++];
         slot.product = metadata.product;
         slot.handler = ProductPolicy::make_handler(slot.product);
         slot.spot_scale = metadata.spot_scale;
         slot.log_scale = metadata.log_scale;
+        if constexpr (kSharedCarry) slot.carry_per_step = carry_per_step;
         slot.active = true;
         ++active_count;
     }
@@ -141,11 +150,23 @@ struct RoughPathPayoffBatch {
         const typename Dynamics::State& state,
         bool initial
     ) {
-        const float log_value = Dynamics::log_spot(state);
-        const float spot_value = Dynamics::spot(state);
-        for (std::size_t i = 0U; i < count; ++i) {
+        const float common_log = Dynamics::log_spot(state);
+        const float common_spot = Dynamics::spot(state);
+        for (std::size_t i = 0U; i < (FixedCount ? FixedCount : count); ++i) {
             auto& slot = slots[i];
             if (!slot.active) continue;
+            float log_value = common_log;
+            float spot_value = common_spot;
+            if constexpr (kSharedCarry) {
+                auto observed = state;
+                observed.carry_per_step = slot.carry_per_step;
+                log_value = Dynamics::log_spot(observed);
+                spot_value = Dynamics::spot(observed);
+            }
+            if constexpr (IndependentLogs) {
+                log_value = logs[i];
+                spot_value = expf(log_value);
+            }
             float coordinate = 0.0f;
             if constexpr (ProductPolicy::kObservationCoordinate
                 == equity::ObservationCoordinate::spot) {
@@ -179,12 +200,19 @@ struct RoughPathPayoffBatch {
         float* values
     ) const {
         static_assert(Dynamics::kNativeLogSpot);
-        for (std::size_t i = 0U; i < count; ++i) {
+        for (std::size_t i = 0U; i < (FixedCount ? FixedCount : count); ++i) {
             const auto& slot = slots[i];
             auto terminal = state;
-            terminal.log_spot = (slot.active
-                ? Dynamics::log_spot(state)
-                : slot.exit_log_spot) + slot.log_scale;
+            if constexpr (kSharedCarry) terminal.carry_per_step = slot.carry_per_step;
+            if (slot.active) {
+                if constexpr (kSharedCarry) terminal.log_spot += slot.log_scale;
+                else if constexpr (IndependentLogs) terminal.log_spot = logs[i] + slot.log_scale;
+                else terminal.log_spot = Dynamics::log_spot(state) + slot.log_scale;
+            } else {
+                // Carry was already applied when this observer stopped.
+                terminal.log_spot = slot.exit_log_spot + slot.log_scale;
+                if constexpr (kSharedCarry) terminal.carry_per_step = 0.0f;
+            }
             values[i] = ProductPolicy::template finalize<Dynamics>(
                 slot.product, terminal, slot.handler
             );
@@ -195,6 +223,7 @@ struct RoughPathPayoffBatch {
 template<typename Dynamics, typename ProductPolicy,
          typename HybridSchedule>
 struct PreparedLiftPathEvaluation {
+    using Schedule = HybridSchedule;
     static constexpr bool kReuseCentralValue = false;
     static constexpr bool kBatchSharedPath = true;
     using NodePolicy = RoughPathPayoffNodePolicy<

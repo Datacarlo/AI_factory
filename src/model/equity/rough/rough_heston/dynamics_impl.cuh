@@ -49,7 +49,12 @@ __device__ __forceinline__ void ode_half_step(
                 value
             );
         }
+#if defined(AI_FACTORY_STABLE_MARTINGALE)
+        // The prepared matrix holds exp(A dt/2) - I in this variant.
+        next[row] = state.variance_factors[row] + value;
+#else
         next[row] = value;
+#endif
     }
     #pragma unroll
     for (std::size_t factor = 0U; factor < FactorCount; ++factor)
@@ -67,8 +72,15 @@ __device__ __forceinline__ void weak_stochastic_variance_step(
     const float z = dynamics.weak_variance_scale;
     const float bz = kWeakB * z;
     const float root = sqrtf(fmaf(3.0f * z, variance, bz * bz));
+#if defined(AI_FACTORY_STABLE_MARTINGALE)
+    // Multiply by the conjugate to preserve the lower node near zero.
+    const float lower = variance * (variance + (2.0f * kWeakB - 3.0f) * z)
+                      / (variance + bz + root);
+    const float first_denominator = lower * root
+#else
     const float first_denominator =
         (variance + bz - root) * root
+#endif
         * (root - (kWeakB - kWeakA) * z);
     const float first_numerator = 0.5f * z * variance * (
         (kWeakA * kWeakB - kWeakA - kWeakB + 1.5f) * z
@@ -87,7 +99,11 @@ __device__ __forceinline__ void weak_stochastic_variance_step(
 
     float increment = kWeakA * z;
     if (uniform < probability_first) {
+#if defined(AI_FACTORY_STABLE_MARTINGALE)
+        increment = lower - variance;
+#else
         increment = bz - root;
+#endif
     } else if (uniform >= probability_first + probability_second) {
         increment = bz + root;
     }
@@ -112,7 +128,7 @@ __device__ __forceinline__ void orthogonal_stock_half_step(
 }
 
 template<std::size_t FactorCount>
-__device__ __forceinline__ void correlated_stock_step(
+__device__ __forceinline__ float correlated_stock_term(
     const PreparedDynamics<FactorCount>& dynamics,
     const float* previous_factors,
     State<FactorCount>& state
@@ -136,8 +152,25 @@ __device__ __forceinline__ void correlated_stock_step(
         dynamics.correlated_weight_scale, weighted_sum, correlated
     );
     correlated += state.variance_factors[0] - previous_factors[0];
-    state.log_spot += dynamics.spot_drift_dt
-        + dynamics.rho_over_volatility * correlated;
+    return correlated;
+}
+
+template<std::size_t FactorCount>
+__device__ __forceinline__ float advance_factors(
+    const PreparedDynamics<FactorCount>& dynamics,
+    float variance_uniform,
+    State<FactorCount>& state
+) {
+    float previous_factors[FactorCount];
+    #pragma unroll
+    for (std::size_t factor = 0U; factor < FactorCount; ++factor)
+        previous_factors[factor] = state.variance_factors[factor];
+    detail::ode_half_step(dynamics, state);
+    detail::weak_stochastic_variance_step(
+        dynamics, variance_uniform, state
+    );
+    detail::ode_half_step(dynamics, state);
+    return correlated_stock_term(dynamics, previous_factors, state);
 }
 
 }  // namespace detail
@@ -171,17 +204,34 @@ __device__ __forceinline__ void DynamicsPolicy<FactorCount>::simulate_one_step(
     );
 
     detail::orthogonal_stock_half_step(dynamics, first_normal, state);
-    float previous_factors[FactorCount];
-    #pragma unroll
-    for (std::size_t factor = 0U; factor < FactorCount; ++factor)
-        previous_factors[factor] = state.variance_factors[factor];
-    detail::ode_half_step(dynamics, state);
-    detail::weak_stochastic_variance_step(
-        dynamics, variance_uniform, state
-    );
-    detail::ode_half_step(dynamics, state);
-    detail::correlated_stock_step(dynamics, previous_factors, state);
+    const float correlated = detail::advance_factors(dynamics, variance_uniform, state);
+    state.log_spot += dynamics.spot_drift_dt
+        + dynamics.rho_over_volatility * correlated;
     detail::orthogonal_stock_half_step(dynamics, second_normal, state);
+}
+
+// Keep each drift inside the split stock step. Applying an exponential
+// shift only at the end would change FP32 rounding and barrier decisions.
+template<std::size_t FactorCount, std::size_t Count>
+__device__ __forceinline__ void step_carry_group(
+    const PreparedDynamics<FactorCount>& dynamics,
+    philox::NormalRandomContext& random, State<FactorCount>& state,
+    const float (&drifts)[Count], float (&logs)[Count]
+) {
+    const float first = philox::next_normal(random.uniforms, random.normals);
+    const float uniform = random.uniforms.next();
+    const float second = philox::next_normal(random.uniforms, random.normals);
+    const float v0 = detail::aggregate_variance(dynamics, state);
+    const float correlated = detail::advance_factors(dynamics, uniform, state);
+    const float v1 = detail::aggregate_variance(dynamics, state);
+    #pragma unroll
+    for (std::size_t i = 0U; i < Count; ++i) {
+        float x = fmaf(sqrtf(v0 * dynamics.orthogonal_variance_scale), first,
+                       fmaf(-dynamics.orthogonal_drift_scale, v0, logs[i]));
+        x += fmaf(dynamics.rho_over_volatility, correlated, drifts[i]);
+        logs[i] = fmaf(sqrtf(v1 * dynamics.orthogonal_variance_scale), second,
+                       fmaf(-dynamics.orthogonal_drift_scale, v1, x));
+    }
 }
 
 template<std::size_t FactorCount>

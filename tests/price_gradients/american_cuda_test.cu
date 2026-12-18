@@ -249,8 +249,8 @@ void run() {
         );
     };
 
-    // The selected plan resolves strike ratios against each central spot.
-    // The legacy price-delta launcher expects those absolute contracts.
+    // The plan keeps the original strike ratios. Both launchers resolve
+    // each quote against the central spot when they prepare a pricing row.
     const auto reference = prepare({{spot}});
     DeviceArray<heston::ModelParameters> device_models(reference.models);
     DeviceArray<product::AmericanOptionParameters> device_products(
@@ -610,8 +610,8 @@ void run() {
         }
 
         if constexpr (Side == OptionSide::put) {
-            require(selected_spot.prices[1]
-                    == reference.products[1].strike - models[1].spot,
+            const float strike = products[1].strike * models[1].spot;
+            require(selected_spot.prices[1] == strike - models[1].spot,
                     "American put fixture must exercise initially.");
             require(selected_spot.price_errors[1] == 0.0f
                     && selected_spot.gradient_errors[1] == 0.0f,

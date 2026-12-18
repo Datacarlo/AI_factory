@@ -15,6 +15,11 @@ namespace ai_factory::workbench::model::equity::heston {
 struct State {
     float log_spot;
     float variance;
+#if defined(AI_FACTORY_STABLE_MARTINGALE)
+    // Only Bates uses these fields. Pay the deterministic compensator at observation.
+    float jump_carry = 0.0f;
+    unsigned jump_steps = 0U;
+#endif
 };
 
 // Coefficients prepared once per result row and reused by every path.

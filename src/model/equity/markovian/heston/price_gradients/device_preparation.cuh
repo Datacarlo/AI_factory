@@ -15,6 +15,7 @@ namespace ai_factory::workbench::model::equity::heston::price_gradients {
 struct DevicePreparation {
     using Model = ModelParameters;
     static constexpr bool kMultiplicativeSpot = true;
+    static constexpr bool kSeparateTerminalCarry = true;
     static constexpr bool kSupportsMaturitySensitivity = true;
     static constexpr bool kSupportsMaturityDiagonal = true;
     static constexpr std::array parameter_names{

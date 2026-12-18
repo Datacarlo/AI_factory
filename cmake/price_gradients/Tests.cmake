@@ -124,6 +124,9 @@ add_cuda_workbench_test(price_gradients_exact_transition_american_cuda
 add_cuda_workbench_test(price_gradients_fixed_step_american_cuda
     tests/price_gradients/fixed_step_american_cuda_test.cu
     "price_gradients;parity;american_option;longstaff_schwartz;fixed_step" 240)
+add_cuda_workbench_test(price_gradients_carry_replay_cuda
+    tests/price_gradients/carry_replay_cuda_test.cu
+    "price_gradients;american_option;longstaff_schwartz;heston;bates" 30)
 add_cuda_workbench_test(price_gradients_cir_european_swaption_cuda
     tests/price_gradients/cir_european_swaption_kernel_cuda_test.cu
     "price_gradients;fixed_income;cir;jamshidian" 120)

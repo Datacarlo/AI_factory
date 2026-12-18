@@ -1,6 +1,7 @@
 // Reuse common sensitivity stencils while mapping lift nodes to cached dynamics.
 #pragma once
 
+#include "monte_carlo/price_gradients/carry_pair.hpp"
 #include "monte_carlo/price_gradients/node_graph/row_preparation.cuh"
 #include "pricing_rows/result_index.cuh"
 #include "price_gradients/device_prepared_plan.hpp"
@@ -26,6 +27,9 @@ struct PreparedLiftGraphRow {
     pg::SensitivityStencil<4U> stencils[MaximumSensitivities]{};
     mcpg::SensitivityNodeIndices<4U>
         node_indices[MaximumSensitivities]{};
+    // Central node followed by the two actual stencils. Zero in slot 1
+    // disables grouping for a missing sensitivity or a higher-order graph.
+    std::uint16_t carry_nodes[5]{};
     std::uint16_t node_count = 0U;
     std::uint32_t maximum_steps = 0U;
 };
@@ -88,6 +92,17 @@ PreparedLiftGraphRow<
             + std::to_string(error_sensitivity)
             + " (error " + std::to_string(error) + ")."
         );
+    }
+    if constexpr (Orders == pg::SensitivityOrders::first) {
+        const auto pair = mcpg::select_carry_pair(host);
+        if (pair.selected()) {
+            const auto& a = result.node_indices[pair.first];
+            const auto& b = result.node_indices[pair.second];
+            result.carry_nodes[1] = a[1];
+            result.carry_nodes[2] = a[2];
+            result.carry_nodes[3] = b[1];
+            result.carry_nodes[4] = b[2];
+        }
     }
     return result;
 }

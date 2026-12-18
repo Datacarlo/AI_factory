@@ -32,7 +32,7 @@ template<
     std::size_t MaximumSensitivities = 16U>
 using PathProductNodeGraph = vpg::GaussianPathProductNodeGraph<
     price_gradients::DevicePreparation,
-    PathPolicy,
+    price_gradients::GradientPath,
     ProductPreparation,
     ProductPolicy,
     HybridSchedule,
