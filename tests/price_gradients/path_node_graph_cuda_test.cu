@@ -86,6 +86,16 @@ void check_heston_asian(std::size_t paths) {
         1.0f, 0.02f, 0.01f, 0.04f, 1.5f, 0.04f, 0.30f, -0.7f
     }};
     const std::vector<product::AsianOptionParameters> products{{1.0f, 8U}};
+    price_gradient_test::check_carry_pair(
+        {pg::PricingMethod::monte_carlo, 0U, 1U, paths, 128U, 3U, 4101U},
+        [&](const pg::PriceGradientConfiguration& selected) {
+            return heston::prepare_heston_asian_option_price_gradients(
+                models, products, PriceConstruction::Aligned,
+                {1.0f / 504.0f, 2U}, selected
+            );
+        },
+        heston::launch_heston_asian_option_price_gradients_cuda<OptionSide::call>
+    );
     const pg::PriceGradientConfiguration selection{{
         {"model.spot", {.005f, pg::BumpScale::relative}},
         {"model.initial_variance", {.001f, pg::BumpScale::absolute}},

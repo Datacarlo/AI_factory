@@ -13,6 +13,7 @@
 namespace ai_factory::workbench::product::digital_option::price_gradients {
 
 struct DevicePreparation {
+    static constexpr bool kTerminalSpotOnly = true;
     using Product = DigitalOptionParameters;
     static constexpr std::array parameter_names{
         std::string_view{"product.strike"},

@@ -154,9 +154,11 @@ cuda::MonteCarloRun execute_cross_asset_prices(
         max_steps, "rough path capacity overflow");
     const unsigned path_threads=geometry.threads_per_block;
     const unsigned paths_per_team=geometry.paths_per_team ? geometry.paths_per_team : TeamSize;
-    const auto launch_rows=rough_count>0U ? geometry.rough_rows_per_launch : 1U;
-    if (!launch_rows || launch_rows>65535U || geometry.streams>64U || paths_per_team>1024U)
+    const auto requested_rows=rough_count>0U ? geometry.rough_rows_per_launch : 1U;
+    if (!requested_rows || requested_rows>65535U || geometry.streams>64U || paths_per_team>1024U)
         throw std::invalid_argument("invalid cross-asset rough row geometry");
+    // A short pilot need not allocate the full production volatility workspace.
+    const auto launch_rows = std::min(requested_rows, result_count);
     const std::size_t paths_per_block=(path_threads/TeamSize)*static_cast<std::size_t>(paths_per_team);
     const auto chunk_blocks=(chunk+paths_per_block-1U)/paths_per_block;
     const auto max_partials=(paths_per_price/chunk)*chunk_blocks
@@ -167,10 +169,13 @@ cuda::MonteCarloRun execute_cross_asset_prices(
         volterra::checked_hybrid_fft_sum(volterra::checked_hybrid_fft_product(volatility_values,sizeof(float),"rough row memory overflow"),
             volterra::checked_hybrid_fft_product(max_partials,sizeof(reductions::MomentSums),"rough moments overflow"),"rough row memory overflow"),
         "rough row memory overflow");
-    const auto rough_batch_size=rough_count>0U
+    const auto requested_streams=rough_count>0U
         ? (geometry.streams ? geometry.streams : choose_rough_price_batch_size(result_count,
             std::min<std::size_t>(geometry.results_per_launch,4U),
             volterra::checked_hybrid_fft_product(launch_rows,bytes_per_row,"rough launch memory overflow"))) : 1U;
+    const auto rough_batch_size = std::min<std::size_t>(
+        requested_streams, 1U + (result_count - 1U) / launch_rows
+    );
     const auto slot_count=rough_batch_size*launch_rows;
     std::size_t free_bytes=0U,total_bytes=0U;
     check_cuda(cudaMemGetInfo(&free_bytes,&total_bytes),"cross-asset workspace budget");

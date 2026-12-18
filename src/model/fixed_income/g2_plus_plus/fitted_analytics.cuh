@@ -195,7 +195,7 @@ struct AnalyticsProvider {
                 bond_maturity_years - option_expiry_years
             );
         return ::ai_factory::workbench::fixed_income::
-            discounted_lognormal_bond_option_price(
+            g2_bond_option_price(
                 context.discount,
                 underlying_log_bond,
                 total_volatility,

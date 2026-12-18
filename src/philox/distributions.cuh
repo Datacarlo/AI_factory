@@ -198,13 +198,16 @@ __device__ __forceinline__ float marsaglia_tsang_gamma(
     float shape,
     float scale
 ) {
+    // For a stencil crossing shape 1, use the same exact augmented
+    // construction for the base and every bump, even above 1.
+#if !defined(AI_FACTORY_COMMON_GAMMA)
     if (shape >= 1.0f) {
         return scale * detail::marsaglia_tsang_gamma_shape_at_least_one(
             uniforms, normal_cache, shape
         );
     }
 
-    // Boost a sub-unit shape, then apply the exact power transformation.
+#endif
     const float boost_uniform = uniforms.next();
     const float boosted_gamma =
         detail::marsaglia_tsang_gamma_shape_at_least_one(

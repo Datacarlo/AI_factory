@@ -75,6 +75,9 @@ __device__ __forceinline__ TransitionInnovations draw_transition_innovations(
 );
 
 struct DynamicsPolicy {
+#if defined(AI_FACTORY_VG_LOG_TRIGGER)
+    using PreserveTerminalLogSpot = void;
+#endif
     using Parameters = ModelParameters;
     using PreparedDynamics = variance_gamma::PreparedDynamics;
     using PreparedModel = variance_gamma::PreparedModel;

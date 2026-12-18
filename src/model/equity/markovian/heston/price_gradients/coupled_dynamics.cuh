@@ -4,6 +4,7 @@
 
 namespace ai_factory::workbench::model::equity::heston::price_gradients {
 struct CoupledDynamics {
+    static constexpr bool kSeparatePathCarry = true;
     using ModelParameters = heston::ModelParameters;
     using State = heston::State;
     using Prepared = heston::PreparedModel;

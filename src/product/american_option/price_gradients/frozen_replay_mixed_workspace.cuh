@@ -35,6 +35,7 @@ struct FrozenExerciseMixedWorkspace {
     PreparedDynamics* prepared_dynamics = nullptr;
     std::size_t prepared_dynamics_capacity = 0U;
     float* spot_scales = nullptr;
+    float* carry_shifts = nullptr;
     float* strikes = nullptr;
     float* initial_spots = nullptr;
     float* initial_discounts = nullptr;
@@ -59,6 +60,7 @@ struct FrozenExerciseMixedWorkspaceLayout {
     FrozenExerciseMixedWorkspaceRequirements capacities{};
     std::size_t prepared_dynamics_offset = 0U;
     std::size_t spot_scales_offset = 0U;
+    std::size_t carry_shifts_offset = 0U;
     std::size_t strikes_offset = 0U;
     std::size_t initial_spots_offset = 0U;
     std::size_t initial_discounts_offset = 0U;
@@ -117,6 +119,12 @@ FrozenExerciseMixedWorkspaceLayout frozen_exercise_mixed_workspace_layout(
         mcpg::workspace_detail::append_workspace_array<float>(
             offset, layout.capacities.node_data
         );
+    if constexpr (Replay::kSeparateCarry) {
+        layout.carry_shifts_offset =
+            mcpg::workspace_detail::append_workspace_array<float>(
+                offset, layout.capacities.node_data
+            );
+    }
     layout.strikes_offset =
         mcpg::workspace_detail::append_workspace_array<float>(
             offset, layout.capacities.node_data
@@ -167,6 +175,9 @@ FrozenExerciseMixedWorkspace<Replay> make_frozen_exercise_mixed_workspace(
         ),
         layout.capacities.prepared_dynamics,
         reinterpret_cast<float*>(base + layout.spot_scales_offset),
+        Replay::kSeparateCarry
+            ? reinterpret_cast<float*>(base + layout.carry_shifts_offset)
+            : nullptr,
         reinterpret_cast<float*>(base + layout.strikes_offset),
         reinterpret_cast<float*>(base + layout.initial_spots_offset),
         reinterpret_cast<float*>(base + layout.initial_discounts_offset),
@@ -212,6 +223,14 @@ void validate_frozen_exercise_mixed_workspace(
         required.node_data,
         "American mixed replay node data"
     );
+    if constexpr (Replay::kSeparateCarry) {
+        validate(
+            workspace.carry_shifts,
+            workspace.node_data_capacity,
+            required.node_data,
+            "American mixed replay carry shifts"
+        );
+    }
     validate(
         workspace.strikes,
         workspace.node_data_capacity,

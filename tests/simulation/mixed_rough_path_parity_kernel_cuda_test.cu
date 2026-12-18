@@ -62,7 +62,52 @@ __global__ void separate_marginals_reference(
     payoffs[path]=fmaxf(minimum-0.9f,0.0f);
 }
 
+// Five two-factor assets and a short rate span two complete Philox
+// counters and a partial third. The FFT can request any row in isolation.
+__global__ void check_factor_access(const float* lower, unsigned* failures) {
+    constexpr unsigned factors = 11U, team = 4U;
+    __shared__ float buffer[128U / team][factors];
+    const unsigned path = threadIdx.x / team;
+    const unsigned lane = threadIdx.x % team;
+    const auto key = wb::philox::make_key(seed);
+    unsigned mismatches = 0U;
+    for (unsigned step = 0U; step < steps; ++step) {
+        wb::simulation::BrownianNormals<factors, team> normals;
+        normals.generate(key, path, step, lane);
+        normals.store_to_shared(buffer[path], lane);
+        wb::simulation::CorrelatedBrownianStep<factors, team> shocks;
+        shocks.calculate_from_shared(buffer[path], lower, lane);
+        shocks.publish_to_shared(buffer[path], lane);
+        for (unsigned i = lane; i < factors; i += team) {
+            const unsigned factor = factors - 1U - i;
+            const float direct = wb::simulation::correlated_brownian_factor(
+                key, path, step, factor, lower
+            );
+            mismatches += __float_as_uint(direct) != __float_as_uint(shocks.get(factor, lane));
+        }
+    }
+    failures[threadIdx.x] = mismatches;
+}
+
+void verify_factor_access() {
+    float lower[11U * 12U / 2U];
+    for (unsigned i = 0U; i < sizeof(lower) / sizeof(*lower); ++i) {
+        lower[i] = (static_cast<int>(i % 17U) - 8) * 0.03125f;
+    }
+    wb::offline::cuda::DeviceBuffer<float> matrix(11U * 12U / 2U);
+    wb::offline::cuda::DeviceBuffer<unsigned> failures(128U);
+    matrix.copy_from(lower);
+    check_factor_access<<<1U, 128U>>>(matrix.data(), failures.data());
+    wb::check_cuda(cudaGetLastError(), "correlated factor parity launch");
+    unsigned results[128U];
+    failures.copy_to(results);
+    for (unsigned count : results) {
+        if (count) throw std::runtime_error("FFT and path shocks differ");
+    }
+}
+
 int main() {
+    verify_factor_access();
     const BS::Parameters bs{1.0f,0.0f,0.0f,0.2f};
     const Rough::Parameters rough{
         1.0f,0.0f,0.0f,0.04f,2.0f,0.08f,0.3f,0.12f,-0.4f};

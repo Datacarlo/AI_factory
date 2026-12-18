@@ -5,6 +5,8 @@
 #include "monte_carlo/price_gradients/coupled_terminal_simulation.cuh"
 #include "philox/distributions.cuh"
 
+#include <cmath>
+#include <type_traits>
 #include <cstddef>
 #include <cstdint>
 
@@ -29,7 +31,50 @@ struct DevicePreparedFixedStepFrozenExerciseReplay {
         return Dynamics::prepare(model, time.numerical_step);
     }
 
-    struct Prepared {
+    static constexpr bool kSeparateCarry = requires {
+        requires (Dynamics::kSeparatePathCarry == true);
+    };
+    template<typename Model>
+    __device__ __forceinline__ static float carry_shift(
+        const Model& base, const Model& bump
+    ) {
+        return (bump.risk_free_rate - base.risk_free_rate)
+             - (bump.dividend_yield - base.dividend_yield);
+    }
+
+    // Strip only carry from the simulated model. A mixed node may still
+    // require a new variance or jump path. Keep its original discount rate.
+    template<typename Preparation, typename Scenario>
+    __device__ __forceinline__ static float separate_graph_carry(
+        const Scenario& central, Scenario& simulation
+    ) {
+        const float shift = carry_shift(central.model, simulation.model);
+        simulation.model.risk_free_rate = central.model.risk_free_rate;
+        simulation.model.dividend_yield = central.model.dividend_yield;
+        simulation.reuse_central = Preparation::ModelAdapter::same_dynamics(
+            simulation.model, central.model
+        );
+        return shift;
+    }
+
+    __device__ __forceinline__ static float apply_carry(
+        float spot, float shift, longstaff_schwartz::FrozenExerciseTrace exercise,
+        float first, float interval
+    ) {
+        if (shift == 0.0f) return spot;
+        // Observation zero is the first exercise date, not inception.
+        const float years = first + exercise.observation * interval;
+        return spot * expf(shift * years);
+    }
+
+    struct Carry {
+        float shift[kEndpointCapacity]{};
+        float first;
+        float interval;
+    };
+    struct NoCarry {};
+
+    struct Prepared : std::conditional_t<kSeparateCarry, Carry, NoCarry> {
         // The central dynamics anchors parameter-dependent random variables
         // even though the central state comes from the frozen exercise trace.
         typename Dynamics::Prepared dynamics[NodeCapacity]{};
@@ -49,6 +94,18 @@ struct DevicePreparedFixedStepFrozenExerciseReplay {
         result.nodes = prepare_frozen_exercise_node_metadata(
             nodes, node_count
         );
+        if constexpr (kSeparateCarry) {
+            result.first = time.first_exercise_time;
+            result.interval = time.exercise_interval;
+            const auto& base = nodes[0U].model;
+            for (std::size_t node = 1U; node < node_count; ++node) {
+                const auto& bump = nodes[node].model;
+                result.shift[node - 1U] = carry_shift(base, bump);
+                if (result.shift[node - 1U] != 0.0f) {
+                    result.nodes.reuse_central[node - 1U] = true;
+                }
+            }
+        }
         #pragma unroll
         for (std::size_t node = 0U; node < NodeCapacity; ++node) {
             if (node >= node_count) continue;
@@ -77,6 +134,14 @@ struct DevicePreparedFixedStepFrozenExerciseReplay {
         typename Dynamics::State states[kEndpointCapacity]{};
         if (!initialize_frozen_exercise_replay<Dynamics>(
                 prepared.nodes, prepared.dynamics, exercise, spots, states)) {
+            if constexpr (kSeparateCarry) {
+                for (std::size_t i = 0U; i < prepared.nodes.endpoint_count; ++i) {
+                    spots[i + 1U] = apply_carry(
+                        spots[i + 1U], prepared.shift[i], exercise,
+                        prepared.first, prepared.interval
+                    );
+                }
+            }
             return spots;
         }
 

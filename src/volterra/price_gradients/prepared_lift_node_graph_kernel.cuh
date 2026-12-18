@@ -153,7 +153,8 @@ template<
     typename ProductPolicy,
     typename Preparation,
     std::size_t MaximumSensitivities,
-    typename Evaluation = PreparedLiftTerminalEvaluation<Dynamics, ProductPolicy>>
+    typename Evaluation,
+    bool CarryOnly>
 __global__ void evaluate_prepared_lift_nodes_kernel(
     const PreparedLiftGraphRow<
         typename Preparation::Scenario, MaximumSensitivities
@@ -192,7 +193,9 @@ __global__ void evaluate_prepared_lift_nodes_kernel(
     }
     __syncthreads();
     const auto global_row = first_row + local_row;
-    if (blockIdx.y == 0U && threadIdx.x == 0U) {
+    const auto& ids = row.carry_nodes;
+    const bool paired = ids[1] != 0U;
+    if ((CarryOnly || !paired) && blockIdx.y == 0U && threadIdx.x == 0U) {
         workspace.row_status[local_row] = 1U;
         for (std::size_t node = 0U; node < row.node_count; ++node) {
             workspace.node_metadata[local_row * node_stride + node] =
@@ -215,6 +218,56 @@ __global__ void evaluate_prepared_lift_nodes_kernel(
     const auto key = philox::make_key(base_seed + global_row);
     auto* values = workspace.node_values
         + (local_row * path_capacity + local_path) * node_stride;
+    const auto grouped = [&](std::size_t i) {
+        return paired && (i == 0U || i == ids[1] || i == ids[2]
+                          || i == ids[3] || i == ids[4]);
+    };
+    if constexpr (CarryOnly) {
+        // The factors and innovations are common. Keep separate stock paths,
+        // discounting and exercise decisions for each of the five observers.
+        constexpr std::size_t count = 5U;
+        float drifts[count];
+        #pragma unroll
+        for (std::size_t i = 0U; i < count; ++i) {
+            const auto& dynamics = shared_dynamics[ids[i]];
+            if constexpr (requires { dynamics.spot_drift_dt; })
+                drifts[i] = dynamics.spot_drift_dt;
+            else
+                drifts[i] = dynamics.drift_dt;
+        }
+        auto state = Dynamics::initial_state(shared_dynamics[0]);
+        typename Dynamics::RandomContext rng(key, path);
+        const auto steps = row.scenarios[0].step_count;
+        if constexpr (Evaluation::kBatchSharedPath) {
+            using Schedule = typename Evaluation::Schedule;
+            RoughPathPayoffBatch<Dynamics, ProductPolicy, Schedule, count, true> batch{};
+            #pragma unroll
+            for (std::size_t i = 0U; i < count; ++i) {
+                batch.add(shared_metadata[ids[i]]);
+                batch.logs[i] = state.log_spot;
+            }
+            const auto& schedule = shared_metadata[0].schedule;
+            auto cursor = Schedule::make_cursor(schedule);
+            bool running = Schedule::on_initial_state(schedule, cursor, state, batch);
+            for (unsigned int step = 0U; running && step < steps; ++step) {
+                step_carry_group(shared_dynamics[0], rng, state, drifts, batch.logs);
+                running = Schedule::on_step(schedule, cursor, step, state, batch);
+            }
+            float results[count];
+            batch.finalize(state, results);
+            #pragma unroll
+            for (std::size_t i = 0U; i < count; ++i) values[ids[i]] = results[i];
+        } else {
+            float logs[count];
+            #pragma unroll
+            for (std::size_t i = 0U; i < count; ++i) logs[i] = state.log_spot;
+            for (unsigned int step = 0U; step < steps; ++step)
+                step_carry_group(shared_dynamics[0], rng, state, drifts, logs);
+            #pragma unroll
+            for (std::size_t i = 0U; i < count; ++i) values[ids[i]] = expf(logs[i]);
+        }
+        return;
+    }
     if constexpr (Evaluation::kBatchSharedPath) {
         constexpr std::size_t batch_capacity = 8U;
         std::uint16_t indices[batch_capacity]{};
@@ -224,7 +277,7 @@ __global__ void evaluate_prepared_lift_nodes_kernel(
             std::size_t count = 0U;
             for (; scan < row.node_count && count < batch_capacity;
                  ++scan) {
-                if (scan == 0U || row.scenarios[scan].reuse_central)
+                if (!grouped(scan) && (scan == 0U || row.scenarios[scan].reuse_central))
                     indices[count++] = static_cast<std::uint16_t>(scan);
             }
             if (count == 0U) continue;
@@ -236,15 +289,16 @@ __global__ void evaluate_prepared_lift_nodes_kernel(
                 values[indices[i]] = batch_values[i];
         }
         for (std::size_t node = 1U; node < row.node_count; ++node) {
-            if (row.scenarios[node].reuse_central) continue;
+            if (grouped(node) || row.scenarios[node].reuse_central) continue;
             values[node] = Evaluation::evaluate(
                 shared_dynamics[node], row.scenarios[node],
                 shared_metadata[node], time, key, path
             );
         }
     } else {
-        float central = 0.0f;
+        float central = paired ? values[0] : 0.0f;
         for (std::size_t node = 0U; node < row.node_count; ++node) {
+            if (grouped(node)) continue;
             float value = central;
             if (node == 0U || !row.scenarios[node].reuse_central) {
                 value = Evaluation::evaluate(
@@ -358,17 +412,28 @@ void launch_prepared_lift_node_graph(
             const auto path_blocks = static_cast<unsigned int>(
                 (count + 255U) / 256U
             );
-            evaluate_prepared_lift_nodes_kernel<
-                Dynamics, ProductPolicy,
-                typename HostPlan::Preparation, MaximumSensitivities,
-                Evaluation
-            ><<<dim3(static_cast<unsigned int>(row_count), path_blocks), 256>>>(
-                device_rows, device_pool, first, row_count, path, count,
-                execution.graph.path_chunk_size,
-                host.sensitivity_count(), host.time, workspace,
-                stencil_outputs, launch.base_seed
-            );
-            check_cuda(cudaGetLastError(), "prepared-lift node evaluation");
+            // Keep the five observers out of the register allocation for
+            // unrelated sensitivities. The same stream orders both writes
+            // before the existing reduction reads any node.
+            const auto evaluate = [&]<bool CarryOnly>() {
+                evaluate_prepared_lift_nodes_kernel<
+                    Dynamics, ProductPolicy, typename HostPlan::Preparation,
+                    MaximumSensitivities, Evaluation, CarryOnly
+                ><<<dim3(static_cast<unsigned int>(row_count), path_blocks), 256>>>(
+                    device_rows, device_pool, first, row_count, path, count,
+                    execution.graph.path_chunk_size,
+                    host.sensitivity_count(), host.time, workspace,
+                    stencil_outputs, launch.base_seed
+                );
+                check_cuda(cudaGetLastError(), "prepared-lift node evaluation");
+            };
+            const bool paired = rows.front().carry_nodes[1] != 0U;
+            if constexpr (Orders == pg::SensitivityOrders::first) {
+                if (paired) evaluate.template operator()<true>();
+            }
+            if (!paired || host.sensitivity_count() > 2U) {
+                evaluate.template operator()<false>();
+            }
             const auto accumulate = mcpg::node_graph_detail::
                 accumulate_node_moments_kernel<
                     Orders, NodePolicy, MaximumSensitivities

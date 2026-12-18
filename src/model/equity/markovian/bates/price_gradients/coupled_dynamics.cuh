@@ -9,6 +9,7 @@
 namespace ai_factory::workbench::model::equity::bates::price_gradients {
 
 struct CoupledDynamics {
+    static constexpr bool kSeparatePathCarry = true;
     using ModelParameters = bates::ModelParameters;
     using State = bates::State;
     using Prepared = bates::PreparedModel;

@@ -164,7 +164,7 @@ void check(std::size_t paths) {
          0.0f, -0.2f, 0.1f},
     };
     const std::vector<product::EuropeanOptionParameters> products{
-        {1.0f, 126U}, {1.1f, 126U}, {95.0f, 126U}
+        {1.0f / 1.05f, 126U}, {1.1f, 126U}, {95.0f / 100.0f, 126U}
     };
     const pg::Sensitivity spot{"model.spot", {0.005f}};
     const pg::PriceGradientConfiguration full{{
@@ -194,18 +194,23 @@ void check(std::size_t paths) {
     >;
     const auto plan = prepare(full);
     DeviceArray<bates::ModelParameters> device_models(models);
-    DeviceArray<product::EuropeanOptionParameters> device_products(products);
+    // The selection API accepts spot ratios. The legacy oracle takes strikes.
+    const auto absolute = equity::spot_relative::resolve_rows(
+        models, products, PriceConstruction::Aligned
+    ).products;
+    DeviceArray<product::EuropeanOptionParameters> device_products(absolute);
     for (unsigned threads : {128U, 256U}) {
         pg::LaunchConfiguration launch{
             pg::PricingMethod::monte_carlo, 0U, models.size(), paths,
             threads, models.size(), 1879U
         };
+        check_carry_pair(launch, prepare, launcher);
         const auto solo = execute(prepare({{spot}}), launch, launcher);
         const auto price_only = execute(prepare({}), launch, launcher);
         DeviceArray<float> legacy(4U * models.size());
         bates::launch_bates_european_option_price_delta_cuda<Side>(
             models.data(), device_models.data, models.size(),
-            products.data(), device_products.data, products.size(),
+            absolute.data(), device_products.data, absolute.size(),
             PriceConstruction::Aligned, models.size(), 0U, models.size(),
             paths, 1.0f / 504.0f, 2U, threads, models.size(), 1879U,
             {0.01f}, legacy.data, legacy.data + models.size(),
@@ -254,6 +259,37 @@ void check(std::size_t paths) {
         >
     );
     const auto first = execute(plan, diagonal_launch, launcher);
+    // The first-order engine shifts the terminal spot. The Hessian engine
+    // bumps the step drift. Check carry against isolated launches of each
+    // scheme, including the errors, rather than equating their FP32 roundoff.
+    const auto carry = [&](std::size_t index) {
+        const auto& name = full.sensitivities[index].parameter;
+        return name == "model.risk_free_rate" || name == "model.dividend_yield";
+    };
+    for (std::size_t i = 0U; i < full.sensitivities.size(); ++i) {
+        if (!carry(i)) continue;
+        const pg::PriceGradientConfiguration selected{{full.sensitivities[i]}};
+        const auto isolated = execute(prepare(selected), diagonal_launch, launcher);
+        const auto isolated_diagonal = execute_diagonal<
+            pg::SensitivityOrders::first_and_second
+        >(
+            bates::prepare_bates_european_option_sensitivities(
+                models, products, PriceConstruction::Aligned, {}, selected,
+                {pg::SensitivityOrders::first_and_second}
+            ), diagonal_launch,
+            bates::launch_bates_european_option_diagonal_sensitivities_cuda<
+                Side, pg::SensitivityOrders::first_and_second
+            >
+        );
+        for (std::size_t row = 0U; row < models.size(); ++row) {
+            const auto idx = row * full.sensitivities.size() + i;
+            same(first.gradient[idx], isolated.gradient[row], "Bates paired carry");
+            same(first.gradient_error[idx], isolated.gradient_error[row], "Bates paired error");
+            same(diagonal.gradient[idx], isolated_diagonal.gradient[row], "Bates diagonal carry");
+            same(diagonal.gradient_error[idx], isolated_diagonal.gradient_error[row],
+                 "Bates diagonal carry error");
+        }
+    }
     for (std::size_t row = 0U; row < models.size(); ++row) {
         same(diagonal.price[row], first.price[row],
              "Bates diagonal changed central price");
@@ -263,16 +299,16 @@ void check(std::size_t paths) {
              sensitivity < full.sensitivities.size();
              ++sensitivity) {
             const auto index = row * full.sensitivities.size() + sensitivity;
-            same_within_ulps(
-                diagonal.gradient[index], first.gradient[index],
-                32U,
-                "Bates derivative order changed gradient"
-            );
-            same_within_ulps(
-                diagonal.gradient_error[index], first.gradient_error[index],
-                32U,
-                "Bates derivative order changed gradient error"
-            );
+            if (!carry(sensitivity)) {
+                same_within_ulps(
+                    diagonal.gradient[index], first.gradient[index],
+                    32U, "Bates derivative order changed gradient"
+                );
+                same_within_ulps(
+                    diagonal.gradient_error[index], first.gradient_error[index],
+                    32U, "Bates derivative order changed gradient error"
+                );
+            }
             require(
                 std::isfinite(diagonal.diagonal_hessian[index])
                     && std::isfinite(

@@ -52,6 +52,24 @@ def test_catalogue_entrypoint_works_outside_repository(tmp_path):
     assert '--output-root' in result.stdout
 
 
+@pytest.mark.parametrize('folder, model, curve', [
+    ('equity/rough/rough_sabr/european_calls', 'Rough SABR', None),
+    ('fixed_income/cir/caplets', 'CIR', None),
+    ('fixed_income/hull_white/flat/bermudan_payer_swaptions', 'Hull–White (one factor)', 'Flat'),
+    ('fixed_income/g2_plus_plus/nelson_siegel/floorlets', 'G2++', 'Nelson–Siegel'),
+    ('fixed_income/cir_plus_plus/svensson/zero_coupon_bond_calls', 'CIR++', 'Svensson'),
+])
+def test_price_metadata_identifies_model_and_optional_curve(folder, model, curve):
+    from learning.common.inference import price_metadata
+
+    record = dict(id='test', logical_path=f'datasets/{folder}/test.json')
+    recipe = make_recipe(record, {'features': ['product.strike']}, 'medium', 'sobolev', 0.1)
+    info = price_metadata(recipe)
+    assert info['model'] == model
+    assert info.get('curve') == curve
+    assert info['lambda'] == 0.1
+
+
 @pytest.mark.parametrize('isolated', [False, True])
 def test_recipe_exports_model_and_receipt_to_selected_destination(tmp_path, isolated):
     record = dict(id='test', logical_path='datasets/equity/markovian/heston/prices/european_calls/test.json')
@@ -98,10 +116,15 @@ def test_recipe_exports_model_and_receipt_to_selected_destination(tmp_path, isol
     from learning.fast_pricing.predict import FastPricer
     files = {'metadata.json':''}
     portable = torch.jit.load(str(model), _extra_files=files)
-    assert json.loads(files['metadata.json'])['product'] == 'European call'
-    example = torch.tensor([[0.5], [1.25]])
+    info = json.loads(files['metadata.json'])
+    assert info['model'] == 'Heston' and info['product'] == 'European call'
+    assert 'curve' not in info
+    example = torch.tensor([[0.5], [1.25]], requires_grad=True)
     expected = FastPricer(run_root/'runs'/recipe['id']/'best_model.pt')(example)
     assert torch.equal(portable(example), expected) and torch.equal(FastPricer(model)(example), expected)
+    expected_grad, = torch.autograd.grad(expected.sum(), example)
+    actual_grad, = torch.autograd.grad(portable(example).sum(), example)
+    torch.testing.assert_close(actual_grad, expected_grad)
     assert receipt['inputs']['dataset']['sha256'] == 'a'*64
     assert not (tmp_path/'fast_pricers/published').exists()
 

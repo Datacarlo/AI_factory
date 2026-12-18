@@ -1,6 +1,7 @@
 // Bitwise parity of the terminal three-kernel graph against the mono engine.
 #include "monte_carlo/price_gradients/device_prepared_terminal_diagonal_kernel.cuh"
 #include "monte_carlo/price_gradients/device_prepared_terminal_node_graph.cuh"
+#include "price_gradients/device_prepared_validation.hpp"
 #include "model/equity/markovian/bates/price_gradients/coupled_dynamics_impl.cuh"
 #include "model/equity/markovian/bates/product/european_option_price_gradients.cuh"
 #include "model/equity/markovian/cev/price_gradients/coupled_dynamics_impl.cuh"
@@ -198,14 +199,7 @@ DiagonalResults run_graph(
         rows,
         rows * sensitivity_count,
     };
-    const mcpg::DevicePreparedPlan plan{
-        host.time,
-        host.construction,
-        host.models.size(),
-        host.products.size(),
-        host.result_count,
-        host.sensitivity_count(),
-    };
+    const auto plan = mcpg::make_device_prepared_plan(host);
 
     mcpg::launch_device_prepared_terminal_node_graph<
         Orders,
@@ -345,14 +339,7 @@ void check_heston(
                 const pg::LaunchConfiguration& configuration,
                 pg::SensitivityOutputs outputs
             ) {
-                const mcpg::DevicePreparedPlan device_plan{
-                    current.time,
-                    current.construction,
-                    current.models.size(),
-                    current.products.size(),
-                    current.result_count,
-                    current.sensitivity_count(),
-                };
+                const auto device_plan = mcpg::make_device_prepared_plan(current);
                 mcpg::
                     launch_device_prepared_terminal_diagonal_sensitivities<
                         pg::SensitivityOrders::first_and_second,

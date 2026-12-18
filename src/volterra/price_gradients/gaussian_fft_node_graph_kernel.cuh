@@ -596,9 +596,13 @@ __global__ void evaluate_gaussian_fft_group_nodes_kernel(
                 || !Evaluation::kReuseCentralValue)) {
             auto model = row->scenarios[node].model;
             model.spot = row->scenarios[node].simulation_spot;
-            prepared_models[node] = ModelPathPolicy::prepare_model(
-                model, shared_row.schedule.time_step
-            );
+            const float dt = shared_row.schedule.time_step;
+            const auto& central = row->scenarios[0U].model;
+            if constexpr (requires { ModelPathPolicy::prepare_scenario(model, central, dt); }) {
+                prepared_models[node] = ModelPathPolicy::prepare_scenario(model, central, dt);
+            } else {
+                prepared_models[node] = ModelPathPolicy::prepare_model(model, dt);
+            }
         }
     }
     __syncthreads();
@@ -615,7 +619,7 @@ __global__ void evaluate_gaussian_fft_group_nodes_kernel(
     if constexpr (Evaluation::kBatchSharedPath) {
         if (kernel_index == row->kernel_indices[0U]
             && step_count == row->scenarios[0U].step_count) {
-            constexpr std::size_t batch_capacity = 8U;
+            constexpr std::size_t batch_capacity = Evaluation::kBatchCapacity;
             std::uint16_t indices[batch_capacity]{};
             float batch_values[batch_capacity]{};
             std::size_t scan = 0U;
@@ -627,11 +631,18 @@ __global__ void evaluate_gaussian_fft_group_nodes_kernel(
                         indices[count++] = static_cast<std::uint16_t>(scan);
                 }
                 if (count == 0U) continue;
-                Evaluation::evaluate_batch(
-                    shared_row, prepared_models[0U], row->scenarios,
-                    shared_metadata, indices, count, time, path, variances,
-                    convolution, batch_values
-                );
+                // Unroll complete carry groups. Accept any selection and a
+                // final partial group without reading unused slots.
+                const auto evaluate = [&]<std::size_t Size>() {
+                    Evaluation::template evaluate_batch<Size>(
+                        shared_row, prepared_models, shared_metadata, indices,
+                        count, path, variances, convolution, batch_values
+                    );
+                };
+                if (Evaluation::kSharedCarry && count == batch_capacity)
+                    evaluate.template operator()<batch_capacity>();
+                else
+                    evaluate.template operator()<0U>();
                 for (std::size_t i = 0U; i < count; ++i)
                     values[indices[i]] = batch_values[i];
             }
@@ -901,7 +912,7 @@ void launch_gaussian_fft_node_graph(
         std::size_t rounds = 0U;
         for (std::size_t local = 0U; local < row_count; ++local) {
             rows.push_back(prepare_gaussian_fft_graph_row<Orders, MaximumSensitivities>(host, global_row + local, cache));
-            const auto& row = rows.back();
+            auto& row = rows.back();
             for (std::size_t node = 0U; node < row.node_count; ++node) {
                 const auto index = row.kernel_indices[node];
                 const auto steps = row.scenarios[node].step_count;
@@ -910,6 +921,11 @@ void launch_gaussian_fft_node_graph(
                     return group.kernel_index == index && group.step_count == steps;
                 })) groups.push_back({static_cast<std::uint32_t>(local),
                     static_cast<std::uint32_t>(node), index, steps});
+            }
+            if constexpr (Orders == pg::SensitivityOrders::first
+                          && Evaluation::kBatchSharedPath) {
+                using Adapter = typename HostPlan::Preparation::ModelAdapter;
+                Evaluation::template share_carry_nodes<Adapter>(row);
             }
             rounds = std::max(rounds, row_groups[local].size());
         }

@@ -38,11 +38,23 @@ __device__ __forceinline__ float correlated_brownian_factor(
 ) {
     const std::size_t offset = factor * (factor + 1U) / 2U;
     float result = 0.0f;
-    for (std::size_t column = 0U; column <= factor; ++column) {
-        result = fmaf(
-            packed_lower[offset + column],
-            independent_brownian_normal(key, path, step, column), result
+    // FFT tiles request one factor at a time. Consume each Philox counter
+    // once, keeping the pairing and the FMA order of the joint path kernel.
+    const auto domain = philox::source_step_domain<1U>(step);
+    for (std::size_t column = 0U; column <= factor; column += 4U) {
+        const auto uniforms = philox::domain_uniform_quad(
+            key, path, static_cast<std::uint32_t>(column / 4U), domain
         );
+        const auto first = philox::box_muller(uniforms.first, uniforms.second);
+        result = fmaf(packed_lower[offset + column], first.first, result);
+        if (column + 1U <= factor)
+            result = fmaf(packed_lower[offset + column + 1U], first.second, result);
+        if (column + 2U <= factor) {
+            const auto second = philox::box_muller(uniforms.third, uniforms.fourth);
+            result = fmaf(packed_lower[offset + column + 2U], second.first, result);
+            if (column + 3U <= factor)
+                result = fmaf(packed_lower[offset + column + 3U], second.second, result);
+        }
     }
     return result;
 }
@@ -113,6 +125,10 @@ struct BrownianNormals {
     __device__ __forceinline__ void store_to_shared(
         float* shared_normals,unsigned int lane
     ) const {
+        // The same buffer held the previous step's correlated shocks.
+        // Wait for all readers before any lane overwrites it.
+        if constexpr (TeamSize > 1U)
+            __syncwarp(subgroup_mask<TeamSize>());
         for(std::size_t group=lane;group<kGroups;group+=TeamSize) {
             #pragma unroll
             for(unsigned position=0U;position<4U;++position) {

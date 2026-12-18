@@ -15,6 +15,7 @@ namespace ai_factory::workbench::product {
 template<OptionSide Side>
 struct AssetOrNothingOptionPathPolicy {
     using ProductParameters = AssetOrNothingOptionParameters;
+    using UseLogTrigger = void;
     using Calendar = simulation::MaturityCalendar;
     static constexpr equity::ObservationCoordinate kObservationCoordinate =
         equity::ObservationCoordinate::spot;
@@ -62,9 +63,18 @@ struct AssetOrNothingOptionPathPolicy {
         const Handler&
     ) {
         const float spot = StatePolicy::spot(terminal);
+        float level = spot;
+        float threshold = product.strike;
+        if constexpr (requires { typename StatePolicy::PreserveTerminalLogSpot; }) {
+            level = terminal.log_spot;
+            threshold = logf(product.strike);
+        } else if constexpr (requires { terminal.unscaled_log_spot; }) {
+            level = StatePolicy::log_spot(terminal);
+            threshold = logf(product.strike);
+        }
         const bool pays = Side == OptionSide::call
-            ? spot > product.strike
-            : spot < product.strike;
+            ? level > threshold
+            : level < threshold;
         return pays ? product.discount * spot : 0.0f;
     }
 };

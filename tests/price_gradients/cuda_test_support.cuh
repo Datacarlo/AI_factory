@@ -250,6 +250,28 @@ Results execute(const Plan& plan, pg::LaunchConfiguration configuration, Launche
     return result;
 }
 
+// Compare the shared trajectory against three independent launches. The
+// dividend is first and the rate last to test price ownership and indexing.
+template<typename Prepare, typename Launcher>
+void check_carry_pair(pg::LaunchConfiguration launch, Prepare prepare, Launcher launcher) {
+    const pg::PriceGradientConfiguration selection{{
+        {"model.dividend_yield", {0.0005f, pg::BumpScale::absolute}},
+        {"product.strike", {0.005f, pg::BumpScale::relative}},
+        {"model.risk_free_rate", {0.0005f, pg::BumpScale::absolute}}
+    }};
+    const auto combined = execute(prepare(selection), launch, launcher, true);
+    for (std::size_t k = 0U; k < selection.sensitivities.size(); ++k) {
+        const auto solo = execute(prepare({{selection.sensitivities[k]}}), launch, launcher);
+        for (std::size_t row = 0U; row < solo.price.size(); ++row) {
+            const auto idx = row * selection.sensitivities.size() + k;
+            same(combined.price[row], solo.price[row], "Carry pair changed price");
+            same(combined.price_error[row], solo.price_error[row], "Carry pair changed price error");
+            same(combined.gradient[idx], solo.gradient[row], "Carry pair changed gradient");
+            same(combined.gradient_error[idx], solo.gradient_error[row], "Carry pair changed gradient error");
+        }
+    }
+}
+
 // Compare every selected prefix with the full-selection reference, including
 // price-only delegation, grid-stride reuse and global row offsets.
 template<typename Prepare, typename Launcher>

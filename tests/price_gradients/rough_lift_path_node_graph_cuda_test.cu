@@ -8,6 +8,8 @@
 #include "model/equity/rough/quadratic_rough_heston/product/asian_option_price_gradients.cuh"
 
 #include <cuda_runtime.h>
+#include <array>
+#include <bit>
 #include <cmath>
 #include <cstddef>
 #include <stdexcept>
@@ -97,6 +99,36 @@ void run(const Model& model, Prepare prepare, Reference reference) {
     for (int i=0; i<2; ++i)
         require(std::abs(first_gradients[i] - grads[i]) < 1.0e-4f,
                 "First-only lift graph changed an Asian delta.");
+    // Independent launches cannot use the paired factor evolution.
+    const auto moments = [&](const pg::PriceGradientConfiguration& selected) {
+        const auto plan_host = prepare(
+            models, products, PriceConstruction::CartesianProduct,
+            pg::TimeConfiguration{dt, 2U}, selected,
+            pg::SensitivityRequest{pg::SensitivityOrders::first});
+        Cache carry_cache(1.0f, dt);
+        const auto execution = FirstGraph::plan(plan_host, carry_cache, launch);
+        Buffer<unsigned char> work(execution.bytes);
+        FirstGraph::launch(plan_host, carry_cache, launch,
+            {prices.ptr, errors.ptr, gradients.ptr, gradient_errors.ptr,
+             nullptr, nullptr, 1U, 2U},
+            mcpg::DevicePreparedStencilOutputs<4U>{stencils.ptr, 2U, nullptr},
+            execution, work.ptr, execution.bytes);
+        std::array<float, 6> out{};
+        prices.download(out.data(), 1U);
+        errors.download(out.data() + 1U, 1U);
+        gradients.download(out.data() + 2U, selected.sensitivities.size());
+        gradient_errors.download(out.data() + 4U, selected.sensitivities.size());
+        return std::bit_cast<std::array<std::uint32_t, 6>>(out);
+    };
+    const pg::Sensitivity q{"model.dividend_yield", {.0005f, pg::BumpScale::absolute}};
+    const pg::Sensitivity r{"model.risk_free_rate", {.0005f, pg::BumpScale::absolute}};
+    const auto pair = moments({{q, r}});
+    for (std::size_t i = 0U; i < 2U; ++i) {
+        const auto solo = moments({{i == 0U ? q : r}});
+        require(pair[0] == solo[0] && pair[1] == solo[1]
+                && pair[2 + i] == solo[2] && pair[4 + i] == solo[4],
+                "Sharing lift factors changed the bits of a price or derivative.");
+    }
     Buffer<Model> dm(1);
     Buffer<Prepared> dd(1);
     Buffer<product::AsianOptionParameters> dp(1);

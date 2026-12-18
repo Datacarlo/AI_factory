@@ -2,7 +2,7 @@
 #pragma once
 
 #include "volterra/price_gradients/gaussian_terminal_product_graph.cuh"
-#include "model/equity/rough/log_modulated_rough_bergomi/dynamics_impl.cuh"
+#include "model/equity/rough/log_modulated_rough_bergomi/price_gradients/gradient_path.cuh"
 #include "model/equity/rough/log_modulated_rough_bergomi/price_gradients/device_preparation.cuh"
 
 namespace ai_factory::workbench::model::equity::log_modulated_rough_bergomi {
@@ -37,7 +37,7 @@ template<
     std::size_t MaximumSensitivities = 16U>
 using TerminalProductNodeGraph =
     vpg::GaussianTerminalProductNodeGraph<
-        price_gradients::DevicePreparation, PathPolicy,
+        price_gradients::DevicePreparation, price_gradients::GradientPath,
         ProductPreparation, ProductPolicy,
         Orders, MaximumSensitivities
     >;

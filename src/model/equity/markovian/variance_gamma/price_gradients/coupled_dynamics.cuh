@@ -9,6 +9,10 @@
 namespace ai_factory::workbench::model::equity::variance_gamma::price_gradients {
 
 struct CoupledDynamics {
+#if defined(AI_FACTORY_VG_LOG_TRIGGER)
+    using PreserveTerminalLogSpot = void;
+#endif
+    static constexpr bool kSeparatePathCarry = true;
     using ModelParameters = variance_gamma::ModelParameters;
     using State = variance_gamma::State;
     using RandomContext = DynamicsPolicy::RandomContext;

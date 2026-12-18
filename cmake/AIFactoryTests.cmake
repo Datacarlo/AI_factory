@@ -777,6 +777,13 @@ if(BUILD_TESTING)
         )
     endforeach()
     add_cuda_workbench_test(
+        log_bergomi_estimators_cuda
+        tests/price_gradients/log_bergomi_estimators_cuda_test.cu
+        "price_gradients;log_modulated_rough_bergomi;volterra"
+        30
+    )
+    target_link_libraries(test_log_bergomi_estimators_cuda PRIVATE ai_factory_cufftdx)
+    add_cuda_workbench_test(
         rough_gaussian_node_graph_cuda
         tests/price_gradients/rough_gaussian_node_graph_cuda_test.cu
         "price_gradients;rough_bergomi;node_graph;volterra"

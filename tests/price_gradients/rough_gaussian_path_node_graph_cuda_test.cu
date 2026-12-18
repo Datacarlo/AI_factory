@@ -22,6 +22,8 @@
 #endif
 
 #include <cuda_runtime.h>
+#include <array>
+#include <bit>
 #include <cmath>
 #include <cstddef>
 #include <stdexcept>
@@ -161,6 +163,62 @@ int main() {
     for (int i=0; i<2; ++i)
         require(std::abs(first_gradients[i] - graph_gradients[i]) < 1.0e-4f,
                 "First-only FFT graph changed an Asian delta.");
+
+    // The full group and a single sensitivity take different observer paths.
+    // Neither the order of the bumps nor the group size may affect a moment.
+    const auto replay = [&](const pg::PriceGradientConfiguration& selected) {
+        const auto plan_host = rb::prepare_path_product_sensitivities<
+            product::asian_option::price_gradients::DevicePreparation
+        >(models, products, PriceConstruction::CartesianProduct,
+          {1.0f/504.0f, 2U}, selected, {pg::SensitivityOrders::first});
+        FirstGraph::Cache replay_cache;
+        const auto execution = FirstGraph::plan(plan_host, replay_cache, launch);
+        auto row = volterra::price_gradients::prepare_gaussian_fft_graph_row<
+            pg::SensitivityOrders::first, 2U>(plan_host, 0U, replay_cache);
+        using Adapter = rb::price_gradients::DevicePreparation;
+        FirstGraph::Evaluation::share_carry_nodes<Adapter>(row);
+        constexpr bool shares = ROUGH_GAUSSIAN_PATH_TEST_MODEL != 1;
+        for (std::size_t i = 1; i < row.node_count; ++i)
+            require(row.scenarios[i].reuse_central == shares,
+                    "Incorrect carry sharing for this model.");
+        // A different time grid can never reuse the central path.
+        row.scenarios[1].reuse_central = false;
+        ++row.scenarios[1].step_count;
+        FirstGraph::Evaluation::share_carry_nodes<Adapter>(row);
+        require(!row.scenarios[1].reuse_central, "Shared different grids.");
+        --row.scenarios[1].step_count;
+        ++row.kernel_indices[1];
+        FirstGraph::Evaluation::share_carry_nodes<Adapter>(row);
+        require(!row.scenarios[1].reuse_central, "Shared different FFT kernels.");
+        --row.kernel_indices[1];
+        row.scenarios[1].model.rho = 0.1f;
+        FirstGraph::Evaluation::share_carry_nodes<Adapter>(row);
+        require(!row.scenarios[1].reuse_central, "Shared different correlations.");
+
+        Buffer<unsigned char> storage(execution.bytes);
+        FirstGraph::launch(plan_host, replay_cache, launch,
+            {prices.ptr, errors.ptr, gradients.ptr, gradient_errors.ptr,
+             nullptr, nullptr, 1U, 2U},
+            mcpg::DevicePreparedStencilOutputs<4U>{stencils.ptr, 2U, nullptr},
+            execution, storage.ptr, execution.bytes);
+        std::array<float, 6> moments{};
+        prices.download(&moments[0], 1);
+        errors.download(&moments[1], 1);
+        gradients.download(&moments[2], selected.sensitivities.size());
+        gradient_errors.download(&moments[4], selected.sensitivities.size());
+        for (const auto value : moments)
+            require(std::isfinite(value), "Nonfinite carry replay.");
+        return std::bit_cast<std::array<std::uint32_t, 6>>(moments);
+    };
+    const pg::Sensitivity r{"model.risk_free_rate", {.0005f, pg::BumpScale::absolute}};
+    const pg::Sensitivity q{"model.dividend_yield", {.0005f, pg::BumpScale::absolute}};
+    const auto both = replay({{q, r}});
+    for (std::size_t i = 0; i < 2; ++i) {
+        const auto single = replay({{i == 0 ? q : r}});
+        require(both[0] == single[0] && both[1] == single[1]
+                && both[2+i] == single[2] && both[4+i] == single[4],
+                "Grouping rate and dividend bumps changed the result.");
+    }
     const auto bytes=volterra::required_hybrid_fft_workspace_bytes(
         126U,paths,512U);
     Buffer<unsigned char> reference_workspace(bytes);

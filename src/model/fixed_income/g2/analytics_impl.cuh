@@ -139,7 +139,7 @@ __device__ __forceinline__ float zero_coupon_bond_option_price(
         option_expiry_years - valuation_time_years,
         bond_maturity_years - option_expiry_years
     );
-    return ::ai_factory::workbench::fixed_income::discounted_lognormal_bond_option_price(
+    return ::ai_factory::workbench::fixed_income::g2_bond_option_price(
         context,
         underlying_log_bond,
         total_volatility,

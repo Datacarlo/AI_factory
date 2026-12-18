@@ -40,30 +40,11 @@ __device__ __forceinline__ float variance(
     );
 }
 
-}  // namespace detail
-
 template<std::size_t FactorCount>
-__device__ __forceinline__ auto DynamicsPolicy<FactorCount>::initial_state(
-    const PreparedDynamics& dynamics
-) -> State {
-    State state{};
-    state.log_spot = dynamics.initial_log_spot;
-    return state;
-}
-
-template<std::size_t FactorCount>
-__device__ __forceinline__ void DynamicsPolicy<FactorCount>::simulate_one_step(
-    const PreparedDynamics& dynamics,
-    RandomContext& random,
-    State& state
+__device__ __forceinline__ void advance_factors(
+    const PreparedDynamics<FactorCount>& dynamics, State<FactorCount>& state,
+    float feedback, float sqrt_variance, float normal
 ) {
-    const float normal = philox::next_normal(random.uniforms, random.normals);
-    const float feedback = detail::feedback(dynamics, state);
-    const float variance = detail::variance(dynamics, state);
-    const float sqrt_variance = sqrtf(fmaxf(variance, 0.0f));
-    state.log_spot += dynamics.drift_dt - 0.5f * variance * dynamics.dt
-        + sqrt_variance * dynamics.sqrt_dt * normal;
-
     // A raw explicit cell can multiply the quadratic-feedback state by a
     // large Gaussian factor when H is small.  Balance the complete Volterra
     // cell contribution smoothly: x / hypot(1, x) is bounded, has no branch
@@ -88,6 +69,51 @@ __device__ __forceinline__ void DynamicsPolicy<FactorCount>::simulate_one_step(
             dynamics.factor_drift_integral[factor] * balanced_force
         );
     }
+}
+
+}  // namespace detail
+
+template<std::size_t FactorCount>
+__device__ __forceinline__ auto DynamicsPolicy<FactorCount>::initial_state(
+    const PreparedDynamics& dynamics
+) -> State {
+    State state{};
+    state.log_spot = dynamics.initial_log_spot;
+    return state;
+}
+
+template<std::size_t FactorCount>
+__device__ __forceinline__ void DynamicsPolicy<FactorCount>::simulate_one_step(
+    const PreparedDynamics& dynamics,
+    RandomContext& random,
+    State& state
+) {
+    const float normal = philox::next_normal(random.uniforms, random.normals);
+    const float feedback = detail::feedback(dynamics, state);
+    const float variance = detail::variance(dynamics, state);
+    const float sqrt_variance = sqrtf(fmaxf(variance, 0.0f));
+    state.log_spot += dynamics.drift_dt - 0.5f * variance * dynamics.dt
+        + sqrt_variance * dynamics.sqrt_dt * normal;
+
+    detail::advance_factors(dynamics, state, feedback, sqrt_variance, normal);
+}
+
+template<std::size_t FactorCount, std::size_t Count>
+__device__ __forceinline__ void step_carry_group(
+    const PreparedDynamics<FactorCount>& dynamics,
+    philox::NormalRandomContext& random, State<FactorCount>& state,
+    const float (&drifts)[Count], float (&logs)[Count]
+) {
+    const float normal = philox::next_normal(random.uniforms, random.normals);
+    const float feedback = detail::feedback(dynamics, state);
+    const float variance = detail::variance(dynamics, state);
+    const float sqrt_variance = sqrtf(fmaxf(variance, 0.0f));
+    #pragma unroll
+    for (std::size_t i = 0U; i < Count; ++i) {
+        logs[i] += drifts[i] - 0.5f * variance * dynamics.dt
+            + sqrt_variance * dynamics.sqrt_dt * normal;
+    }
+    detail::advance_factors(dynamics, state, feedback, sqrt_variance, normal);
 }
 
 template<std::size_t FactorCount>

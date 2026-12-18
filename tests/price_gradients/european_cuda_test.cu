@@ -519,15 +519,17 @@ template<OptionSide Side> void heston_diagonal() {
 void heston_stencil_preparation() {
     const std::vector<hs::ModelParameters> models{
         {1.f,0.f,0.f,0.f,1.5f,.04f,.3f,-.7f},
-        {1.2f,0.f,0.f,.06f,.8f,.04f,.4f,1.f},
+        {1.2f,.03f,.01f,.06f,.8f,.04f,.4f,1.f},
     };
     const std::vector<product::EuropeanOptionParameters> products{
-        {1.f,16U}, {1.1f,12U}
+        {1.f,16U}, {1.1f,504U}
     };
     const pg::PriceGradientConfiguration selection{{
         {"model.initial_variance", {.001f, pg::BumpScale::absolute}},
         {"model.rho", {.002f, pg::BumpScale::absolute}},
         {"product.strike", {.005f}},
+        {"model.risk_free_rate", {.0005f, pg::BumpScale::absolute}},
+        {"model.dividend_yield", {.0005f, pg::BumpScale::absolute}},
     }};
     const auto plan = hs::prepare_heston_european_option_price_gradients(
         models, products, PriceConstruction::Aligned, {}, selection
@@ -594,6 +596,28 @@ void heston_stencil_preparation() {
                     ),
                 "Host stencil oracle failed."
             );
+            // A rate or yield bump changes the forward by a deterministic
+            // factor. The rate itself must remain bumped for discounting.
+            const auto& parameter = selection.sensitivities[sensitivity].parameter;
+            const bool rate = parameter == "model.risk_free_rate";
+            if (rate || parameter == "model.dividend_yield") {
+                require(task.central_requirement == pg::CentralRequirement::state,
+                        "A centered carry bump must reuse the central state.");
+                for (std::size_t node = 1U; node <= 2U; ++node) {
+                    const auto& bumped = task.nodes[node];
+                    const double dr = double(bumped.model.risk_free_rate)
+                                    - central.model.risk_free_rate;
+                    const double dq = double(bumped.model.dividend_yield)
+                                    - central.model.dividend_yield;
+                    require(rate ? dr != 0.0 && dq == 0.0
+                                 : dq != 0.0 && dr == 0.0,
+                            "Wrong carry coordinate.");
+                    const double factor = std::exp((dr - dq) * central.maturity_years);
+                    require(bumped.reuse_central &&
+                            std::abs(bumped.spot_scale - factor) < 1.e-7,
+                            "Incorrect terminal forward scaling.");
+                }
+            }
             const auto& observed =
                 actual[row*plan.sensitivity_count()+sensitivity];
             require(

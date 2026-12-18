@@ -17,6 +17,7 @@ struct DevicePreparedExactTransitionFrozenExerciseReplay {
     using Dynamics = CoupledDynamics;
     using Metadata = FrozenExerciseNodeMetadata<NodeCapacity>;
     static constexpr bool kExactTransitionReplay = true;
+    static constexpr bool kSeparateCarry = false;
 
     struct GraphPrepared {
         typename Dynamics::Prepared initial{};

@@ -22,8 +22,8 @@ def model_label(name):
 
 def price_metadata(recipe):
     path = Path(recipe['dataset']['path']).parts
-    equity = path[2] == 'equity'
-    model = path[4] if equity else path[3]
+    equity = path[1] == 'equity'
+    model = path[3] if equity else path[2]
     slug = path[-2]
     product = slug.removesuffix('touches') + 'touch' if slug.endswith('touches') else slug.removesuffix('s')
     product = product.replace('_', ' ').capitalize()

@@ -68,6 +68,13 @@ FFT. After reconstruction, only the rough-SABR transformation and Lamperti
 step are model-specific. Bounded path chunks keep workspace independent of the
 total Monte Carlo path count.
 
+> [!WARNING]
+> The reported Monte Carlo standard errors measure sampling uncertainty only.
+> At the published time step of 1/504 year, time discretization can materially
+> affect prices and sensitivities, especially when H is small and η is large.
+> To check convergence, refine the simulation grid while keeping the contract's
+> observation dates fixed.
+
 The model convention follows the rough-SABR formulation of Fukasawa and
 Gatheral. There is no parameter conversion for `eta`: their log-variance
 coefficient becomes `eta/2` in `alpha=sqrt(xi)`, which also preserves the

@@ -125,9 +125,14 @@ __global__ void prepare_mixed_nodes_kernel(
                 row.simulation_time
             );
         } else {
-            const auto prepared = Replay::prepare_graph_node(
-                scenarios[node], replay_time
-            );
+            auto simulation = scenarios[node];
+            if constexpr (Replay::kSeparateCarry) {
+                workspace.carry_shifts[row_node] =
+                    Replay::template separate_graph_carry<Preparation>(
+                        scenarios[0U], simulation
+                    );
+            }
+            const auto prepared = Replay::prepare_graph_node(simulation, replay_time);
             if constexpr (Replay::kExactTransitionReplay) {
                 workspace.prepared_dynamics[
                     local_row * interval_capacity * node_capacity + node
@@ -144,7 +149,7 @@ __global__ void prepare_mixed_nodes_kernel(
             workspace.strikes[row_node] = scenarios[node].product.strike;
             workspace.initial_spots[row_node] = scenarios[node].model.spot;
             workspace.reuse_central[row_node] = static_cast<std::uint8_t>(
-                node != 0U && scenarios[node].reuse_central
+                node != 0U && simulation.reuse_central
             );
             if (scenarios[node].model.risk_free_rate == central_rate) {
                 workspace.initial_discounts[row_node] = row.initial_discount;
@@ -270,6 +275,7 @@ __global__ void evaluate_mixed_nodes_kernel(
         bool owns[NodesPerWorker]{};
         bool simulates[NodesPerWorker]{};
         float spot_scales[NodesPerWorker]{};
+        float carry_shifts[NodesPerWorker]{};
         float strikes[NodesPerWorker]{};
         float initial_spots[NodesPerWorker]{};
         float initial_discounts[NodesPerWorker]{};
@@ -284,6 +290,9 @@ __global__ void evaluate_mixed_nodes_kernel(
             simulates[slot] = node != 0U
                 && workspace.reuse_central[row_node] == 0U;
             spot_scales[slot] = workspace.spot_scales[row_node];
+            if constexpr (Replay::kSeparateCarry) {
+                carry_shifts[slot] = workspace.carry_shifts[row_node];
+            }
             strikes[slot] = workspace.strikes[row_node];
             initial_spots[slot] = workspace.initial_spots[row_node];
             initial_discounts[slot] = workspace.initial_discounts[row_node];
@@ -357,6 +366,12 @@ __global__ void evaluate_mixed_nodes_kernel(
                     spot = simulates[slot]
                         ? Dynamics::spot(states[slot]) * spot_scales[slot]
                         : exercise.spot * spot_scales[slot];
+                    if constexpr (Replay::kSeparateCarry) {
+                        spot = Replay::apply_carry(
+                            spot, carry_shifts[slot], exercise,
+                            row.first_exercise_time, row.exercise_interval
+                        );
+                    }
                 }
                 float value = payoff::vanilla_option_payoff<Policy::kSide>(
                     spot, strikes[slot]

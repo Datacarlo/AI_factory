@@ -36,6 +36,7 @@ public:
                 // A global Cartesian cache can crowd out the convolution
                 // workspace. Reserve the maximum needed by one model.
                 model_span_ = host.products.size();
+                pricing_paths_ = launch.paths_per_price;
                 std::size_t maximum_bytes = 0U;
                 for (std::size_t model = 0U;
                      model < host.models.size(); ++model) {
@@ -120,6 +121,9 @@ private:
             if (model != active_model_) {
                 cache_ = make_cache(horizon_, dt_);
                 auto scoped_launch = launch;
+                // A two-path stencil replay can end halfway through a model.
+                // Match the pricing plan even when replay creates the cache.
+                scoped_launch.paths_per_price = pricing_paths_;
                 scoped_launch.rows_per_launch = rows_per_launch_;
                 scoped_launch.result_offset = model * model_span_;
                 scoped_launch.result_count = model_span_;
@@ -153,6 +157,7 @@ private:
     Cache cache_;
     std::optional<ExecutionPlan> plan_;
     std::size_t model_span_ = 0U;
+    std::size_t pricing_paths_ = 0U;
     std::size_t active_model_ = std::numeric_limits<std::size_t>::max();
     std::size_t workspace_capacity_ = 0U;
 };

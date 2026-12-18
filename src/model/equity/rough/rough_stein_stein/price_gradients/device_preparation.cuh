@@ -23,6 +23,7 @@ struct DevicePreparation {
         return {m.hurst_exponent, m.mean_reversion};
     }
     static constexpr bool kMultiplicativeSpot = true;
+    static constexpr bool kSeparateTerminalCarry = true;
     static constexpr bool kSupportsMaturitySensitivity = true;
     static constexpr bool kSupportsMaturityDiagonal = true;
     static constexpr std::array parameter_names{

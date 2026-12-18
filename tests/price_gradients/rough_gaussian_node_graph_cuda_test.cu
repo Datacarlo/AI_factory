@@ -346,7 +346,18 @@ int main() {
     global_prices.download(expected_prices, 4U);
     global_gradients.download(expected_gradients, 16U);
 
-    offline::pricing::price_gradients::RoughGraphExecution<FirstGraph>
+    // Rebuilding stencils uses two paths, but the cached FFT geometry must
+    // still be the production geometry when the next row uses the same model.
+    struct CheckedGraph : FirstGraph {
+        static ExecutionPlan plan(
+            const HostPlan& host, Cache& cache, const pg::LaunchConfiguration& config
+        ) {
+            require(config.paths_per_price == paths,
+                    "Checkpoint replay changed the pricing path chunk.");
+            return FirstGraph::plan(host, cache, config);
+        }
+    };
+    offline::pricing::price_gradients::RoughGraphExecution<CheckedGraph>
         scoped_execution(1.0f, 1.0f / 504.0f);
     const auto scoped_bytes = scoped_execution.workspace_bytes(
         cartesian_host, crossing
@@ -362,6 +373,13 @@ int main() {
         scoped_prices.value, scoped_errors.value,
         scoped_gradients.value, scoped_gradient_errors.value, 4U, 16U
     };
+    auto replay = crossing;
+    replay.paths_per_price = 2U;
+    scoped_execution.prepare_stencils(
+        cartesian_host, scoped_stencil_outputs, replay,
+        pg::as_sensitivity_outputs(scoped_outputs),
+        scoped_workspace.value, scoped_bytes
+    );
     scoped_execution.launch(
         cartesian_host, nullptr, scoped_stencil_outputs, crossing,
         scoped_outputs, scoped_workspace.value, scoped_bytes
