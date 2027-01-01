@@ -50,11 +50,14 @@ With $\lambda=0$ only prices supervise the network. For positive $\lambda$, auto
 
 | Product | Positive Sobolev weights $\lambda$ |
 | --- | --- |
-| Equity, except American options | 0.1, 1, 10 |
+| Equity, except the cases below | 0.1, 1, 10 |
+| Variance Gamma digitals and asset-or-nothing calls | 0.001, 0.01, 0.1 |
+| Variance Gamma asset-or-nothing puts | 0.0001, 0.0003, 0.001 |
 | American equity options | 0.01, 0.1, 1 |
 | Caplets and floorlets | 0.1, 1, 10 |
 | European swaptions and European options on zero-coupon bonds | 0.01, 0.1, 1 |
-| Bermudan swaptions, both exercise replays | 0.001, 0.01, 1 |
+| CIR++ Bermudan receiver, flat curve and frozen policy | 0.0001, 0.0003, 0.001 |
+| Other Bermudan swaptions | 0.001, 0.01, 1 |
 | Up-and-out calls on zero-coupon bonds | 0.0001, 0.001, 0.01 |
 
 ## Example · Heston European call
@@ -84,6 +87,10 @@ From the repository root, with the input files in the locations specified by the
 dataset=heston_european_calls_01
 python "catalog/fast_pricers/equity/markovian/heston/european_calls/$dataset/medium/sobolev_lambda_1/training.py"
 ```
+
+A public recipe reads published data. A recipe in `catalog_unpublished/` prefers staged files and uses the published version for unchanged inputs. Use `--snapshot published` or `--snapshot unpublished` to choose explicitly.
+
+The run writes weights, metrics and a new receipt under `work/learning/fast_pricing/<snapshot>/`. Pass `--output-root` to use another directory. The original catalogue and downloads stay unchanged.
 
 Each catalogue entry contains the training program (`training.py`), its settings (`recipe.yaml`) and a record of the completed run (`generation.yaml`). [Training catalogue](../../catalog/fast_pricers/README.md)
 

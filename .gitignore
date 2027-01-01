@@ -7,6 +7,15 @@
 # Generated datasets and temporary working outputs.
 /datasets/
 /catalog_unpublished/
+/fast_pricers/
+/GANS/
+/notebooks/unpublished/
+/notebooks/pairs.json
+/maintainer/
+/project_journal/
+/AI_factory_website/
+/validation/
+*.pt
 /work/
 
 # Publish the bibliography. Local reading copies stay outside Git.

@@ -58,6 +58,10 @@ From the repository root, with the sample dataset and reference archive specifie
 python catalog/gan/equity/markovian/heston/training.py
 ```
 
+A public recipe reads published data. A recipe in `catalog_unpublished/` prefers staged files and uses the published version for unchanged inputs. Use `--snapshot published` or `--snapshot unpublished` to choose explicitly.
+
+The run writes weights, metrics and a new receipt under `work/learning/gan/<snapshot>/`. Pass `--output-root` to use another directory. The original catalogue and downloads stay unchanged.
+
 Each catalogue entry contains the training program (`training.py`), its settings (`recipe.yaml`) and a record of the completed run (`generation.yaml`). [Generative-model catalogue](../../catalog/gan/README.md)
 
 ## In this folder

@@ -15,7 +15,7 @@ To check the learning catalogue with Python, install PyTorch, NumPy, PyYAML, pyt
 python -m pytest tests/learning/test_gan_catalog.py tests/learning/test_fast_pricer_catalog.py
 ```
 
-See the [build instructions](../cmake/README.md) and [test registrations](../cmake/AIFactoryTests.cmake).
+See the [build instructions](../cmake/README.md) and [test registrations](../cmake/tests/).
 
 ## In this folder
 

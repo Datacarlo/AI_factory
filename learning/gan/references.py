@@ -40,7 +40,7 @@ def load_reference(path, model):
     return conditions, values, metadata
 
 
-def simulate(root, model, conditions, *, paths, seed, work, nvcc='nvcc', architecture=None):
+def simulate(root, model, conditions, *, paths, seed, work, nvcc='nvcc', architecture=None, snapshot='published', output_root=None):
     """Reuse source dynamics; build only the small fixed-condition reference driver."""
     spec = MODELS[model]
     conditions = np.asarray(conditions, dtype=np.float32)
@@ -82,15 +82,20 @@ def simulate(root, model, conditions, *, paths, seed, work, nvcc='nvcc', archite
     return values
 
 
-def create_reference(root, recipe, *, nvcc='nvcc', architecture=None):
+def create_reference(root, recipe, *, nvcc='nvcc', architecture=None, snapshot='published', output_root=None):
     reference = recipe['reference']
-    existing = collection_path(root, reference['path'], 'gan')
+    from learning.common.io import training_root
+    output_root = training_root(root, 'gan', snapshot, output_root)
+    path = collection_path(root, reference['path'], 'gan', output_root=output_root)
+    existing = collection_path(root, reference['path'], 'gan', snapshot=snapshot)
+    if not existing.exists():
+        existing = path
     if existing.exists():
         load_reference(existing, recipe['model'])
         return existing
     if reference.get('selection') == 'stored_in_archive':
         raise FileNotFoundError('Download the reference archive supplied with this trained GAN; its original conditions are required to reproduce training')
-    dataset = collection_path(root, reference['conditions_dataset']['path'], 'datasets')
+    dataset = collection_path(root, reference['conditions_dataset']['path'], 'datasets', snapshot=snapshot)
     spec = MODELS[recipe['model']]
     print('Reference: reading independent reference conditions', dataset, flush=True)
     candidate_source = prepare_terminal_dataset(dataset, cache_root=root/'work/learning/gan/cache',
@@ -110,7 +115,7 @@ def create_reference(root, recipe, *, nvcc='nvcc', architecture=None):
     _, unique = np.unique(keys, return_index=True)
     eligible = np.zeros(len(keys), dtype=bool)
     eligible[unique] = True
-    train_path = collection_path(root, recipe['dataset']['path'], 'datasets')
+    train_path = collection_path(root, recipe['dataset']['path'], 'datasets', snapshot=snapshot)
     print('Reference: checking disjoint IID parameters', train_path, flush=True)
     train = prepare_terminal_dataset(train_path, cache_root=root/'work/learning/gan/cache/source',
                                      observables=list(spec.observables))
@@ -135,6 +140,5 @@ def create_reference(root, recipe, *, nvcc='nvcc', architecture=None):
         selection_seed=reference['selection_seed'], parameter_groups=ids.tolist(),
         method=spec.method, conditions_dataset=reference['conditions_dataset'],
         conditions_dataset_sha256=sha256(dataset))
-    path = collection_path(root, reference['path'], 'gan', output=True)
     save_reference(path, conditions, values, metadata)
     return path

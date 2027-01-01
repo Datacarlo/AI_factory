@@ -12,6 +12,10 @@ from pathlib import Path
 from tools.datasets.pricing_names import public_name
 
 
+# The local journal preserves historical manifests under their original names.
+_HISTORICAL_ARCHIVE = Path("project_journal/evidence/maintenance-2026-12-31/archives")
+
+
 @lru_cache(maxsize=8)
 def _routes(root: Path) -> dict[str, str]:
     # A promoted public recipe takes precedence over a stale local row.
@@ -65,6 +69,9 @@ def physical_path(root: Path, relative: str, *, publication_state: bool = False)
         ("work", "catalog"), ("work", "datasets")
     } and route_parts[2] in {"archives", "qualifications", "releases"}:
         route = str(Path("maintainer/evidence") / Path(*route_parts[1:]))
+    legacy = Path(route)
+    if legacy.parts[:2] == ("maintainer", "evidence") and (base / _HISTORICAL_ARCHIVE).is_dir():
+        route = str(_HISTORICAL_ARCHIVE.joinpath(*legacy.parts[2:]))
     # Optional producer layout. Public recipe paths remain datasets/<collection>/...;
     # newly validated deliveries shadow the externally published collection.
     physical = Path(route)

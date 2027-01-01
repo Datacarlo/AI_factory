@@ -371,6 +371,16 @@ def _check_published_json(recipe: dict, generation: dict, document: dict) -> Non
             raise ValueError("Parameter result count contradicts recipe")
 
 
+def generation_inputs(recipe: dict, generation: dict) -> dict:
+    """Read the legacy product-shard role without editing the historical receipt."""
+    inputs = generation["inputs"]
+    if (recipe.get("kind") == "product_parameters" and generation["schema_version"] == 4
+            and set(recipe.get("inputs", {})) == {"source_product"} and set(inputs) == {"source"}
+            and "source_sha256" in recipe.get("selection", {})):
+        return {"source_product": inputs["source"]}
+    return inputs
+
+
 def assess(recipe: dict, generation: dict, dataset: Path, root: Path | None = None) -> dict:
     """Check current metadata and JSON, without freezing historical code bytes."""
     def result(status: str, *reasons: str) -> dict:
@@ -393,11 +403,16 @@ def assess(recipe: dict, generation: dict, dataset: Path, root: Path | None = No
         if version in (2, 3, 4):
             if version in (2, 4) and output["path"] != recipe.get("output", {}).get("path"):
                 return result("invalid", "Published JSON path contradicts recipe")
+            inputs = generation_inputs(recipe, generation)
+            if (version == 4 and recipe.get("kind") == "product_parameters"
+                    and "source_product" in inputs and "source_sha256" in recipe.get("selection", {})
+                    and inputs["source_product"]["sha256"] != recipe["selection"]["source_sha256"]):
+                return result("invalid", "Product selection SHA256 differs from generation.yaml")
             declared_inputs = recipe.get("inputs", {})
-            if set(generation["inputs"]) != set(declared_inputs):
+            if set(inputs) != set(declared_inputs):
                 return result("invalid", "Input roles contradict recipe")
             if version in (2, 4) and {
-                role: item["path"] for role, item in generation["inputs"].items()
+                role: item["path"] for role, item in inputs.items()
             } != declared_inputs:
                 return result("invalid", "Input paths contradict recipe")
             if root is not None:
@@ -405,8 +420,8 @@ def assess(recipe: dict, generation: dict, dataset: Path, root: Path | None = No
                     return result("invalid", "Published JSON path contradicts recipe")
                 for role, relative in declared_inputs.items():
                     input_file = contained_path(root, relative)
-                    checksum = (generation["inputs"][role] if version == 3
-                                else generation["inputs"][role]["sha256"])
+                    checksum = (inputs[role] if version == 3
+                                else inputs[role]["sha256"])
                     if input_file.is_file() and digest(input_file) != checksum:
                         return result("review_required", f"Current {role} input differs from generation.yaml")
         if recipe.get("kind") == "samples":

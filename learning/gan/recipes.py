@@ -104,10 +104,14 @@ def evaluate_checkpoint(recipe, data, run_directory, *, split=2):
         return evaluate_generator(generator,loader,data.schema,transform,device,evaluation)
 
 
-def export(recipe_path, root, data, run_directory, *, test_metrics, output_root=None, technical=None):
+def export(recipe_path, root, data, run_directory, *, test_metrics, output_root=None, technical=None,
+           snapshot=None, reference_path=None):
     """Export an already completed run; never retrain or change its checkpoint."""
     import json
     from .metrics import grouped_distribution_metrics
+    from learning.common.io import recipe_snapshot, receipt_path, training_root
+    snapshot = recipe_snapshot(root, recipe_path, snapshot)
+    output_root = training_root(root, 'gan', snapshot, output_root)
     recipe=yaml.safe_load(recipe_path.read_text())
     run=json.loads((run_directory/'run.json').read_text())
     state=json.loads((run_directory/'state.json').read_text())
@@ -116,7 +120,7 @@ def export(recipe_path, root, data, run_directory, *, test_metrics, output_root=
     model.parent.mkdir(parents=True,exist_ok=True)
     from learning.common.inference import export_model
     export_model(run_directory/'best_model.pt', model, recipe)
-    refpath=collection_path(root,recipe['reference']['path'],'gan')
+    refpath=reference_path or collection_path(root,recipe['reference']['path'],'gan',snapshot=snapshot)
     conditions,values,meta=load_reference(refpath,recipe['model'])
     g,p=meta['groups_per_split'],meta['paths_per_condition']
     noise=grouped_distribution_metrics(np.repeat(conditions[:g],p,axis=0),
@@ -128,23 +132,28 @@ def export(recipe_path, root, data, run_directory, *, test_metrics, output_root=
     receipt=dict(schema_version=1,status='complete',inputs={k:data.manifest['identity'][k] for k in ('dataset','reference')},
                  output={name:dict(path=recipe['output'][name],sha256=sha256(path))
                          for name,path in [('model',model),('metrics',metrics)]},**(technical or environment(device=run['runtime']['device'])))
-    write_yaml(recipe_path.with_name('generation.yaml'),receipt)
+    write_yaml(receipt_path(output_root, recipe), receipt)
     return model
 
 
-def run_recipe(recipe_path, root, *, cache_root=None, output_root=None, resume=False):
+def run_recipe(recipe_path, root, *, cache_root=None, output_root=None, resume=False,
+               snapshot=None, reference_path=None):
+    from learning.common.io import recipe_snapshot, run_path, training_root
+    snapshot = recipe_snapshot(root, recipe_path, snapshot)
+    output_root = training_root(root, 'gan', snapshot, output_root)
     recipe=yaml.safe_load(recipe_path.read_text())
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=False
     torch.backends.cudnn.allow_tf32=False
     if torch.cuda.is_available(): torch.cuda.set_per_process_memory_fraction(.65)
     print('Training: preparing', recipe['id'], flush=True)
-    data=prepare(root,recipe,cache_root=cache_root)
+    data=prepare(root,recipe,cache_root=cache_root,snapshot=snapshot,reference_path=reference_path)
     print('Training: data checks', data.manifest['checks'], flush=True)
     print('Training: starting', recipe['id'], flush=True)
     config=configuration(recipe,data)
-    run=(Path(output_root) if output_root else root/'work/learning/gan')/'runs'/recipe['id']
+    run=run_path(output_root, recipe)
     result=train_experiment(data,selection(data),config,run,resume=resume)
     test=evaluate_checkpoint(recipe,data,run)
-    export(recipe_path,root,data,run,test_metrics=test,output_root=output_root)
+    export(recipe_path,root,data,run,test_metrics=test,output_root=output_root,
+           snapshot=snapshot,reference_path=reference_path)
     return result

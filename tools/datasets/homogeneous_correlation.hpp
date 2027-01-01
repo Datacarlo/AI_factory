@@ -1,4 +1,4 @@
-// Deterministic correlation scenarios for five equal-model equities and CIR.
+// Deterministic correlation scenarios for five equal-model equities and a short rate.
 #pragma once
 #include "correlation/dataset.hpp"
 #include "tools/datasets/artifact_io.hpp"
@@ -15,12 +15,19 @@ inline void write_homogeneous_correlations(
 ) {
     if(asset_factors.size()!=1U && asset_factors.size()!=2U)
         throw std::invalid_argument("Expected one or two factors per equity");
-    const std::size_t d=5U*asset_factors.size()+1U;
+    const bool two_rates = rate_name == "g2";
+    const std::size_t rate_index=5U*asset_factors.size();
+    const std::size_t d=rate_index+(two_rates ? 2U : 1U);
     std::vector<std::string> names;
     for(unsigned i=0;i<5;++i)
         for(const auto& f:asset_factors)
             names.push_back(model+"_"+std::to_string(i)+"."+f);
-    names.push_back(rate_name+".rate");
+    if (two_rates) {
+        names.push_back("g2.x");
+        names.push_back("g2.y");
+    } else {
+        names.push_back(rate_name+".rate");
+    }
     constexpr std::array<std::array<double,5>,10> a{{
         {0,0,0,0,0},{.30,.30,.30,.30,.30},{.55,-.55,.55,-.55,.55},
         {.75,.75,.75,.75,.75},{.85,.68,-.55,-.35,.10},
@@ -28,10 +35,13 @@ inline void write_homogeneous_correlations(
         {.35,-.85,.90,.15,-.55},{.95,.95,.95,.95,.95},
         {.92,.92,-.92,-.92,-.92}}};
     constexpr std::array<double,10> rate{0,.20,-.15,-.25,.25,-.30,.35,-.40,.40,-.45};
+    // A permutation of ten correlations spanning the G2 core range.
+    constexpr std::array<double,10> rho_xy{
+        -.40,-.15,-.65,-.30,-.75,-.10,-.50,-.05,-.60,-.25};
     nlohmann::ordered_json rows=nlohmann::ordered_json::array();
     for(unsigned s=0;s<10;++s) {
-        // Common driver + five spot residuals + five vol residuals + rate residual.
-        std::vector<std::array<double,12>> loading(d);
+        // Common driver, five spot residuals, five vol residuals, up to two rate residuals.
+        std::vector<std::array<double,13>> loading(d);
         for(unsigned i=0;i<5;++i) {
             auto& spot=loading[i*asset_factors.size()];
             spot[0]=a[s][i]; spot[1+i]=std::sqrt(1-a[s][i]*a[s][i]);
@@ -42,13 +52,21 @@ inline void write_homogeneous_correlations(
                 vol[6+i]=std::sqrt(1-rho*rho);
             }
         }
-        loading.back()[0]=rate[s]; loading.back()[11]=std::sqrt(1-rate[s]*rate[s]);
+        auto& x=loading[rate_index];
+        x[0]=rate[s];
+        x[11]=std::sqrt(1-rate[s]*rate[s]);
+        if (two_rates) {
+            auto& y=loading[rate_index+1];
+            y[0]=rho_xy[s]*x[0];
+            y[11]=rho_xy[s]*x[11];
+            y[12]=std::sqrt(1-rho_xy[s]*rho_xy[s]);
+        }
         std::vector<double> dense(d*d);
         nlohmann::ordered_json matrix=nlohmann::ordered_json::array();
         for(std::size_t i=0;i<d;++i) {
             nlohmann::ordered_json row=nlohmann::ordered_json::array();
             for(std::size_t j=0;j<d;++j) {
-                double v=0; for(unsigned k=0;k<12;++k) v+=loading[i][k]*loading[j][k];
+                double v=0; for(unsigned k=0;k<(two_rates ? 13U : 12U);++k) v+=loading[i][k]*loading[j][k];
                 dense[i*d+j]=v; row.push_back(v);
             }
             matrix.push_back(row);
@@ -60,7 +78,7 @@ inline void write_homogeneous_correlations(
     const std::string leaf="catalog/parameters/correlation/"+id;
     write_json_file(output,{{"database_id",id},{"row_count",10},{"correlations",rows}});
     correlation::load_matrices(output);
-    write_yaml_document(leaf+"/recipe.yaml",{
+    nlohmann::ordered_json recipe={
         {"schema_version",1},{"kind","correlation_parameters"},{"dataset_id",id},
         {"generator",leaf+"/generator.cpp"},{"output",{{"path",output},{"format","json"}}},
         {"row_count",10},{"factor_order",names},{"construction",{
@@ -68,7 +86,14 @@ inline void write_homogeneous_correlations(
             {"spot_common_factor_loadings",a},{"rate_common_driver_loadings",rate},
             {"own_spot_volatility_correlation_range",asset_factors.size()==2U
                 ? nlohmann::ordered_json({-.95,-.55}) : nlohmann::ordered_json::array()},
-            {"positive_definite","Cholesky verified"}}}});
+            {"positive_definite","Cholesky verified"}}}};
+    if (two_rates) {
+        auto& construction=recipe["construction"];
+        construction["rate_common_driver_factor"]="g2.x";
+        construction["g2_factor_correlations"]=rho_xy;
+        construction["g2_second_driver"]="rho_xy * g2.x + sqrt(1 - rho_xy^2) * independent normal";
+    }
+    write_yaml_document(leaf+"/recipe.yaml",recipe);
     write_generation_receipt(leaf+"/generation.yaml",10,{{"method","latent-factor Gram matrix"}},0,0);
 }
 }

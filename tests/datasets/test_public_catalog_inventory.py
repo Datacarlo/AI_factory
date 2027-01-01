@@ -27,6 +27,95 @@ class PublicCatalogInventoryTest(unittest.TestCase):
                 self.assertEqual(recipe["generator"], generator.relative_to(ROOT).as_posix())
                 self.assertEqual(recipe["output"]["path"], row["output"])
 
+    def test_single_generator_covers_public_recipes_and_all_parent_paths(self):
+        from tools.run_generator import SPECS, OUTPUT_SPECS, PARAMETER_KINDS, recipe_for
+        manifest = json.loads((ROOT / "catalog/manifest.json").read_text())
+        for row in manifest["datasets"]:
+            spec = OUTPUT_SPECS[row["output"]]
+            self.assertEqual(spec.generator_path, row["catalogPath"] + "/generator.cpp")
+            self.assertEqual(SPECS[spec.cmake_target], spec)
+            recipe = recipe_for(spec)
+            self.assertEqual(recipe["kind"], spec.dataset_kind)
+            for parent in recipe.get("inputs", {}).values():
+                self.assertIn(OUTPUT_SPECS[parent].dataset_kind, PARAMETER_KINDS)
+
+    def test_shard_provenance_is_bound_to_the_source_receipt(self):
+        from tools.datasets.dataset_provenance import generation_inputs
+        for path in (ROOT / 'catalog/parameters/product').glob('*/*_shard*/recipe.yaml'):
+            recipe = yaml.safe_load(path.read_text())
+            receipt = yaml.safe_load(path.with_name('generation.yaml').read_text())
+            parent = generation_inputs(recipe, receipt)['source_product']
+            source = Path(recipe['inputs']['source_product']).relative_to('datasets')
+            full = ROOT / 'catalog' / source.with_suffix('') / 'generation.yaml'
+            self.assertEqual(parent, yaml.safe_load(full.read_text())['output'])
+            self.assertEqual(recipe['selection']['source_sha256'], parent['sha256'])
+
+    def test_publish_checks_the_parent_outside_the_run_directory(self):
+        import shutil
+        import sys
+        import tempfile
+        from unittest.mock import patch
+        from tools import run_generator as runner
+
+        target = "generate_european_options_01_shard00"
+        spec = runner.SPECS[target]
+        source = runner.recipe_for(spec)["inputs"]["source_product"]
+
+        def finish_run(spec, recipe, stage, *args):
+            output = stage / spec.dataset_path
+            output.parent.mkdir(parents=True)
+            output.write_text("{}")
+            receipt = stage / spec.generation_yaml_path
+            receipt.write_text("{}")
+            return receipt
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copyfile(ROOT / "CMakePresets.json", root / "CMakePresets.json")
+            (root / "CMakeCache.txt").touch()
+            recipe = root / spec.recipe_yaml_path
+            recipe.parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / spec.recipe_yaml_path, recipe)
+            args = ["run_generator.py", "local-sm89", target, "--build-dir", tmp, "--publish"]
+            with patch.object(runner, "ROOT", root), patch.object(sys, "argv", args), \
+                    patch.object(runner, "ensure_input"), patch.object(runner, "build_target"), \
+                    patch.object(runner, "run_binary"), patch.object(runner, "enrich_receipt", finish_run), \
+                    patch.object(runner, "publish_pair") as publish:
+                with self.assertRaisesRegex(ValueError, "only in the staged run"):
+                    runner.main()
+                publish.assert_not_called()
+                parent = root / "datasets/published" / Path(source).relative_to("datasets")
+                parent.parent.mkdir(parents=True)
+                parent.touch()
+                self.assertEqual(runner.main(), 0)
+                publish.assert_called_once()
+
+    def test_missing_shard_builds_its_parent_first(self):
+        import tempfile
+        from unittest.mock import patch
+        from tools import run_generator as runner
+        shard = 'datasets/parameters/product/european_option/european_options_01_shard00.json'
+        targets = []
+
+        def run(build, target, stage, gpu):
+            targets.append(target)
+            destination = stage / runner.SPECS[target].dataset_path
+            destination.parent.mkdir(exist_ok=True, parents=True)
+            destination.write_text('{}')
+            return 0.
+
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            original = runner.input_path
+            def isolated(path):
+                return directory / path if path.startswith('datasets/') else original(path)
+            with patch.object(runner, 'input_path', side_effect=isolated), \
+                 patch.object(runner, 'build_target'), patch.object(runner, 'run_binary', side_effect=run), \
+                 patch.object(runner, 'enrich_receipt'):
+                runner.ensure_input(shard, directory, directory, None)
+                runner.ensure_input(shard, directory, directory, None)
+        self.assertEqual(targets, ['generate_european_options_01', 'generate_european_options_01_shard00'])
+
     def test_public_pricing_names(self):
         from tools.datasets.pricing_names import registered_names
         names = registered_names()

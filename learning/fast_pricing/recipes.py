@@ -10,6 +10,7 @@ from learning.common.data.transforms import fit_standardization
 from .data import prepare_dataset, split_dataset
 from .engine import train_experiment
 from learning.common.environment import environment
+from learning.common.io import check_dataset_hash, recipe_snapshot, receipt_path, run_path, training_root
 from .io import pricer_output_path, sha256, write_json, write_yaml
 from .supervision import gradient_statistics
 
@@ -82,21 +83,27 @@ def configuration(recipe, prepared, selection):
 
 
 def run_recipe(recipe_path: Path, root: Path, *, cache_root=None, prepared=None,
-               output_root=None, resident=None, resume=False):
+               output_root=None, resident=None, resume=False, snapshot=None):
+    snapshot = recipe_snapshot(root, recipe_path, snapshot)
+    output_root = training_root(root, 'fast_pricing', snapshot, output_root)
     recipe = yaml.safe_load(recipe_path.read_text())
-    cache_root = cache_root or root/'work/learning/fast_pricing/cache'
+    cache_root = training_root(root, 'fast_pricing', snapshot,
+                               cache_root or root/'work/learning/fast_pricing/cache')
     if prepared is None:
         prepared = prepare_dataset(root, recipe['dataset']['path'], cache_root,
-                                  row_limit=recipe['data']['max_rows'])
+                                  row_limit=recipe['data']['max_rows'], snapshot=snapshot)
     if (prepared.schema.database_id != recipe['dataset']['id']
             or prepared.manifest['dataset'] != recipe['dataset']['path']):
         raise ValueError('Prepared dataset identity mismatch')
+    check_dataset_hash(root, recipe['dataset']['path'], snapshot,
+                       prepared.manifest['identity']['dataset_sha256'])
+    receipt = receipt_path(output_root, recipe)
     if prepared.manifest['inputs'] != recipe['inputs']:
         raise ValueError('Input specification changed; update the recipe explicitly')
     selection = split_dataset(prepared, recipe['data'])
     config = configuration(recipe, prepared, selection)
     model_path = pricer_output_path(root, recipe['output']['model'], output_root=output_root)
-    run_directory = (output_root or root/'work/learning/fast_pricing')/'runs'/recipe['id']
+    run_directory = run_path(output_root, recipe)
     result = train_experiment(prepared, selection, config, run_directory,
                               resident=resident, resume=resume)
     model_path.parent.mkdir(parents=True, exist_ok=True)
@@ -115,5 +122,5 @@ def run_recipe(recipe_path: Path, root: Path, *, cache_root=None, prepared=None,
     generation = dict(schema_version=1, status='complete', inputs=inputs,
         output={name: dict(path=recipe['output'][name], sha256=sha256(path))
                 for name,path in [('model',model_path),('metrics',metrics_path)]}, **environment())
-    write_yaml(recipe_path.with_name('generation.yaml'), generation)
+    write_yaml(receipt, generation)
     return result

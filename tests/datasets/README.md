@@ -6,6 +6,7 @@ Checks of dataset loaders, row identifiers, receipts, catalogue selection and fi
 
 ### Parameter and pricing rows
 
+- [numerical_replay_test.cpp](numerical_replay_test.cpp) — Check row selection across batch boundaries, partial resumes and failed secondary passes.
 - [dataset_loaders_test.cpp](dataset_loaders_test.cpp) — Exercise JSON loader invariants and generated-artifact validation.
 - [european_implied_volatility.py](european_implied_volatility.py) — Compare implied volatilities written to the dataset against analytical examples.
 - [factorized_model_loaders_test.cpp](factorized_model_loaders_test.cpp) — Every factor-only model base loads with neutral legacy correlation fields.
@@ -29,6 +30,7 @@ Checks of dataset loaders, row identifiers, receipts, catalogue selection and fi
 
 - [catalog_contract_test.cpp](catalog_contract_test.cpp) — Validate split catalogue metadata and construction invariants.
 - [generation_checkpoint_test.cpp](generation_checkpoint_test.cpp) — Check that an interrupted generation resumes with the correct inputs and completed rows.
+- [test_generator_inventory.py](test_generator_inventory.py) — Check the build target for each dataset, basket inputs and the row mask of two-pass replays.
 - [test_catalog_generation.py](test_catalog_generation.py) — Check catalogue staging and resume without CUDA or independent references.
 - [test_catalog_layout.py](test_catalog_layout.py) — Check catalogue paths for datasets and trained networks.
 - [test_catalog_selection.py](test_catalog_selection.py) — Check generic catalog selection and targeted compilation.

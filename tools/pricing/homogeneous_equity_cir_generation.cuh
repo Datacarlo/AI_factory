@@ -1,4 +1,4 @@
-// Five independent mother slots of one equity family, with a correlated CIR rate.
+// Five independent mother slots of one equity family, with a correlated short rate.
 #pragma once
 #include "multi_asset/rate_adjusted_model_group.cuh"
 #include "model/equity/markovian/black_scholes/dataset.hpp"
@@ -11,6 +11,8 @@
 #include "model/equity/rough/quadratic_rough_heston/causal_fft_dynamics.cuh"
 #include "model/equity/rough/rough_bergomi/dataset.hpp"
 #include "model/equity/rough/hybrid_multi_asset.cuh"
+#include "model/fixed_income/g2/dataset.hpp"
+#include "model/fixed_income/g2/correlated_dynamics.cuh"
 #include "model/fixed_income/vasicek/dataset.hpp"
 #include "model/fixed_income/vasicek/correlated_dynamics.cuh"
 #include "model/fixed_income/cir/dataset.hpp"
@@ -51,8 +53,13 @@ int generate_homogeneous_equity_cir_prices(
 ) {
     using E=RowIndexExpression;
     constexpr bool use_cir = std::is_same_v<Rate, model::fixed_income::cir::CorrelatedRatePolicy>;
-    static_assert(use_cir || std::is_same_v<Rate, model::fixed_income::vasicek::CorrelatedRatePolicy>);
-    const std::string rate_name = use_cir ? "cir" : "vasicek";
+    constexpr bool use_g2 = std::is_same_v<Rate, model::fixed_income::g2::CorrelatedRatePolicy>;
+    static_assert(use_cir || use_g2 || std::is_same_v<Rate, model::fixed_income::vasicek::CorrelatedRatePolicy>);
+    const std::string rate_name = use_cir ? "cir" : use_g2 ? "g2" : "vasicek";
+    constexpr auto rate_scheme = use_cir
+        ? "CIR full-truncation Euler, trapezoid discount integral"
+        : use_g2 ? "G2 joint Gaussian factors and integral conditional on both Brownian increments"
+                 : "Vasicek joint Gaussian short rate and integral";
     std::size_t paths=1U<<20U,limit=100000U,offset=0,product_index=0,correlation_index=0;
     bool pilot=false;
     if(argc==6 && std::string_view(argv[1])=="--pilot") {
@@ -74,6 +81,7 @@ int generate_homogeneous_equity_cir_prices(
     else load_homogeneous_slots(rough,load_model,models);
     auto rates = [&] {
         if constexpr (use_cir) return model::fixed_income::cir::load_models(rate_path);
+        else if constexpr (use_g2) return model::fixed_income::g2::load_models(rate_path);
         else return model::fixed_income::vasicek::load_models(rate_path);
     }();
     auto products=load_product(product_path);
@@ -83,11 +91,18 @@ int generate_homogeneous_equity_cir_prices(
     std::vector<std::string> external,internal;
     for(unsigned i=0;i<5;++i) for(const auto& f:factor_suffixes)
         external.push_back(model_name+"_"+std::to_string(i)+"."+f);
-    external.push_back(rate_name+".rate");
+    if constexpr (use_g2) {
+        external.push_back("g2.x");
+        external.push_back("g2.y");
+    } else {
+        external.push_back(rate_name+".rate");
+    }
     if constexpr(RoughPack::kAssetCount) {
         std::vector<std::string> variance,spot;
         RoughPack::append_factor_names(external,0,variance,spot);
-        internal=variance; internal.push_back(rate_name+".rate");
+        // The rough kernel consumes volatility shocks, rate factors, then spot shocks.
+        internal=variance;
+        internal.insert(internal.end(),external.end()-Rate::kBrownianDimension,external.end());
         internal.insert(internal.end(),spot.begin(),spot.end());
     } else internal=external;
     if(pilot) { products={products.at(product_index)}; correlations={correlations.at(correlation_index)}; }
@@ -115,7 +130,7 @@ int generate_homogeneous_equity_cir_prices(
          {"team_size",TeamSize},{"rows_per_launch",geometry.rough_rows_per_launch},
          {"streams",geometry.streams},{"threads_per_block",geometry.threads_per_block},
          {"paths_per_team",geometry.paths_per_team},{"path_chunk_size",path_chunk},
-         {"factor_order",external},{"rate_scheme",use_cir ? "CIR full-truncation Euler, trapezoid discount integral" : "Vasicek joint Gaussian short rate and integral"}},
+         {"factor_order",external},{"rate_scheme",rate_scheme}},
         run.wall_seconds,run.kernel_seconds);
     return 0;
 }

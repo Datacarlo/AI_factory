@@ -10,6 +10,9 @@
 #include "price_gradients/device_prepared_launch.cuh"
 #include "price_gradients/launch.cuh"
 #include "price_gradients/sensitivity_outputs.cuh"
+#if defined(AI_FACTORY_NUMERICAL_PARTITION)
+#include "tools/pricing/price_gradients/numerical_replay.cuh"
+#endif
 #include <iostream>
 #include <memory>
 #include <type_traits>
@@ -179,6 +182,17 @@ int execute_prepared_dataset(
         }
         std::unique_ptr<cuda::GenerationCheckpoint> checkpoint;
         std::unique_ptr<cuda::KernelDurationAccumulator> timer;
+#if defined(AI_FACTORY_NUMERICAL_PARTITION)
+        static_assert(Stochastic && first_requested && !second_requested);
+        namespace replay = ::ai_factory::numerical_replay;
+        using Stencil = pg::SensitivityStencil<node_capacity>;
+#endif
+#if defined(AI_FACTORY_SELECTED_PASS)
+        const auto resumed = replay::transfer.start;
+        if (rows != replay::total || k != replay::transfer.width ||
+            seed != replay::transfer.seed || sizeof(Stencil) != replay::transfer.stencil_size)
+            throw std::invalid_argument("Numerical passes disagree on the plan");
+#else
         if constexpr (Stochastic) {
             checkpoint = std::make_unique<cuda::GenerationCheckpoint>(
                 rows, channels
@@ -188,9 +202,17 @@ int execute_prepared_dataset(
             }
         }
         const auto resumed = checkpoint ? checkpoint->completed_prices() : 0U;
+#if defined(AI_FACTORY_NUMERICAL_PARTITION)
+        replay::transfer.prepare<Stencil>(rows, k, seed, resumed);
+#endif
+#endif
         std::vector<std::vector<float>> durable;
         if (timer) durable.assign(channels.size(), std::vector<float>(rows));
+#if defined(AI_FACTORY_SELECTED_PASS)
+        cuda::GenerationProgress progress(0U);
+#else
         cuda::GenerationProgress progress(rows, resumed);
+#endif
         std::vector<pg::SensitivityStencil<node_capacity>>
             represented_stencils(rows*k);
         std::vector<
@@ -332,7 +354,24 @@ int execute_prepared_dataset(
                 for (std::size_t offset = resumed; offset < rows;) {
                     const auto count = plan.price_count_at(offset);
                     if (timer) timer->start_batch();
+#if defined(AI_FACTORY_NUMERICAL_PARTITION)
+                    replay::for_each_range(offset, count, [&](auto first, auto length, bool selected) {
+#if defined(AI_FACTORY_SELECTED_PASS)
+                        if (selected) invoke(execution, first, length);
+#else
+                        if (!selected) {
+                            invoke(execution, first, length);
+                        } else {
+                            replay::transfer.restore(first, length,
+                                execution.prices(), execution.standard_errors(),
+                                gradients.data(), gradient_errors.data(),
+                                execution.template input<stencil_input_index_v<Plan>>());
+                        }
+#endif
+                    });
+#else
                     invoke(execution, offset, count);
+#endif
                     if constexpr (Stochastic) {
                     if (timer) {
                         timer->finish_batch();
@@ -468,6 +507,10 @@ int execute_prepared_dataset(
             }
         }
         }
+#if defined(AI_FACTORY_SELECTED_PASS)
+        replay::transfer.capture(std::move(result), represented_stencils);
+        return 0;
+#endif
         result.stencils.reserve(represented_stencils.size());
         for (const auto& stencil : represented_stencils) {
             result.stencils.push_back(pg::legacy_stencil(stencil));

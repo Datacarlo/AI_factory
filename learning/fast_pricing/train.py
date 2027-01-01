@@ -127,6 +127,7 @@ def recipe_main(default_recipe=None):
     parser = argparse.ArgumentParser(description='Train one fast-pricing recipe')
     parser.add_argument('--recipe', type=Path, default=default_recipe)
     parser.add_argument('--root', type=Path)
+    parser.add_argument('--snapshot', choices=('published', 'unpublished'))
     parser.add_argument('--output-root', type=Path)
     parser.add_argument('--cache-root', type=Path)
     parser.add_argument('--resume', action='store_true')
@@ -134,7 +135,7 @@ def recipe_main(default_recipe=None):
     if args.recipe is None:
         parser.error('--recipe is required')
     root = args.root or repository_root(args.recipe)
-    run_recipe(args.recipe, root, output_root=args.output_root, cache_root=args.cache_root, resume=args.resume)
+    run_recipe(args.recipe, root, snapshot=args.snapshot, output_root=args.output_root, cache_root=args.cache_root, resume=args.resume)
 
 
 if __name__ == '__main__':

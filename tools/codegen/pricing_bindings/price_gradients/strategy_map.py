@@ -122,7 +122,7 @@ def decision_for(model: str, product: str) -> StrategyDecision:
 
 # First-order Kmax timings on PPTI V100 (SM70). Each binding below used
 # aligned model/product rows and 2**20 Philox paths per row. The performance
-# audit and graph geometries are in maintainer/experiments/gradient_only/
+# audit and graph geometries are in the archived gradient_only experiment,
 # first_order_strategy_sm70.md. None denotes a measured mono winner.
 _FIRST_ORDER_PRODUCTION: dict[tuple[str, str], int | None] = {
     ("bates", "european_option"): None,

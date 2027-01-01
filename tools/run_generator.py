@@ -9,7 +9,6 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
-from runpy import run_path
 import shutil
 import subprocess
 import sys
@@ -27,28 +26,13 @@ except ModuleNotFoundError as error:
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "tools/codegen/pricing_bindings"))
-from capability_manifest import AVAILABLE_DATASET_SPECS  # noqa: E402
 from tools.datasets.artifact_publication import contained_path, digest, publish_pair  # noqa: E402
 from tools.datasets.dataset_provenance import cpu_model, generation_record, software_versions  # noqa: E402
 from tools.datasets.metadata_schemas import validate_document  # noqa: E402
-from tools.datasets.multi_asset_specs import REFERENCE_DATASET_SPECS  # noqa: E402
+from tools.datasets.pricing_names import public_name  # noqa: E402
+from tools.datasets.generator_inventory import PARAMETER_KINDS, generators  # noqa: E402
 
-PARAMETER_KINDS = {"model_parameters", "curve_parameters", "product_parameters",
-                   "correlation_parameters"}
-
-LOCAL_SPECS_PATH = ROOT / "work/tools/multi_asset_specs.py"
-LOCAL_DATASET_SPECS = (
-    tuple(run_path(str(LOCAL_SPECS_PATH))["LOCAL_DATASET_SPECS"])
-    if LOCAL_SPECS_PATH.is_file() else ()
-)
-
-SPECS = {
-    spec.cmake_target: spec for spec in
-    (*AVAILABLE_DATASET_SPECS, *REFERENCE_DATASET_SPECS,
-     *LOCAL_DATASET_SPECS)
-    if contained_path(ROOT, spec.generator_path).is_file()
-}
+SPECS = {spec.cmake_target: spec for spec in generators(ROOT)}
 OUTPUT_SPECS = {spec.dataset_path: spec for spec in SPECS.values()}
 
 
@@ -70,8 +54,20 @@ def recipe_for(spec) -> dict:
     return recipe
 
 
+def input_path(relative: str) -> Path:
+    # A public generator must not silently consume a pending replacement.
+    logical = Path(relative)
+    if logical.parts[:1] == ('datasets',) and (ROOT / 'datasets/published').is_dir():
+        published = contained_path(ROOT, str(Path('datasets/published') / logical.relative_to('datasets')))
+        if published.is_file():
+            return published
+        from tools.datasets.catalog_layout import physical_path
+        return physical_path(ROOT, relative)
+    return contained_path(ROOT, relative)
+
+
 def copy_input(relative: str, stage: Path) -> None:
-    source = contained_path(ROOT, relative)
+    source = input_path(relative)
     destination = stage / relative
     if not source.is_file():
         raise FileNotFoundError(source)
@@ -112,6 +108,10 @@ def enrich_receipt(spec, recipe: dict, stage: Path, build: Path, gpu: str | None
     dataset_path = stage / spec.dataset_path
     if not generation_path.is_file() or not dataset_path.is_file():
         raise FileNotFoundError(f"Generator did not create {dataset_path} and {generation_path}")
+    if recipe.get("kind") == "product_parameters" and "source_product" in recipe.get("inputs", {}):
+        expected = recipe.get("selection", {}).get("source_sha256")
+        if expected and digest(stage / recipe["inputs"]["source_product"]) != expected:
+            raise ValueError(f"Product shard source differs from {spec.recipe_yaml_path}")
     native = yaml.safe_load(generation_path.read_text())
     record = generation_record(
         native, spec.recipe_yaml_path, spec.dataset_path, recipe.get("inputs", {}),
@@ -137,18 +137,22 @@ def run_binary(build: Path, target: str, stage: Path, gpu: str | None, smoke: bo
     return time.perf_counter() - started
 
 
-def ensure_input(relative: str, stage: Path, build: Path, gpu: str | None) -> None:
+def ensure_input(relative: str, stage: Path, build: Path, gpu: str | None, parents=()) -> None:
     destination = stage / relative
     if destination.is_file():
         return
-    source = contained_path(ROOT, relative)
+    source = input_path(relative)
     if source.is_file():
         copy_input(relative, stage)
         return
     dependency = OUTPUT_SPECS.get(relative)
     if dependency is None or dependency.dataset_kind not in PARAMETER_KINDS:
         raise FileNotFoundError(f"Missing input {relative}; no parameter generator is available")
+    if relative in parents:
+        raise ValueError(f'Cyclic parameter dependency: {relative}')
     dependency_recipe = recipe_for(dependency)
+    for source_path in dependency_recipe.get('inputs', {}).values():
+        ensure_input(source_path, stage, build, gpu, (*parents, relative))
     copy_input(dependency.recipe_yaml_path, stage)
     build_target(build, dependency.cmake_target)
     wall_seconds = run_binary(build, dependency.cmake_target, stage, gpu)
@@ -159,7 +163,10 @@ def ensure_input(relative: str, stage: Path, build: Path, gpu: str | None) -> No
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("preset", choices=("local-sm89", "ppti", "ppti-gpu1", "ppti-gpu3"))
+    parser.add_argument("preset", choices=[
+        item["name"] for item in json.loads((ROOT / "CMakePresets.json").read_text())["configurePresets"]
+        if "binaryDir" in item and not item.get("hidden")
+    ])
     parser.add_argument("target", nargs="?", help="CMake generator target or its generator.cpp/recipe.yaml path")
     parser.add_argument("--build-dir", type=Path, help="override the preset build directory")
     parser.add_argument("--gpu", help="GPU index to expose to the generator (for example 0, 1, 2, 3)")
@@ -168,13 +175,16 @@ def main() -> int:
     parser.add_argument("--publish", action="store_true", help="publish a new immutable dataset and receipt")
     parser.add_argument("--run-dir", type=Path, help="unique output directory under work/; place run.log here too")
     arguments = parser.parse_args()
+    build = arguments.build_dir.resolve() if arguments.build_dir else build_directory(arguments.preset)
+    registry = build / "generators.txt"
+    enabled = set(registry.read_text().splitlines()) if registry.is_file() else set(SPECS)
     if arguments.list:
-        for name in sorted(SPECS):
+        for name in sorted(enabled.intersection(SPECS)):
             print(name)
         return 0
     if not arguments.target:
         parser.error("specify a generator target or use --list")
-    target = arguments.target
+    target = public_name(arguments.target)
     if target not in SPECS:
         matches = [spec.cmake_target for spec in SPECS.values()
                    if target in (spec.generator_path, spec.recipe_yaml_path)]
@@ -188,7 +198,8 @@ def main() -> int:
         parser.error("--smoke-test does not publish a dataset")
     if arguments.publish and arguments.run_dir:
         parser.error("--publish and --run-dir cannot be combined")
-    build = arguments.build_dir.resolve() if arguments.build_dir else build_directory(arguments.preset)
+    if target not in enabled:
+        parser.error(f"{target} is unavailable in {build}. Check MathDx and reconfigure CMake.")
     if not (build / "CMakeCache.txt").is_file():
         parser.error(f"configure {arguments.preset} first; missing {build / 'CMakeCache.txt'}")
     recipe = recipe_for(spec)
@@ -216,8 +227,8 @@ def main() -> int:
     stage = run_dir
     print(f"Staging directory: {stage}", flush=True)
     copy_input(spec.recipe_yaml_path, stage)
-    for input_path in recipe.get("inputs", {}).values():
-        ensure_input(input_path, stage, build, arguments.gpu)
+    for source_path in recipe.get("inputs", {}).values():
+        ensure_input(source_path, stage, build, arguments.gpu)
     build_target(build, target)
     wall_seconds = run_binary(build, target, stage, arguments.gpu, arguments.smoke_test)
     if arguments.smoke_test:
@@ -227,7 +238,7 @@ def main() -> int:
     dataset = stage / spec.dataset_path
     if arguments.publish:
         missing_published_inputs = [name for name in recipe.get("inputs", {}).values()
-                                    if not contained_path(ROOT, name).is_file()]
+                                    if not input_path(name).is_file()]
         if missing_published_inputs:
             raise ValueError(
                 "Cannot publish while parameter inputs exist only in the staged run: "

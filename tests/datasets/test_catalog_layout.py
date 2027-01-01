@@ -43,6 +43,17 @@ class PublicationLayoutTests(unittest.TestCase):
         p = self.make('work/datasets/model/heston.json')
         self.assertEqual(physical_path(self.root, 'work/datasets/model/heston.json'), p)
 
+    def test_historical_receipts_follow_the_local_archive(self):
+        relative = 'catalog/qualifications/probe/manifest.json'
+        old = 'maintainer/evidence/' + relative
+        self.assertEqual(logical_path(self.root, old), self.root / old)
+        archive = 'project_journal/evidence/maintenance-2026-12-31/archives/'
+        target = self.make(archive + relative)
+        for source in (old, 'work/' + relative):
+            self.assertEqual(logical_path(self.root, source), target)
+        with self.assertRaises(ValueError):
+            logical_path(self.root, 'maintainer/evidence/../outside')
+
     def test_traversal_still_rejected(self):
         for path in ('../dataset.json', '/tmp/dataset.json'):
             with self.assertRaises(ValueError):

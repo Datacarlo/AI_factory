@@ -61,6 +61,8 @@ def _read_recipe(dataset_path: Path, recipe_path: str | Path | None = None) -> d
             if parent.name == "samples":
                 suffix = dataset_path.relative_to(parent).with_suffix("")
                 for root in parent.parents:
+                    if parent.parent.name == "unpublished":
+                        candidates.append(root / "catalog_unpublished/samples" / suffix / "recipe.yaml")
                     candidates.append(root / "catalog/samples" / suffix / "recipe.yaml")
                 break
         candidates.append(dataset_path.with_suffix(".recipe.yaml"))
