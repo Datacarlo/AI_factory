@@ -28,6 +28,7 @@ quote_convention:
     mode: lower_barrier_on_mean_normalized_spot
     unit: dimensionless
     underlying: mean_i(S_i(t)/S_i(0))
+pricing_method: monte_carlo
 numerical_method:
   discount: stochastic CIR integral at each cashflow
   rate_scheme: CIR full-truncation Euler; trapezoidal rate integral

@@ -40,11 +40,11 @@ class PublicCatalogInventoryTest(unittest.TestCase):
                 self.assertIn(OUTPUT_SPECS[parent].dataset_kind, PARAMETER_KINDS)
 
     def test_shard_provenance_is_bound_to_the_source_receipt(self):
-        from tools.datasets.dataset_provenance import generation_inputs
         for path in (ROOT / 'catalog/parameters/product').glob('*/*_shard*/recipe.yaml'):
             recipe = yaml.safe_load(path.read_text())
             receipt = yaml.safe_load(path.with_name('generation.yaml').read_text())
-            parent = generation_inputs(recipe, receipt)['source_product']
+            self.assertEqual(set(receipt['inputs']), set(recipe['inputs']))
+            parent = receipt['inputs']['source_product']
             source = Path(recipe['inputs']['source_product']).relative_to('datasets')
             full = ROOT / 'catalog' / source.with_suffix('') / 'generation.yaml'
             self.assertEqual(parent, yaml.safe_load(full.read_text())['output'])

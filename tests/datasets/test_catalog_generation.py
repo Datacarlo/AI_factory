@@ -534,12 +534,15 @@ class GenerationTests(unittest.TestCase):
         contents += '  "database_id": "samples",\n'
         contents += '  "model_family": "Test model",\n'
         contents += '  "row_count": 2,\n'
-        contents += '  "time_convention": {"days_per_year":252},\n'
+        contents += '  "time_convention": {"unit":"business_day","days_per_year":252},\n'
         contents += '  "results": [\n'
         contents += ",\n".join(json.dumps(row) for row in rows) + "\n  ]\n}\n"
         path.write_text(contents)
         campaign.check_samples(path, job, recipe)
+        path.write_text(contents.replace('"unit":"business_day",', ''))
+        campaign.check_samples(path, job, recipe)
         for invalid in (contents[:-6], contents.replace('"spot": 1.1', '"spot": NaN'),
+                        contents.replace('"business_day"', '"calendar_day"'),
                         contents.replace('"id": 1', '"id": 0'),
                         contents.replace('"id": 1', '"id": true'),
                         contents.replace('"parameters": {"x": 1.0}', '"parameters": {}'),

@@ -5,14 +5,12 @@
 int main(int argc, char** argv) {
     using namespace ai_factory::workbench;
     namespace sampling = offline::sampling::variance_gamma;
-    return sampling::generate(
-        argc,
-        argv,
-        sampling::recipe(
-            "variance_gamma_samples_01",
-            3'000'000U,
-            1U,
-            {11668828236539756544ULL, 11668828237613498368ULL, 11668828238687240192ULL}
-        )
+    auto recipe = sampling::recipe(
+        "variance_gamma_samples_01",
+        3'000'000U,
+        1U,
+        {11668828236539756544ULL, 11668828237613498368ULL, 11668828238687240192ULL}
     );
+    recipe.legacy_time_convention = true;
+    return sampling::generate(argc, argv, recipe);
 }

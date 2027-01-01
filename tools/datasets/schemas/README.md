@@ -4,7 +4,7 @@
 
 ## Units and uncertainty
 
-The JSON header gives the time and quote conventions. A strike of 1.05 quoted relative to the initial spot means 105% of that spot. A rate spread uses the unit named in the contract. Preserve these units when interpreting the gradient.
+The JSON header gives the time and quote conventions. One year is 252 business days. Maturities are given in days. When present, `product.maturity_years` is a sensitivity per year. A strike of 1.05 quoted relative to the initial spot means 105% of that spot. A rate spread uses the unit named in the contract.
 
 For Monte Carlo results, the standard error measures sampling uncertainty in the estimated mean. A gradient standard error refers to its sensitivity estimate. Neither measures time-grid bias or model error.
 
@@ -13,6 +13,16 @@ European equity call and put datasets outside Black–Scholes also report annual
 ## Recipe and generation record
 
 The recipe specifies the method, inputs and selection. With rejection, the candidate count can exceed the published row count. The [row mapping](../../../src/pricing_rows/README.md) explains how to reconstruct the selection.
+
+`pricing_method` identifies how the price is computed.
+
+| Value | Method |
+|---|---|
+| `closed_form` | Evaluate a pricing formula without sampling paths. |
+| `monte_carlo` | Average discounted payoffs over simulated paths. |
+| `least_squares_monte_carlo` | Estimate continuation values by regression to decide when to exercise. |
+
+An exact simulation step can still be part of a Monte Carlo calculation. The `sensitivity` section describes how gradients are computed.
 
 A generation record lists status, inputs, output, hardware and software where applicable. It records SHA-256 checksums for the data files. Use the [compatibility checker](../check_dataset_compatibility.py) to verify a downloaded dataset.
 

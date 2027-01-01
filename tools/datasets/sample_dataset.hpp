@@ -32,6 +32,8 @@ struct ModelSampleRecipe {
     nlohmann::ordered_json parameter_sampling;
     nlohmann::ordered_json output_descriptions;
     nlohmann::ordered_json time_grid;
+    // Older published samples used the same day count without an explicit unit.
+    bool legacy_time_convention = false;
 };
 
 struct ModelSampleExecution {

@@ -88,6 +88,7 @@ int main() {
         || document.at("model_family") != "Test model"
         || document.at("row_count") != 4U
         || document.contains("parameters")
+        || document.at("time_convention").at("unit") != "business_day"
         || document.at("time_convention").at("days_per_year") != 252
         || document.at("results").at(0).at("parameters").at("sigma") != 0.2f
         || document.at("results").at(1).at("parameters").at("sigma") != 0.2f
@@ -140,10 +141,33 @@ int main() {
             throw std::runtime_error("iid sample association changed");
         }
     }
+    auto legacy = iid_recipe;
+    legacy.legacy_time_convention = true;
+    legacy.database_id = "legacy";
+    legacy.dataset_path = directory / "legacy.json";
+    legacy.catalog_path = directory / "legacy_generation.yaml";
+    write_model_sample_dataset(
+        legacy, {4U, 1U, true, 0.01, 0.001, {{"threads_per_block", 128U}}},
+        [&](std::size_t i) { return nlohmann::ordered_json{{"sigma", variances[i]}}; },
+        maturity_days, {{"spot", &spots}, {"variance", &variances}}
+    );
+    validate_model_sample_dataset_file(legacy.dataset_path, 4U, 63U, 504U);
+    const auto previous = read_json_file(legacy.dataset_path);
+    if (previous.at("time_convention").contains("unit") || previous.at("results") != iid.at("results")) {
+        throw std::runtime_error("legacy sample replay changed");
+    }
+
     auto corrupted = iid;
-    corrupted["results"][1]["id"] = 0U;
+    corrupted["time_convention"]["unit"] = "year";
     { std::ofstream file(iid_recipe.dataset_path); file << corrupted.dump(); }
     bool rejected = false;
+    try { validate_model_sample_dataset_file(iid_recipe.dataset_path, 4U, 63U, 504U); }
+    catch (const std::runtime_error&) { rejected = true; }
+    if (!rejected) throw std::runtime_error("incorrect sample time unit accepted");
+    corrupted = iid;
+    corrupted["results"][1]["id"] = 0U;
+    { std::ofstream file(iid_recipe.dataset_path); file << corrupted.dump(); }
+    rejected = false;
     try { validate_model_sample_dataset_file(iid_recipe.dataset_path, 4U, 63U, 504U); }
     catch (const std::runtime_error&) { rejected = true; }
     if (!rejected) throw std::runtime_error("duplicate observation ID accepted");

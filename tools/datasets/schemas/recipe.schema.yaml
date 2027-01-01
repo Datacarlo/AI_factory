@@ -26,6 +26,11 @@ properties:
   candidate_row_count:
     type: integer
     minimum: 1
+  pricing_method:
+    enum: [closed_form, monte_carlo, least_squares_monte_carlo]
+  paths_per_price:
+    type: integer
+    minimum: 0
   random_number_generator:
     const: philox
   exercise_replay:
@@ -53,6 +58,13 @@ oneOf:
   - required: [row_count]
   - required: [candidate_row_count, row_selection]
 allOf:
+  - if:
+      required: [pricing_method]
+    then:
+      required: [paths_per_price]
+      properties:
+        kind:
+          enum: [prices, price_gradients, price_delta]
   - not:
       anyOf:
         - required: [rng_mapping_version]

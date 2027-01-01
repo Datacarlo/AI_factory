@@ -5,14 +5,12 @@
 int main(int argc, char** argv) {
     using namespace ai_factory::workbench;
     namespace sampling = offline::sampling::schobel_zhu;
-    return sampling::generate(
-        argc,
-        argv,
-        sampling::recipe(
-            "schobel_zhu_samples_01",
-            3'000'000U,
-            1U,
-            {11668827961661849600ULL, 11668827962735591424ULL, 11668827963809333248ULL}
-        )
+    auto recipe = sampling::recipe(
+        "schobel_zhu_samples_01",
+        3'000'000U,
+        1U,
+        {11668827961661849600ULL, 11668827962735591424ULL, 11668827963809333248ULL}
     );
+    recipe.legacy_time_convention = true;
+    return sampling::generate(argc, argv, recipe);
 }

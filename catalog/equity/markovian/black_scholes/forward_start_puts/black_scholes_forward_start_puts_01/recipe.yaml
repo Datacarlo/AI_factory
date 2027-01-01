@@ -23,6 +23,7 @@ quote_convention:
     mode: multiplier_of_reset_spot
     unit: dimensionless
     effective_level: moneyness * S(reset_time)
+pricing_method: closed_form
 time_representation:
   kind: exact_schedule_transition
   contractual_days_per_year: 252

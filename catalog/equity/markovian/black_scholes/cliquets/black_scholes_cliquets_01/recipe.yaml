@@ -33,6 +33,7 @@ quote_convention:
   global_cap:
     mode: cumulative_return_bound
     unit: dimensionless
+pricing_method: monte_carlo
 time_representation:
   kind: exact_schedule_transition
   contractual_days_per_year: 252

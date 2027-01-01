@@ -29,6 +29,7 @@ quote_convention:
     mode: ratio_to_initial_spot
     unit: dimensionless
     observation: S(t_i)/S(0)
+pricing_method: monte_carlo
 numerical_method:
   engine: equity_volterra_fft
 time_grid:

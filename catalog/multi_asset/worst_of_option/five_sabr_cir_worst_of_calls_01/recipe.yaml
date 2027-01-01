@@ -24,6 +24,7 @@ quote_convention:
     mode: strike_on_min_normalized_spot
     unit: dimensionless
     underlying: min_i(S_i(T)/S_i(0))
+pricing_method: monte_carlo
 numerical_method:
   discount: stochastic CIR integral at each cashflow
   rate_scheme: CIR full-truncation Euler; trapezoidal rate integral

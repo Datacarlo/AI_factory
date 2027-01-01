@@ -453,11 +453,14 @@ def _render_sample_generation_header(model: SampleModelSpec) -> str:
 
 def _render_sample_recipe_source(model: SampleModelSpec, dataset) -> str:
     domain = resolve_rng_domain(dataset)
+    leaf = Path(dataset.generator_path).parent.relative_to("catalog").as_posix()
+    legacy = leaf in _catalog_leaves_with("legacySampleTimeConvention", True)
     return _render_dollar_template(
         "sampling/catalog/generator.cpp.tpl",
         {
             "display": model.display,
             "sample_kind": "unconditional",
+            "legacy_time_convention": "\n    recipe.legacy_time_convention = true;" if legacy else "",
             "source_folder": model.source_folder,
             "model_name": model.name,
             "database_id": dataset.dataset_id,
@@ -1000,6 +1003,7 @@ def generate_price_delta_recipes(output_root: Path) -> list[Path]:
             "output": {"path": dataset.dataset_path, "format": "json"},
             "construction": dataset.construction,
             "paths_per_price": 1048576 if stochastic else 0,
+            **({"numerical_method": {"algorithm": "longstaff_schwartz"}} if lsm else {}),
             "launch_profile": "inherited price profile; inspect compiled plan; not delta-tuned",
             "sensitivity": {"parameter": "spot", "method": values["method"],
                             "relative_full_width": .01},

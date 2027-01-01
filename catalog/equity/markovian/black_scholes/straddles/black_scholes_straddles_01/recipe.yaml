@@ -22,6 +22,7 @@ quote_convention:
     mode: ratio_to_central_spot
     unit: dimensionless
     effective_level: strike * S0
+pricing_method: closed_form
 time_representation:
   kind: exact_terminal_transition
   contractual_days_per_year: 252

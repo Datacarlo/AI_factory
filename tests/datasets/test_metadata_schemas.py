@@ -3,6 +3,7 @@
 from pathlib import Path
 import unittest
 
+from tools.datasets.metadata_format import normalize_recipe
 from tools.datasets.metadata_schemas import catalogue_documents, load_document, validate_document
 
 
@@ -10,6 +11,31 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class MetadataSchemaTest(unittest.TestCase):
+    def test_pricing_method_tracks_the_price_engine(self):
+        base = {
+            "schema_version": 1, "kind": "prices", "dataset_id": "example_01",
+            "generator": "catalog/model/example/generator.cpp",
+            "output": {"path": "datasets/model/example.json", "format": "json"},
+            "row_count": 1, "time_representation": {"kind": "exact_terminal_transition"},
+        }
+        cases = (
+            (0, {}, "closed_form"),
+            (4096, {}, "monte_carlo"),
+            (4096, {"engine": "equity_lsm_exact"}, "least_squares_monte_carlo"),
+            (4096, {"algorithm": "longstaff_schwartz"}, "least_squares_monte_carlo"),
+        )
+        for paths, engine, expected in cases:
+            with self.subTest(paths=paths, engine=engine):
+                recipe = normalize_recipe(dict(base, paths_per_price=paths, numerical_method=engine))
+                self.assertEqual(recipe["pricing_method"], expected)
+                self.assertEqual(normalize_recipe(recipe), recipe)
+                validate_document(recipe, "recipe")
+                recipe["pricing_method"] = "closed_form" if paths else "monte_carlo"
+                with self.assertRaisesRegex(ValueError, "pricing_method"):
+                    validate_document(recipe, "recipe")
+                with self.assertRaisesRegex(ValueError, "pricing_method"):
+                    normalize_recipe(recipe)
+
     def test_current_recipe_and_generation_shapes(self):
         recipe = {
             "schema_version": 1, "kind": "prices", "dataset_id": "example_01",
@@ -43,6 +69,12 @@ class MetadataSchemaTest(unittest.TestCase):
             with self.subTest(recipe=str(path.relative_to(ROOT))):
                 recipe = load_document(path)
                 validate_document(recipe, "recipe", path)
+                if recipe["kind"] in {"prices", "price_gradients"}:
+                    exercise = path.parent.parent.name.startswith(("american_", "bermudan_"))
+                    self.assertEqual(recipe["pricing_method"] == "least_squares_monte_carlo", exercise)
+                    self.assertEqual(recipe["pricing_method"] == "closed_form", "seeds" not in recipe)
+                else:
+                    self.assertNotIn("pricing_method", recipe)
                 self.assertEqual(
                     recipe["generator"],
                     (path.relative_to(ROOT).parent / "generator.cpp").as_posix(),

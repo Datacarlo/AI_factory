@@ -27,6 +27,7 @@ quote_convention:
     mode: ratio_to_initial_spot
     unit: dimensionless
     observation: indicator(S_i(t)/S_i(0))
+pricing_method: monte_carlo
 numerical_method:
   discount: stochastic CIR integral at each cashflow
   rate_scheme: CIR full-truncation Euler; trapezoidal rate integral
