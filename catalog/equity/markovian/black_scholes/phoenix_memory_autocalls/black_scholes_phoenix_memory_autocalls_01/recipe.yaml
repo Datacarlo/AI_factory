@@ -30,6 +30,7 @@ quote_convention:
     mode: ratio_to_central_spot
     unit: dimensionless
     effective_level: protection_barrier * S0
+pricing_method: monte_carlo
 time_representation:
   kind: exact_schedule_transition
   contractual_days_per_year: 252

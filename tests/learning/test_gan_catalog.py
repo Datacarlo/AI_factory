@@ -53,6 +53,22 @@ def test_preparation_preserves_all_train_rows_and_grouped_holdouts(tiny):
     assert prepare(root,recipe).fingerprint==data.fingerprint
 
 
+def test_explicit_business_day_preserves_gan_inputs(tiny):
+    root, _, recipe, _ = tiny
+    dataset = collection_path(root, recipe['dataset']['path'], 'datasets', output_root=root)
+    original = dataset.read_text()
+    before = prepare(root, recipe)
+    updated = original.replace('"days_per_year": 252', '"unit": "business_day", "days_per_year": 252')
+    assert updated != original
+    dataset.write_text(updated)
+    after = prepare(root, recipe)
+    np.testing.assert_array_equal(before.conditions, after.conditions)
+    np.testing.assert_array_equal(before.observations, after.observations)
+    dataset.write_text(updated.replace('"business_day"', '"week"'))
+    with pytest.raises(ValueError, match='business days'):
+        prepare(root, recipe)
+
+
 def test_overlap_ignores_maturity_and_fixed_inputs_are_checked(tiny):
     root,path,recipe,ref=tiny
     c,v,meta=load_reference(ref,'cir')

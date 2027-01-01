@@ -28,6 +28,7 @@ quote_convention:
     mode: additive_to_initial_par_swap_rate
     unit: annualized_decimal_rate
     effective_level: strike = initial_par_swap_rate + strike_spread
+pricing_method: monte_carlo
 time_representation:
   kind: exact_terminal_transition
   contractual_days_per_year: 252

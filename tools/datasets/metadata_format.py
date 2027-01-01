@@ -13,7 +13,7 @@ RECIPE_ORDER = (
     'inputs', 'output', 'row_layout', 'outputs', 'implied_volatility',
     'row_count', 'candidate_row_count', 'construction', 'product_shard',
     'curve_assignment', 'row_selection', 'quote_convention',
-    'numerical_method', 'central_price_engine', 'time_grid', 'time_representation',
+    'pricing_method', 'numerical_method', 'central_price_engine', 'time_grid', 'time_representation',
     'paths_per_price', 'random_number_generator', 'seeds',
     'sensitivity', 'sensitivity_strategy', 'exercise_replay',
     'fit_and_valuation_paths', 'standard_error_scope', 'execution',
@@ -29,6 +29,25 @@ def ordered(data, keys):
     return {key: data[key] for key in keys if key in data} | {
         key: value for key, value in data.items() if key not in keys
     }
+
+
+def pricing_method(recipe):
+    """Classify the central price independently of the transition and gradient rules."""
+    paths = recipe['paths_per_price']
+    if type(paths) is not int or paths < 0:
+        raise ValueError('Expected a non-negative integer paths_per_price')
+    numerical = recipe.get('numerical_method', {})
+    engine = numerical.get('engine', '')
+    lsm = (numerical.get('algorithm') == 'longstaff_schwartz'
+           or engine.startswith('equity_lsm_') or engine == 'fixed_income_lsm'
+           or 'exercise_replay' in recipe or 'fit_and_valuation_paths' in recipe)
+    if lsm:
+        if not paths:
+            raise ValueError('Least-squares Monte Carlo requires paths')
+        return 'least_squares_monte_carlo'
+    if paths and engine.endswith('_closed_form'):
+        raise ValueError('Closed-form pricing cannot require paths')
+    return 'monte_carlo' if paths else 'closed_form'
 
 
 def normalize_recipe(document):
@@ -75,6 +94,10 @@ def normalize_recipe(document):
                 if key in target and target[key] != value:
                     raise ValueError(f'Conflicting {name}.{key}')
                 target[key] = value
+    if 'paths_per_price' in result:
+        method = pricing_method(result)
+        if result.setdefault('pricing_method', method) != method:
+            raise ValueError('Conflicting pricing_method and pricing settings')
     if isinstance(result.get('time_grid'), dict):
         result['time_grid'] = ordered(result['time_grid'], GRID_ORDER)
     if isinstance(result.get('sensitivity'), dict):

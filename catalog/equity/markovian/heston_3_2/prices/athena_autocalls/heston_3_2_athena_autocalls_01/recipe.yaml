@@ -30,6 +30,7 @@ quote_convention:
     mode: ratio_to_central_spot
     unit: dimensionless
     effective_level: protection_barrier * S0
+pricing_method: monte_carlo
 numerical_method:
   engine: equity_markovian
 time_grid:

@@ -273,7 +273,10 @@ def check_samples(path: Path, job: dict, recipe: dict) -> None:
                         and record[key] != expected_header[key])):
                 raise ValueError(f"Sample header contradicts recipe: {key}")
         convention = json.loads("{" + stream.readline().strip().removesuffix(",") + "}")
-        if convention != {"time_convention": {"days_per_year": 252}}:
+        if convention not in (
+            {"time_convention": {"unit": "business_day", "days_per_year": 252}},
+            {"time_convention": {"days_per_year": 252}},  # Previously published samples.
+        ):
             raise ValueError("Invalid sample time convention")
         if job["rows"] != recipe["shape"]["parameter_count"] * recipe["shape"]["paths_per_parameter"]:
             raise ValueError("Sample shape contradicts row count")
@@ -695,6 +698,7 @@ def freeze(root: Path, build: Path, run: Path, jobs: list[dict], publish: bool,
         name: copy_frozen(contained_path(root, name), contained_path(run / "sources", name))
         for name in ("tools/datasets/generate_catalog.py", "tools/datasets/artifact_publication.py",
                      "tools/datasets/dataset_provenance.py",
+                     "tools/datasets/metadata_format.py",
                      "tools/datasets/metadata_schemas.py",
                      "tools/datasets/schemas/campaign.schema.yaml",
                      "tools/datasets/schemas/generation.schema.yaml",

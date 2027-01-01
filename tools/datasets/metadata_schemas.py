@@ -12,6 +12,11 @@ from typing import Iterable
 import jsonschema
 import yaml
 
+if __package__:
+    from .metadata_format import pricing_method
+else:  # Running python tools/datasets/metadata_schemas.py directly.
+    from metadata_format import pricing_method
+
 
 ROOT = Path(__file__).resolve().parents[2]
 DATASET_SCHEMA_ROOT = ROOT / "tools" / "datasets" / "schemas"
@@ -48,6 +53,10 @@ def validate_document(document: object, kind: str, source: object = "document") 
         key=lambda error: tuple(str(part) for part in error.absolute_path),
     )
     if not errors:
+        if kind == "recipe" and "pricing_method" in document:
+            expected = pricing_method(document)
+            if document["pricing_method"] != expected:
+                raise ValueError(f"{source}: pricing_method must be {expected}")
         return
     error = errors[0]
     location = ".".join(str(part) for part in error.absolute_path) or "<root>"

@@ -5,14 +5,12 @@
 int main(int argc, char** argv) {
     using namespace ai_factory::workbench;
     namespace sampling = offline::sampling::heston;
-    return sampling::generate(
-        argc,
-        argv,
-        sampling::recipe(
-            "heston_samples_01",
-            3'000'000U,
-            1U,
-            {11668827128438194176ULL, 11668827129511936000ULL, 11668827130585677824ULL}
-        )
+    auto recipe = sampling::recipe(
+        "heston_samples_01",
+        3'000'000U,
+        1U,
+        {11668827128438194176ULL, 11668827129511936000ULL, 11668827130585677824ULL}
     );
+    recipe.legacy_time_convention = true;
+    return sampling::generate(argc, argv, recipe);
 }

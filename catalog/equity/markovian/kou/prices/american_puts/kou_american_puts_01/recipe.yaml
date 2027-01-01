@@ -26,6 +26,7 @@ quote_convention:
     mode: ratio_to_central_spot
     unit: dimensionless
     effective_level: strike * S0
+pricing_method: least_squares_monte_carlo
 numerical_method:
   engine: equity_lsm_exact
 paths_per_price: 1048576

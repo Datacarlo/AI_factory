@@ -5,14 +5,12 @@
 int main(int argc, char** argv) {
     using namespace ai_factory::workbench;
     namespace sampling = offline::sampling::rough_stein_stein;
-    return sampling::generate(
-        argc,
-        argv,
-        sampling::recipe(
-            "rough_stein_stein_samples_01",
-            3'000'000U,
-            1U,
-            {11668829035403673600ULL, 11668829036477415424ULL, 11668829037551157248ULL}
-        )
+    auto recipe = sampling::recipe(
+        "rough_stein_stein_samples_01",
+        3'000'000U,
+        1U,
+        {11668829035403673600ULL, 11668829036477415424ULL, 11668829037551157248ULL}
     );
+    recipe.legacy_time_convention = true;
+    return sampling::generate(argc, argv, recipe);
 }

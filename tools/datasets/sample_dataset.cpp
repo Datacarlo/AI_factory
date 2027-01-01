@@ -166,12 +166,18 @@ void write_streamed_json(
         );
     }
 
+    nlohmann::ordered_json time_convention = nlohmann::ordered_json::object();
+    if (!recipe.legacy_time_convention) {
+        time_convention["unit"] = "business_day";
+    }
+    time_convention["days_per_year"] = 252;
+
     // Each observation is self-contained. Rules and execution stay in the YAML.
     output << "{\n"
            << "  \"database_id\": " << nlohmann::json(recipe.database_id).dump() << ",\n"
            << "  \"model_family\": " << nlohmann::json(recipe.model_family).dump() << ",\n"
            << "  \"row_count\": " << row_count << ",\n"
-           << "  \"time_convention\": {\"days_per_year\":252},\n"
+           << "  \"time_convention\": " << time_convention.dump() << ",\n"
            << "  \"results\": [\n";
     nlohmann::ordered_json parameters;
 
@@ -307,7 +313,9 @@ void validate_model_sample_dataset_file(
         || !document.at("model_family").is_string()
         || document.at("model_family").get<std::string>().empty()
         || document.at("row_count") != expected_row_count
-        || document.at("time_convention") != nlohmann::ordered_json{{"days_per_year", 252}}
+        || (document.at("time_convention") != nlohmann::ordered_json{{"days_per_year", 252}}
+            && document.at("time_convention") != nlohmann::ordered_json{
+                {"unit", "business_day"}, {"days_per_year", 252}})
         || !document.at("results").is_array()
         || document.at("results").size() != expected_row_count) {
         throw std::runtime_error("Invalid model-sample dataset envelope.");

@@ -1,7 +1,7 @@
 schema_version: 4
 status: complete
 inputs:
-  source:
+  source_product:
     path: datasets/parameters/product/zero_coupon_bond_up_and_out/zero_coupon_bond_up_and_outs_01.json
     sha256: b322411f7da75bae792df4f58a203df72d87ed63096b2dfc25a30ab174d73e31
 output:

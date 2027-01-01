@@ -92,6 +92,8 @@ def _schema_from_header(header: dict, recipe: dict, first: dict) -> TerminalSche
         raise ValueError("row_count does not match recipe shape")
     if shape.get("row_order") != "parameter-major, then path-major":
         raise ValueError("Unsupported sample row order")
+    if header["time_convention"].get("unit", "business_day") != "business_day":
+        raise ValueError("Expected sample maturities in business days")
     days_per_year = _positive_int(
         header["time_convention"]["days_per_year"], "days_per_year"
     )
