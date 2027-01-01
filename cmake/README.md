@@ -1,25 +1,38 @@
 # Build the pricing library
 
-Use CMake 3.20 or later, a C++20 compiler and CUDA Toolkit 12.9.x or 13.2.x. The build also uses nlohmann-json, Python, PyYAML and jsonschema. The Volterra FFT targets require MathDx with cuFFTDx.
+To run a notebook or train a network from an existing dataset, use [the learning code](../learning/) directly. CMake builds the C++ and CUDA library, dataset generators and tests.
 
-From the repository root, set the GPU architecture and MathDx installation for your machine. This example targets SM 89.
+## Build one generator
+
+Use CMake 3.20 or later, a C++20 compiler, CUDA 12.9.x or 13.2.x and nlohmann-json. The catalogue uses Python 3 and PyYAML. The [generator runner](../tools/run_generator.py) also checks the metadata with jsonschema.
+
+Run these commands from the repository root. Replace `89` with your GPU architecture.
 
 ```sh
-cmake -S . -B build -G Ninja -DCUDA_WORKBENCH_ARCHITECTURES=89 -DAI_FACTORY_MATHDX_ROOT=/path/to/mathdx
-cmake --build build --target ai_factory_host_tests
-ctest --test-dir build -R '^dataset_catalog$' --output-on-failure
+cmake -S . -B build -G Ninja -DCUDA_WORKBENCH_ARCHITECTURES=89
+cmake --build build --target generate_heston_european_calls_01 --parallel 2
 ```
 
-Run `cmake --build build --target help` to list available targets. This directory registers the [library](../src/README.md), [catalogue generators](../catalog/README.md) and [tests](../tests/README.md). The [presets](../CMakePresets.json) give examples of compiler and dependency paths.
+This compiles the Heston call generator and its dependencies. Running the generator is a separate step. See [the recipe](../catalog/equity/markovian/heston/european_calls/heston_european_calls_01/) before starting a full simulation.
+
+- See `build/generators.txt` for the generators available in this build.
+- For Volterra FFT and multi-asset prices, add `-DAI_FACTORY_MATHDX_ROOT=/path/to/mathdx` at configuration. The directory must contain `include/cufftdx.hpp` from cuFFTDx 1.6.1.
+- For a library build without Python, set `-DAI_FACTORY_BUILD_CATALOG=OFF -DBUILD_TESTING=OFF`.
+- The [presets](../CMakePresets.json) describe specific GPU installations. Check compiler paths and tuning settings before reusing one.
+
+## Verify the build
+
+```sh
+cmake --build build --target ai_factory_host_tests --parallel 2
+ctest --test-dir build -R '^(dataset_catalog|generator_inventory)$' --output-on-failure
+```
+
+The [catalogue manifest](../catalog/manifest.json) lists the available datasets. Each recipe supplies its inputs and any numerical replay profile. Reconfigure after adding new leaves. A missing generator, conflicting name or invalid replay mask stops configuration.
 
 ## In this folder
 
-- [AIFactoryRuntime.cmake](AIFactoryRuntime.cmake) · [AIFactoryTargets.cmake](AIFactoryTargets.cmake) — Define shared libraries and build targets.
-- [AIFactoryCatalog.cmake](AIFactoryCatalog.cmake) — Register generators from the catalogue.
-- [AIFactoryTests.cmake](AIFactoryTests.cmake) — Register the checks available through CTest.
-- [generated/](generated/) — Generated build inventories for the pricing and simulation bindings.
-- [AIFactoryHomogeneousMultiAsset.cmake](AIFactoryHomogeneousMultiAsset.cmake) — Register the homogeneous five-equity generators with CIR discounting.
-- [AIFactoryMultiAsset.cmake](AIFactoryMultiAsset.cmake) — Register the joint-model pricing targets.
-- [AIFactoryMultiAssetNovember27.cmake](AIFactoryMultiAssetNovember27.cmake) — Register the five-equity generators with CIR or Vasicek discounting.
-- [AIFactoryProductShards.cmake](AIFactoryProductShards.cmake) — Register the product subsets used by Cartesian pricing datasets.
-- [price_gradients](price_gradients) — Build modules for sensitivity targets and their tests.
+- [configuration/](configuration/) selects the compiler, GPU architecture, launch settings and optional FFT support.
+- [libraries/](libraries/) defines the libraries shared by generators and tests.
+- [catalog/](catalog/) registers the dataset executables and isolates numerical variants.
+- [tests/](tests/) groups host, CUDA and sensitivity tests.
+- [generated/](generated/) records which model and product combinations the library implements.

@@ -23,13 +23,14 @@ POLICY = 'equity_contract_coordinates_v1'
 RATES_POLICY = 'fixed_income_quoted_fixed_contract_v1'
 
 
-def inspect_dataset(root: Path, logical_path: str) -> dict:
+def inspect_dataset(root: Path, logical_path: str, *, snapshot='published') -> dict:
+    from learning.common.io import dataset_leaf
     parts = Path(logical_path).parts
     fixed_income = parts[1:2] == ('fixed_income',)
     if len(parts) < 5 or parts[0] != 'datasets' or parts[1] not in ('equity', 'fixed_income'):
         raise ValueError('This preparation policy requires a single-asset dataset')
-    path = dataset_path(root, logical_path)
-    recipe_path = root / 'catalog' / Path(*parts[1:]).with_suffix('') / 'recipe.yaml'
+    path = dataset_path(root, logical_path, snapshot=snapshot)
+    recipe_path = dataset_leaf(root, logical_path, snapshot) / 'recipe.yaml'
     recipe = yaml.safe_load(recipe_path.read_text())
     with open_object_array(path, 'results') as (header, rows):
         first = next(rows)
@@ -39,7 +40,7 @@ def inspect_dataset(root: Path, logical_path: str) -> dict:
     for role, relative in recipe['inputs'].items():
         if role not in (('model', 'product', 'curve') if fixed_income else ('model', 'product')):
             raise ValueError('Unsupported input role: ' + role)
-        parent = dataset_path(root, relative)
+        parent = dataset_path(root, relative, snapshot=snapshot)
         document = json.loads(parent.read_text())
         parent_rows = {str(r['id']): r['parameters'] for r in document[role + 's']}
         parent_id = header[role + '_dataset']
@@ -157,8 +158,8 @@ def open_cache(directory: Path, *, verify=True) -> PreparedPricingDataset:
     return prepared
 
 
-def prepare_dataset(root: Path, logical_path: str, cache_root: Path, *, row_limit=100_000):
-    context = inspect_dataset(root, logical_path)
+def prepare_dataset(root: Path, logical_path: str, cache_root: Path, *, row_limit=100_000, snapshot="published"):
+    context = inspect_dataset(root, logical_path, snapshot=snapshot)
     path = context['path']
     identity = dict(dataset_sha256=sha256(path),
                     inputs={role: sha256(m['path']) for role, m in context['mothers'].items()},

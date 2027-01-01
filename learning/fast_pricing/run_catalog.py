@@ -9,19 +9,22 @@ import subprocess
 import sys
 import time
 
+from learning.common.io import receipt_path, run_path, training_root
 from .io import fingerprint, repository_root, sha256, write_json
 
 
 def completed(recipe_path, output_root, dataset_fingerprint):
     import yaml
     recipe = yaml.safe_load(recipe_path.read_text())
-    marker = output_root/'runs'/recipe['id']/'published.json'
+    marker = run_path(output_root, recipe) / 'published.json'
+    receipt = receipt_path(output_root, recipe)
     if not marker.exists():
         return False
     saved = json.loads(marker.read_text())
     return (saved['recipe_sha256'] == sha256(recipe_path)
             and saved.get('dataset_fingerprint') == dataset_fingerprint
-            and recipe_path.with_name('generation.yaml').exists()
+            and receipt.is_file() and saved.get('receipt_sha256') == sha256(receipt)
+            and set(saved['outputs']) == set(recipe['output'].values())
             and all((output_root/p).is_file() and sha256(output_root/p) == h
                     for p,h in saved['outputs'].items()))
 
@@ -44,7 +47,7 @@ def train_dataset(root, record, ready_path, output_root):
     for relative in record['recipes']:
         path = root/relative
         recipe = yaml.safe_load(path.read_text())
-        run_directory = output_root/'runs'/recipe['id']
+        run_directory = run_path(output_root, recipe)
         write_json(output_root/'current_training.json', dict(dataset=record['id'], recipe=relative, run=str(run_directory)))
         if not completed(path, output_root, prepared.fingerprint):
             # Only pre-checkpoint state may be restarted; completed results are never overwritten silently.
@@ -54,6 +57,7 @@ def train_dataset(root, record, ready_path, output_root):
             result = run_recipe(path, root, prepared=prepared, resident=resident,
                                 output_root=output_root, resume=(run_directory/'checkpoint.pt').exists())
             write_json(run_directory/'published.json', dict(recipe_sha256=sha256(path), dataset_fingerprint=prepared.fingerprint,
+                receipt_sha256=sha256(receipt_path(output_root, recipe)),
                 outputs={p:sha256(output_root/p) for p in recipe['output'].values()}))
         metrics = json.loads((output_root/recipe['output']['metrics']).read_text())
         signature = (metrics['initial_model_hash'], metrics['selection'])
@@ -72,8 +76,13 @@ def main():
     parser.add_argument('--output-root', type=Path, required=True)
     parser.add_argument('--worker', type=int)
     args = parser.parse_args()
+    args.output_root = training_root(args.root, 'fast_pricing', 'published', args.output_root)
     manifest = json.loads(args.manifest.read_text())
     records = manifest['datasets'] if isinstance(manifest, dict) else manifest
+    for record in records:
+        keys = [tuple(Path(p).parts[1:]) for p in record['recipes']]
+        if len(set(keys)) != len(keys):
+            raise ValueError('Duplicate training variant for ' + record['id'])
     if args.worker is not None:
         record = records[args.worker]
         train_dataset(args.root, record, args.ready/(record['id']+'.json'), args.output_root)

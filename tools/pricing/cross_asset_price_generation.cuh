@@ -3,6 +3,7 @@
 
 #include "multi_asset/equity_rate_price_kernel.cuh"
 #include "tools/pricing/heterogeneous_rough_price_generation.cuh"
+#include "tools/pricing/joint_hybrid_bridge.cuh"
 #include "tools/cuda/generation_checkpoint.hpp"
 #include "tools/cuda/generation_progress.hpp"
 
@@ -218,6 +219,13 @@ cuda::MonteCarloRun execute_cross_asset_prices(
     const bool tracked_batches=checkpoint.enabled() || progress.enabled();
     MultiAssetDeviceModels<EquityPack> device_equities(equities);
     MultiRoughDeviceModels<RoughPack> device_rough(rough);
+    using Bridge=joint_cell::Table<RoughPack>;
+    cuda::DeviceBuffer<float> bridge_rows(0);
+    if constexpr (Bridge::available) {
+        const auto host=Bridge::prepare(rough,row_plan,EquityPack::kAssetCount,ordered,dt);
+        bridge_rows=cuda::DeviceBuffer<float>(host.size());
+        bridge_rows.copy_from(host.data());
+    }
     cuda::DeviceBuffer<typename RatePolicy::Parameters>
         device_rates(rate_models.size());
     cuda::DeviceBuffer<RowIndexSelector> device_selectors(
@@ -321,13 +329,18 @@ cuda::MonteCarloRun execute_cross_asset_prices(
             {
                 const auto count=std::min(chunk,
                     paths_per_price-offset);
-                device_rough.template launch_volatilities<
-                    dimension,EquityPack::kAssetCount>(
-                        device_factors.data(),result,offset,count,dt,steps,
-                        direct_tile_size,base_seed,row_workspace,
-                        workspace_bytes,row_volatility,stream,
-                        device_selectors.data(),
-                        EquityPack::kAssetCount+rough_count+2U,rows,workspace_bytes,volatility_values);
+                auto launch=[&](auto&&... args) {
+                    if constexpr (Bridge::available)
+                        device_rough.template launch_volatilities_with_bridge<
+                            dimension,EquityPack::kAssetCount,0U>(args...,Bridge{bridge_rows.data()});
+                    else
+                        device_rough.template launch_volatilities<
+                            dimension,EquityPack::kAssetCount>(args...);
+                };
+                launch(device_factors.data(),result,offset,count,dt,steps,
+                       direct_tile_size,base_seed,row_workspace,workspace_bytes,
+                       row_volatility,stream,device_selectors.data(),
+                       EquityPack::kAssetCount+rough_count+2U,rows,workspace_bytes,volatility_values);
                 const auto blocks=static_cast<unsigned>((count+paths_per_block-1U)/paths_per_block);
                 monte_carlo::launch_cross_asset_batch_cuda<
                     EquityPack,RoughPack,RatePolicy,Product,false,TeamSize>(

@@ -28,6 +28,5 @@ Use the [catalogue controller](generate_catalog.py) to build or run a generator.
 - [european_implied_volatility.hpp](european_implied_volatility.hpp) · [enrich_european_dataset.cpp](enrich_european_dataset.cpp) — Add implied volatilities when writing European prices or enriching an existing dataset.
 - [multi_asset_price_dataset.hpp](multi_asset_price_dataset.hpp) · [multi_asset_price_dataset.cpp](multi_asset_price_dataset.cpp) — Write prices with references to each asset, rate, correlation matrix and contract.
 - [pricing_names.json](pricing_names.json) and [pricing_names.py](pricing_names.py) map simulation recipes to public dataset names. Reserve the next two-digit series for a new dataset with the same model, product and curve. Each reservation preserves the recipe’s original random-number stream.
-- [multi_asset_specs.py](multi_asset_specs.py) — Describe the mixed-model multi-asset recipes.
-- [homogeneous_multi_asset_specs.py](homogeneous_multi_asset_specs.py) — Describe the recipes for baskets of five assets from one model family.
+- [generator_inventory.py](generator_inventory.py) — Match catalogue leaves to CMake targets, verify numerical profiles and identify basket models.
 - [homogeneous_correlation.hpp](homogeneous_correlation.hpp) — Construct correlation scenarios for homogeneous baskets.

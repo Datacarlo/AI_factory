@@ -24,7 +24,7 @@ def tiny(tmp_path):
     recipe['training_options'].update(epochs=1,minimum_epochs=0,batch_size=4,critic_steps=1,device='cpu')
     path=tmp_path/Path(recipe['training']).with_name('recipe.yaml')
     write_yaml(path,recipe)
-    dataset=collection_path(tmp_path,recipe['dataset']['path'],'datasets',output=True)
+    dataset=collection_path(tmp_path,recipe['dataset']['path'],'datasets',output_root=tmp_path)
     dataset.parent.mkdir(parents=True)
     rows=[dict(id=i,parameters=dict(mean_reversion=0.5+i/10,long_term_mean=.04,
           volatility=.1,initial_state=.03),maturity_days=126,values={'state':.02+i*.001}) for i in range(8)]
@@ -34,7 +34,7 @@ def tiny(tmp_path):
     write_yaml(dataset.with_suffix('.recipe.yaml'),{'shape':{'parameter_count':8,'paths_per_parameter':1,'row_order':'parameter-major, then path-major'}})
     conditions=np.array([[10+i,.04,.1,.03,.5] for i in range(4)],np.float32)
     values=np.array([[.03+j*.001+i*.002 for j in range(32)] for i in range(4)],np.float32)
-    reference=collection_path(tmp_path,recipe['reference']['path'],'gan',output=True)
+    reference=collection_path(tmp_path,recipe['reference']['path'],'gan',output_root=tmp_path)
     metadata=dict(model='cir',groups_per_split=2,paths_per_condition=16,
                   condition_names=list(MODELS['cir'].conditions),observable='state',simulation_seed=2026112091827)
     save_reference(reference,conditions,values,metadata)
@@ -67,26 +67,32 @@ def test_overlap_ignores_maturity_and_fixed_inputs_are_checked(tiny):
 
 def test_training_exports_inference_model_metrics_and_receipt(tiny):
     root,path,recipe,ref=tiny
+    protected = root / 'GANS/unpublished' / Path(recipe['output']['model']).relative_to('gan')
+    protected.parent.mkdir(parents=True)
+    protected.write_bytes(b'validated')
     run_recipe(path,root)
-    receipt=yaml.safe_load(path.with_name('generation.yaml').read_text())
+    assert protected.read_bytes() == b'validated'
+    base=root/'work/learning/gan/published'
+    assert not path.with_name('generation.yaml').exists()
+    receipt=yaml.safe_load((base/recipe['training']).with_name('generation.yaml').read_text())
     assert list(receipt)==['schema_version','status','inputs','output','hardware','software']
     assert receipt['hardware']['device']=='cpu'
     for role,entry in receipt['inputs'].items():
         collection='datasets' if role=='dataset' else 'gan'
         assert sha256(collection_path(root,entry['path'],collection))==entry['sha256']
     for entry in receipt['output'].values():
-        assert sha256(collection_path(root,entry['path'],'gan'))==entry['sha256']
+        assert sha256(collection_path(base,entry['path'],'gan'))==entry['sha256']
     import torch
-    model=collection_path(root,recipe['output']['model'],'gan')
+    model=collection_path(base,recipe['output']['model'],'gan')
     files = {'coordinates.json':'', 'metadata.json':''}
     torch.jit.load(str(model), _extra_files=files)
     checkpoint = json.loads(files['coordinates.json'])
     assert json.loads(files['metadata.json'])['kind'] == 'Conditional generator'
     assert checkpoint['tensor_schema']['conditioning_names']==list(MODELS['cir'].conditions)
     assert checkpoint['transform']['condition_mean'][0]==pytest.approx(.85)  # train only
-    metrics=json.loads(collection_path(root,recipe['output']['metrics'],'gan').read_text())
+    metrics=json.loads(collection_path(base,recipe['output']['metrics'],'gan').read_text())
     assert metrics['test']['sample_count']==32 and metrics['test']['grouped_condition_count']==2
-    assert model.is_relative_to(root/'GANS/unpublished')
+    assert model.is_relative_to(base/'GANS')
     assert not (root/'gan').exists()
 
 
@@ -112,7 +118,7 @@ def test_catalogue_entrypoints_and_dataset_scanner(tmp_path):
 
 @pytest.mark.parametrize('bad',['/tmp/model.pt','../model.pt','gan','datasets/model.pt'])
 def test_collection_rejects_invalid_output_paths(tmp_path,bad):
-    with pytest.raises(ValueError):collection_path(tmp_path,bad,'gan',output=True)
+    with pytest.raises(ValueError):collection_path(tmp_path,bad,'gan',output_root=tmp_path)
 
 
 @pytest.mark.parametrize('model',['vasicek','g2'])
@@ -124,7 +130,7 @@ def test_signed_and_joint_observables_use_same_training_engine(tmp_path,model):
     recipe['network'].update(hidden_sizes=[8],embedding_size=4,latent_dimension=2)
     recipe['training_options'].update(epochs=1,minimum_epochs=0,batch_size=4,critic_steps=1,device='cpu')
     path=tmp_path/Path(recipe['training']).with_name('recipe.yaml');write_yaml(path,recipe)
-    dataset=collection_path(tmp_path,recipe['dataset']['path'],'datasets',output=True)
+    dataset=collection_path(tmp_path,recipe['dataset']['path'],'datasets',output_root=tmp_path)
     dataset.parent.mkdir(parents=True)
     rows=[dict(id=i,parameters={name:(i+1)*.1 for name in spec.conditions[:-1]},
                maturity_days=126,values={name:(i-4)*.01 for name in spec.observables}) for i in range(8)]
@@ -134,7 +140,7 @@ def test_signed_and_joint_observables_use_same_training_engine(tmp_path,model):
     c=np.array([[10+i]* (len(spec.conditions)-1)+[.5] for i in range(4)],np.float32)
     v=np.random.default_rng(10).normal(0,.02,(4,32,len(spec.observables))).astype(np.float32)
     if len(spec.observables)==1:v=v[:,:,0]
-    ref=collection_path(tmp_path,recipe['reference']['path'],'gan',output=True)
+    ref=collection_path(tmp_path,recipe['reference']['path'],'gan',output_root=tmp_path)
     save_reference(ref,c,v,dict(model=model,groups_per_split=2,paths_per_condition=16,
         condition_names=list(spec.conditions),observable=spec.observable,simulation_seed=2026112091827))
     data=prepare(tmp_path,recipe)
@@ -143,7 +149,7 @@ def test_signed_and_joint_observables_use_same_training_engine(tmp_path,model):
     run_recipe(path,tmp_path)
     import torch
     files = {'coordinates.json':'', 'metadata.json':''}
-    torch.jit.load(str(collection_path(tmp_path,recipe['output']['model'],'gan')), _extra_files=files)
+    torch.jit.load(str(collection_path(tmp_path/'work/learning/gan/published',recipe['output']['model'],'gan')), _extra_files=files)
     checkpoint = json.loads(files['coordinates.json'])
     assert json.loads(files['metadata.json'])['kind'] == 'Conditional generator'
     assert len(checkpoint['tensor_schema']['observable_names'])==len(spec.observables)

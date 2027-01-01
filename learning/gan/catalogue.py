@@ -9,14 +9,16 @@ from .models import model_for_path
 from .recipes import ENTRYPOINT, make_recipe
 
 
-def create_leaf(root, dataset):
+def create_leaf(root, dataset, *, snapshot=None):
     path = Path(dataset)
     if path.is_absolute(): path = path.relative_to(root)
     parts = list(path.parts)
     if len(parts)>1 and parts[:2] in (['datasets','published'],['datasets','unpublished']):
         del parts[1]
+    if snapshot is None:
+        snapshot = 'published' if path.parts[1:2] == ('published',) else 'unpublished'
     logical=Path(*parts)
-    actual=collection_path(root,str(logical),'datasets')
+    actual=collection_path(root,str(logical),'datasets',snapshot=snapshot)
     model,spec=model_for_path(logical)
     reader=iter_terminal_samples(actual,limit=1)
     try: schema,_=next(reader)
@@ -24,7 +26,7 @@ def create_leaf(root, dataset):
     if schema.paths_per_parameter != 1:
         raise ValueError('The public GAN catalogue uses IID samples: one path per parameter')
     recipe=make_recipe(model,schema.database_id,dataset_name=logical.stem)
-    path=root/Path(recipe['training']).with_name('recipe.yaml')
+    path=root/'catalog_unpublished'/Path(recipe['training']).relative_to('catalog').with_name('recipe.yaml')
     if path.exists():
         existing=yaml.safe_load(path.read_text())
         if existing['dataset']!=recipe['dataset']:
@@ -32,7 +34,7 @@ def create_leaf(root, dataset):
         return path
     write_yaml(path,recipe)
     path.with_name('training.py').write_text(ENTRYPOINT)
-    manifest=root/'catalog/gan/manifest.json'
+    manifest=root/'catalog_unpublished/gan/manifest.json'
     inventory=json.loads(manifest.read_text()) if manifest.exists() else {'schema_version':1,'networks':[]}
     inventory['networks'].append(dict(id=recipe['id'],model=model,dataset=recipe['dataset'],recipe=str(path.relative_to(root))))
     write_json(manifest,inventory)

@@ -148,6 +148,7 @@ def recipe_main(default_recipe=None):
     parser.add_argument('--recipe',type=Path,default=default_recipe)
     parser.add_argument('--dataset',type=Path)
     parser.add_argument('--root',type=Path)
+    parser.add_argument('--snapshot',choices=('published','unpublished'))
     parser.add_argument('--output-root',type=Path)
     parser.add_argument('--cache-root',type=Path)
     parser.add_argument('--resume',action='store_true')
@@ -160,18 +161,26 @@ def recipe_main(default_recipe=None):
     root=(args.root or repository_root(Path(__file__))).resolve()
     if args.dataset:
         if args.recipe is not None: parser.error('Choose --dataset or --recipe')
-        args.recipe=create_leaf(root,args.dataset)
+        if args.snapshot is None:
+            args.snapshot = 'published' if 'published' in args.dataset.parts else 'unpublished'
+        args.recipe=create_leaf(root,args.dataset,snapshot=args.snapshot)
         args.create_reference=True
     if args.recipe is None: parser.error('--dataset or --recipe is required')
     recipe_path=args.recipe.resolve()
     recipe=yaml.safe_load(recipe_path.read_text())
+    from learning.common.io import recipe_snapshot, training_root
+    snapshot = recipe_snapshot(root, recipe_path, args.snapshot)
+    base = training_root(root, 'gan', snapshot, args.output_root)
+    reference = None
     if args.create_reference:
-        create_reference(root,recipe,nvcc=args.nvcc,architecture=args.architecture)
+        reference = create_reference(root, recipe, nvcc=args.nvcc, architecture=args.architecture,
+                                     snapshot=snapshot, output_root=base)
     if args.prepare_only:
-        data=prepare(root,recipe,cache_root=args.cache_root)
+        data=prepare(root,recipe,cache_root=args.cache_root,snapshot=snapshot,reference_path=reference)
         print('Prepared:',data.directory)
         return 0
-    run_recipe(recipe_path,root,cache_root=args.cache_root,output_root=args.output_root,resume=args.resume)
+    run_recipe(recipe_path,root,cache_root=args.cache_root,output_root=base,resume=args.resume,
+               snapshot=snapshot,reference_path=reference)
     print('Completed:',recipe['output']['model'])
     return 0
 

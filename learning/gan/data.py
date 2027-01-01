@@ -5,7 +5,7 @@ import numpy as np
 from learning.common.data import prepare_terminal_dataset
 from learning.common.data.selection import DatasetSelection
 from learning.common.data.terminal_cache import PreparedTerminalDataset
-from learning.common.io import collection_path, fingerprint, sha256, write_json
+from learning.common.io import check_dataset_hash, collection_path, fingerprint, sha256, training_root, write_json
 from .models import MODELS
 from .references import load_reference
 
@@ -15,19 +15,19 @@ def parameter_keys(conditions):
     return values.view(np.dtype((np.void, values.shape[1]*4))).ravel()
 
 
-def prepare(root, recipe, *, cache_root=None):
+def prepare(root, recipe, *, cache_root=None, snapshot='published', reference_path=None):
     spec = MODELS[recipe['model']]
     if recipe['inputs']['time_convention'] != {'days_per_year':252,'T':'maturity_days / 252'} or recipe['observable']['name'] != (list(spec.observable) if isinstance(spec.observable, tuple) else spec.observable):
         raise ValueError('Recipe time or observable convention differs from the qualified adapter')
     if recipe['inputs']['conditions'] != list(spec.conditions):
         raise ValueError('Recipe input order differs from the qualified model coordinates')
-    dataset = collection_path(root, recipe['dataset']['path'], 'datasets')
-    reference_path = collection_path(root, recipe['reference']['path'], 'gan')
+    dataset = collection_path(root, recipe['dataset']['path'], 'datasets', snapshot=snapshot)
+    reference_path = reference_path or collection_path(root, recipe['reference']['path'], 'gan', snapshot=snapshot)
     conditions, values, reference = load_reference(reference_path, recipe['model'])
     for name in ('groups_per_split', 'paths_per_condition', 'simulation_seed'):
         if reference[name] != recipe['reference'][name]:
             raise ValueError(f'Reference {name} differs from recipe')
-    cache_root = Path(cache_root or root/'work/learning/gan/cache')
+    cache_root = training_root(root, 'gan', snapshot, cache_root or root/'work/learning/gan/cache')
     source = prepare_terminal_dataset(dataset, cache_root=cache_root/'source', observables=list(spec.observables))
     if source.schema.database_id != recipe['dataset']['id']:
         raise ValueError('Sample dataset ID differs from recipe')
@@ -45,6 +45,7 @@ def prepare(root, recipe, *, cache_root=None):
                     conditions=list(spec.conditions), observable=spec.observable,
                     fixed_inputs=recipe['inputs']['fixed'],
                     selection='all_iid_rows')
+    check_dataset_hash(root, recipe['dataset']['path'], snapshot, identity['dataset']['sha256'])
     key = fingerprint(identity)
     directory = cache_root/key
     if (directory/'manifest.json').exists():

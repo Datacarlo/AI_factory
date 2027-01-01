@@ -15,6 +15,7 @@ These routines assemble the model and contract rows, select a pricing engine and
 - [five_equity_cir_generation.cuh](five_equity_cir_generation.cuh) — Connect the five equity models and the CIR rate to the joint simulation engine.
 - [heterogeneous_rough_price_generation.cuh](heterogeneous_rough_price_generation.cuh) — Static rough-type composition for volatility-first multi-asset pricing.
 - [homogeneous_equity_cir_generation.cuh](homogeneous_equity_cir_generation.cuh) — Five independent mother slots of one equity family, with a correlated CIR rate.
+- [joint_hybrid_bridge.cuh](joint_hybrid_bridge.cuh) — Compute within-step correlations for rough Stein–Stein and log-modulated rough Bergomi before simulating paths.
 - [multi_asset_price_generation.cuh](multi_asset_price_generation.cuh) — Offline execution for static multi-asset model compositions.
 - [prepared_price_delta_generation.cuh](prepared_price_delta_generation.cuh) — Prepare one N-factor plan per model, then reuse the paired-output runner.
 - [volterra_price_delta_generation.cuh](volterra_price_delta_generation.cuh) — Reuse one convolution workspace across constructed rough price-delta rows.

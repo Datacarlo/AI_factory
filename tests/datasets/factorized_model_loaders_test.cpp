@@ -57,14 +57,22 @@ int main() {
                     throw std::runtime_error("Rate correlation was not neutral");
         }
     };
-    check(model::equity::bates::load_models, "datasets/parameters/model/equity/markovian/bates/factor_parameters/bates_multi_core_01.json", 250U);
-    check(model::equity::heston::load_models, "datasets/parameters/model/equity/markovian/heston/factor_parameters/heston_multi_core_01.json", 250U);
-    check(model::equity::sabr::load_models, "datasets/parameters/model/equity/markovian/sabr/factor_parameters/sabr_multi_core_01.json", 250U);
-    check(model::equity::quadratic_rough_heston::load_models, "datasets/parameters/model/equity/rough/quadratic_rough_heston/factor_parameters/quadratic_rough_heston_multi_core_01.json", 250U);
-    check(model::equity::rough_bergomi::load_models, "datasets/parameters/model/equity/rough/rough_bergomi/factor_parameters/rough_bergomi_multi_core_01.json", 250U);
-    check(model::fixed_income::cir::load_models, "datasets/parameters/model/fixed_income/cir/factor_parameters/cir_multi_core_01.json", 250U);
-    std::ifstream invalid_source(
-        "datasets/parameters/model/equity/markovian/heston/factor_parameters/heston_multi_core_01.json");
+    // Support both a local publication mirror and a flat dataset download.
+    const std::filesystem::path root = std::filesystem::is_directory("datasets/published/parameters")
+        ? "datasets/published/parameters/model" : "datasets/parameters/model";
+    const auto heston = root / "equity/markovian/heston/factor_parameters/heston_multi_core_01.json";
+    check(model::equity::bates::load_models,
+          root / "equity/markovian/bates/factor_parameters/bates_multi_core_01.json", 250U);
+    check(model::equity::heston::load_models, heston, 250U);
+    check(model::equity::sabr::load_models,
+          root / "equity/markovian/sabr/factor_parameters/sabr_multi_core_01.json", 250U);
+    check(model::equity::quadratic_rough_heston::load_models,
+          root / "equity/rough/quadratic_rough_heston/factor_parameters/quadratic_rough_heston_multi_core_01.json", 250U);
+    check(model::equity::rough_bergomi::load_models,
+          root / "equity/rough/rough_bergomi/factor_parameters/rough_bergomi_multi_core_01.json", 250U);
+    check(model::fixed_income::cir::load_models,
+          root / "fixed_income/cir/factor_parameters/cir_multi_core_01.json", 250U);
+    std::ifstream invalid_source(heston);
     nlohmann::json invalid;
     invalid_source >> invalid;
     invalid.at("models").at(0).at("parameters")["rho"] = 0.3;
